@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KU Connect · Log in phone</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter+Tight:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;background:#F7F3EA;color:#1E2A24;font:15px/23px "Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box;min-width:0}
+.d{font-family:"Bricolage Grotesque","Inter Tight",sans-serif}
+a{color:#1F5B45}
+.btn{min-height:48px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 20px;border-radius:10px;font:600 16px "Inter Tight",sans-serif;text-decoration:none;border:0;cursor:pointer}
+.pri{background:#1F5B45;color:#fff}
+.lab{display:block;font-weight:600;margin-bottom:6px}
+.inp{width:100%;min-height:48px;padding:0 14px;border:1px solid #948A78;border-radius:10px;background:#FFFDF8;font:16px "Inter Tight",sans-serif;color:#1E2A24}
+.inp:focus{outline:3px solid #1F5B45;outline-offset:1px}
+.card{background:#FFFDF8;border:1px solid #E2DACB;border-radius:16px;box-shadow:0 1px 0 #E2DACB,0 2px 0 #E2DACB}
+.demo{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid #E2DACB;border-radius:10px;background:#F7F3EA;text-decoration:none;color:#1E2A24;min-height:56px}
+.demo:hover{border-color:#1F5B45;background:#DCEBE3}
+.av{width:36px;height:36px;flex:none;border-radius:999px;background:#DCEBE3;color:#1F5B45;font-weight:700;font-size:13px;display:grid;place-items:center}
+.meta{font-size:13px;line-height:18px;color:#56615B}
+.bar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:8px 16px;background:#1E2A24;color:#F7F3EA;font-size:13px}
+.bar label{padding:4px 10px;border-radius:999px;border:1px solid #56615B;cursor:pointer}
+.st{position:absolute;opacity:0;pointer-events:none}
+.e,.l,.b{display:none}
+#s2:checked~.bar label[for=s2],#s1:checked~.bar label[for=s1],#s3:checked~.bar label[for=s3],#s4:checked~.bar label[for=s4]{background:#F5C842;color:#1E2A24;border-color:#F5C842}
+#s2:checked~main .e{display:flex}
+#s2:checked~main .pw{border:2px solid #A8372A}
+#s3:checked~main .l{display:flex}#s3:checked~main .go{display:none}
+#s3:checked~main .inp{background:#EFE9DC;color:#56615B}
+#s4:checked~main .b{display:flex}
+.alert{gap:10px;padding:12px 14px;border-radius:10px;margin-bottom:16px;align-items:flex-start}
+.spin{width:18px;height:18px;border-radius:999px;border:2.5px solid #DCEBE3;border-top-color:#fff;animation:r .8s linear infinite}
+@keyframes r{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+</style>
+</helmet>
+<div style="min-height:100vh;display:flex;flex-direction:column">
+<input type="radio" name="st" id="s1" class="st" checked>
+<input type="radio" name="st" id="s2" class="st">
+<input type="radio" name="st" id="s3" class="st">
+<input type="radio" name="st" id="s4" class="st">
+<div class="bar"><b style="width:100%">Prototype state</b><label for="s1">Default</label><label for="s2">Wrong password</label><label for="s3">Signing in</label><label for="s4">Banned account</label></div>
+
+<header style="border-bottom:1px solid #E2DACB">
+  <div style="max-width:1180px;margin:0 auto;padding:12px 16px;display:flex;justify-content:space-between;align-items:center">
+    <a href="Landing-phone.dc.html" class="d" style="font-weight:800;font-size:22px;color:#1E2A24;text-decoration:none">KU<span style="color:#1F5B45">Connect</span></a>
+    <span class="meta">New here? <a href="Signup-phone.dc.html" style="font-weight:600">Sign up</a></span>
+  </div>
+</header>
+
+<main style="flex:1;max-width:1180px;width:100%;margin:0 auto;padding:20px 16px 28px;display:flex;gap:32px;flex-wrap:wrap;align-items:flex-start;align-content:flex-start">
+  <section class="card" style="flex:1 1 100%;padding:20px">
+    <h1 class="d" style="margin:0 0 4px;font-size:28px;line-height:34px;font-weight:800">Welcome back</h1>
+    <p class="meta" style="margin:0 0 24px;font-size:15px">Log in to see what your batch is talking about.</p>
+
+    <div class="alert e" role="alert" style="background:#F6DDD7;color:#A8372A"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#A8372A" stroke-width="2" stroke-linecap="round" style="flex:none;margin-top:1px"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><div><b>That email and password don't match.</b><br><span style="color:#1E2A24">Check for typos, or reset your password.</span></div></div>
+    <div class="alert b" role="alert" style="background:#F6DDD7;color:#A8372A"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#A8372A" stroke-width="2" stroke-linecap="round" style="flex:none;margin-top:1px"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/></svg><div><b>This account has been suspended.</b><br><span style="color:#1E2A24">It was banned for breaking the community rules. Contact the KU Connect team if you think this is a mistake.</span></div></div>
+
+    <form onsubmit="return false" style="display:grid;gap:16px">
+      <div><label class="lab" for="em">Email</label><input class="inp" id="em" type="email" value="hira.khan@gmail.com" autocomplete="email"></div>
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline"><label class="lab" for="pw">Password</label><a href="Forgot-phone.dc.html" class="meta" style="color:#1F5B45;font-weight:600">Forgot password?</a></div>
+        <input class="inp pw" id="pw" type="password" value="••••••••••" autocomplete="current-password">
+      </div>
+      <button class="btn pri go" type="submit">Log in</button>
+      <div class="btn pri l" aria-live="polite" style="opacity:.85"><span class="spin"></span>Logging in…</div>
+    </form>
+    <p class="meta" style="margin:20px 0 0;text-align:center">Don't have an account? <a href="Signup-phone.dc.html" style="font-weight:600">Sign up with your fee voucher</a></p>
+  </section>
+
+  <section style="flex:1 1 100%">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+      <span class="d" style="font-weight:800;font-size:14px;padding:2px 8px;background:#F5C842;border-radius:6px;transform:rotate(-2deg);box-shadow:inset 0 0 0 1.5px #1E2A24">For evaluators</span>
+    </div>
+    <h2 class="d" style="margin:8px 0 4px;font-size:21px;line-height:28px">Demo accounts</h2>
+    <p class="meta" style="margin:0 0 16px;font-size:15px">One click signs you in. Each account sits in a different department and batch, so you can see how walls and batches change.</p>
+    <div style="display:grid;gap:8px">
+      <a class="demo" href="Home-phone.dc.html"><span class="av">HK</span><div style="flex:1"><div style="font-weight:600">Hira Khan</div><div class="meta">UBIT · BSCS 2027 · fresher</div></div><span style="font-weight:600;color:#1F5B45">Sign in</span></a>
+      <a class="demo" href="Home-phone.dc.html"><span class="av">BA</span><div style="flex:1"><div style="font-weight:600">Bilal Ahmed</div><div class="meta">Pharmacy · PharmD 2024 · senior</div></div><span style="font-weight:600;color:#1F5B45">Sign in</span></a>
+      <a class="demo" href="Home-phone.dc.html"><span class="av">SQ</span><div style="flex:1"><div style="font-weight:600">Sana Qureshi</div><div class="meta">Mass Communication · BS 2027 · fresher</div></div><span style="font-weight:600;color:#1F5B45">Sign in</span></a>
+      <a class="demo" href="Home-phone.dc.html"><span class="av">UR</span><div style="flex:1"><div style="font-weight:600">Usman Raza</div><div class="meta">Business Administration · BBA 2025 · senior</div></div><span style="font-weight:600;color:#1F5B45">Sign in</span></a>
+      <a class="demo" href="AdminUsers-phone.dc.html" style="background:#FFFDF8"><span class="av" style="background:#1E2A24;color:#F5C842">AD</span><div style="flex:1"><div style="font-weight:600">Admin</div><div class="meta">Manages users, reports and the fresher guide</div></div><span style="font-weight:600;color:#1F5B45">Sign in</span></a>
+    </div>
+    <p class="meta" style="margin:12px 0 0">Demo data is made up. Accounts reset every night.</p>
+  </section>
+</main>
+
+<footer style="border-top:1px solid #E2DACB"><div style="max-width:1180px;margin:0 auto;padding:12px 16px" class="meta">A student project, not an official University of Karachi service.</div></footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

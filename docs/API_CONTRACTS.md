@@ -1,0 +1,126 @@
+# API contracts
+
+## Status: ALL CONTRACTS BELOW ARE **PROPOSED**
+
+- **Confirmed contracts: none.** No backend exists yet. No endpoint in this file has been implemented.
+- **Proposed contracts:** everything below. They are a Recommendation derived from the approved spec (features, rules, AC) and the approved screens. The backend owner confirms or changes each one when implementing, then moves it to the "Confirmed" section with a link to the code and its tests.
+- The only **approved** facts are architectural: all writes and almost all reads go through Next.js API routes (Hybrid C), auth is Supabase Auth, and the browser reads `Message` rows directly only for Realtime on its own conversations.
+- AI agents must **not** invent endpoints beyond this list without recording the addition here (as Proposed) and in [`DECISIONS.md`](DECISIONS.md).
+
+## Confirmed contracts
+
+_None yet._ Template when confirming: `| Method Path | Confirmed in commit/PR | Tests | Notes |`.
+
+## Conventions (Proposed)
+
+- Base path `/api`. JSON in and out (`Content-Type: application/json`), except file upload (`multipart/form-data`).
+- Auth: Supabase session cookie (via `@supabase/ssr`). Every route resolves the user server-side and rejects banned users with `403 BANNED`.
+- Error body: `{ "error": { "code": "STRING_CODE", "message": "Human readable", "fields"?: { "field": "message" } } }`.
+- Status codes: `400 VALIDATION`, `401 UNAUTHENTICATED`, `403 FORBIDDEN | BANNED | NO_ACCESS`, `404 NOT_FOUND`, `409 CONFLICT` (duplicate email, already reported, already voted), `422 RULE` (business rule refused, e.g. `DAILY_LIMIT`, `PROGRAM_LOCKED`, `HAS_ACCEPTED_ANSWER`), `429` (rate limit, optional), `500`.
+- Pagination: cursor based. Request `?cursor=<opaque>&limit=20` (max 50). Response `{ items: [...], nextCursor: string | null }`.
+- Times are ISO 8601 UTC strings. The UI formats them in Asia/Karachi.
+- **PublicUser** shape (BR-003), the only user shape any student receives about another student:
+  ```ts
+  type PublicUser = { id: string; name: string; department: { id: string; shortName: string }; batch: { id: string; label: string } } // label e.g. "BSCS 2027"
+  // Removed users (banned or deleted): { id: null, name: "Removed user", department: null, batch: null }
+  ```
+  Walls add `points: number` next to the author (F6). Nothing else, ever.
+
+## 1. Auth and account
+
+| Method Path | Auth | Purpose | Request | Response | Errors | FR / AC |
+|---|---|---|---|---|---|---|
+| `POST /api/auth/signup` | Visitor | Create Supabase user + `User` row + voucher upload in one call | multipart: `name, email, password, facultyId, departmentId, programId, intakeYear, voucher(file)` | `201 { user: SelfUser }` + session cookie | `400 VALIDATION` (fields), `409 EMAIL_TAKEN`, `400 VOUCHER_TYPE`, `400 VOUCHER_SIZE` | FR-002/003/004, AC1, AC2 |
+| `POST /api/auth/login` | Visitor | Email + password sign-in (or done client-side with Supabase JS; then call `GET /api/me`) | `{ email, password }` | `200 { user: SelfUser }` | `401 INVALID_CREDENTIALS`, `403 BANNED` | FR-005, AC22 |
+| `POST /api/auth/demo-login` | Visitor; **only when `DEMO_LOGIN_ENABLED=true`** | One-click demo sign-in | `{ demoAccountId }` | `200 { user }` + session | `404` when disabled | FR-006, AC3 (Q-08 approved, D-019) |
+| `GET /api/auth/demo-accounts` | Visitor; same flag | List demo accounts for the login page | — | `{ items: [{ id, name, department, batch, tag: "fresher"|"senior"|"admin" }] }` | — | FR-006 |
+| `POST /api/auth/logout` | Student | Sign out | — | `204` | — | F10 |
+| `POST /api/auth/forgot-password` | Visitor | Trigger Supabase reset email. Always `202` (no account enumeration) | `{ email }` | `202` | `400 VALIDATION` | FR-007 |
+| `POST /api/auth/reset-password` | Recovery session | Set new password | `{ password }` | `204` | `400 VALIDATION`, `401` | FR-007 |
+| `GET /api/me` | Student | Current user | — | `SelfUser = PublicUser & { email, role, points, batchChanged, createdAt }` | `401` | — |
+| `PATCH /api/me` | Student | Edit name | `{ name }` | `SelfUser` | `400` | FR-034 |
+| `POST /api/me/program-change` | Student | One-time department/program/intake change | `{ departmentId, programId, intakeYear }` | `SelfUser` | `422 PROGRAM_LOCKED` | FR-034, BR-002 |
+| `DELETE /api/me` | Student | Delete account (content stays as "Removed user") | `{ confirm: true }` | `204` | — | FR-034, BR-023 |
+| `GET /api/structure` | Visitor | Faculties, departments, programs, intake years for dropdowns | — | `{ faculties: [{ id, name, departments: [{ id, name, shortName, programs: [{ id, name, code }] }] }], intakeYears: number[] }` | — | FR-002 |
+
+## 2. Walls
+
+`scope` is `batch | department | general`. `scopeId` is the batch or department id (null for general).
+
+| Method Path | Auth | Purpose | Request | Response | Errors | FR / AC |
+|---|---|---|---|---|---|---|
+| `GET /api/walls/{scope}/{scopeId?}/posts` | Student (scope check); Admin read-all | List posts | `?sort=newest|top&q=&tag=&cursor=&limit=` | `{ wall: { scope, name, memberCount? }, items: PostSummary[], nextCursor }` | `403 NO_ACCESS` | FR-009, FR-019, FR-024, AC4, AC9 |
+| `POST /api/posts` | Student (member of wall) | Create post | `{ scope, scopeId, title, body, tags: string[], isQuestion }` | `201 Post` | `400 VALIDATION` (title required ≤150, body ≤2000, ≤3 tags), `403` | FR-020, AC5 |
+| `GET /api/posts/{id}` | Student (wall access) | Post with replies (2 levels) | — | `Post & { replies: Reply[] }` | `403`, `404` (removed shows "Post removed" state) | FR-021 |
+| `PATCH /api/posts/{id}` | Author | Edit | `{ title?, body?, tags?, isQuestion? }` | `Post` | `403` | FR-020 |
+| `DELETE /api/posts/{id}` | Author | Delete (cascades replies) | — | `204` | `422 HAS_ACCEPTED_ANSWER` | BR-012, BR-013 |
+| `POST /api/posts/{id}/replies` | Student (wall access) | Reply or reply-to-reply | `{ body, parentReplyId? }` | `201 Reply` | `400`, `422 MAX_DEPTH` | FR-021, AC6 |
+| `PATCH /api/replies/{id}` / `DELETE /api/replies/{id}` | Author | Edit / delete reply | `{ body }` | `Reply` / `204` | `403` | FR-020 |
+| `PUT /api/votes` | Student | Toggle vote | `{ targetType: "post"|"reply", targetId }` | `{ voted: boolean, count: number }` | `422 OWN_CONTENT` | FR-022, AC7 |
+| `PUT /api/posts/{id}/accepted-reply` | Asker on a question | Accept / change accepted reply | `{ replyId }` | `Post` | `403`, `422 NOT_A_QUESTION` | FR-023, AC8 |
+| `POST /api/reports` | Student | Report post or reply once | `{ targetType, targetId }` | `201` | `409 ALREADY_REPORTED` | FR-025, BR-014 |
+
+`PostSummary`: `{ id, title, bodyPreview, tags, isQuestion, answered, author: PublicUser & { points }, voteCount, viewerVoted, isOwn, replyCount, createdAt, reportedByViewer }`.
+`Reply`: `{ id, body, author, voteCount, viewerVoted, isOwn, isAccepted, parentReplyId, children: Reply[], createdAt }`.
+
+## 3. People and Discover
+
+| Method Path | Auth | Purpose | Request | Response | Errors | FR / AC |
+|---|---|---|---|---|---|---|
+| `GET /api/batch/members` | Student | Own batch members A–Z, minus blocks both ways | `?cursor&limit` | `{ items: (PublicUser & { relation })[] }` | — | FR-010, AC14 |
+| `GET /api/people` | Student | Discover search | `?q=&departmentId=&batchId=&cursor&limit` | `{ items: (PublicUser & { relation })[] }` | — | FR-018, AC14 |
+| `GET /api/people/{id}` | Student | One student, for a request composer opened from a name (post author, `/messages/new?to=`) | — | `PublicUser & { relation }` | `404` (also returned when either side blocked the other) | FR-011, FR-015 |
+
+`relation`: `"self" | "none" | "request_sent" | "request_received" | "chat" | "cooldown" ` (cooldown → button disabled with "You can't message this person right now"). Blocked users are never returned.
+
+## 4. Messaging
+
+| Method Path | Auth | Purpose | Request | Response | Errors | FR / AC |
+|---|---|---|---|---|---|---|
+| `GET /api/conversations?tab=chats|requests` | Student | Inbox | `?cursor` | `{ items: [{ id, other: PublicUser, lastMessage, updatedAt, status }], requestCount }` | — | FR-012 |
+| `GET /api/conversations/unread-count` | Student | Badge: pending incoming requests | — | `{ pendingRequests: number }` | — | FR-038 |
+| `POST /api/conversations` | Student | Send a request (first message) | `{ toUserId, body }` | `201 { conversation }` (if reverse pending exists: `200` accepted, BR-005); if receiver blocked sender: `201` fake success, nothing delivered (BR-007) | `422 DAILY_LIMIT`, `422 COOLDOWN`, `409 ALREADY_PENDING`, `400` | FR-011/014/016/017, AC10/13/15 |
+| `GET /api/conversations/{id}` | Participant | Conversation + messages | `?before=&limit=30` | `{ conversation, messages: Message[] }` | `403`, `404` | FR-013 |
+| `POST /api/conversations/{id}/messages` | Participant, accepted only | Send message | `{ body, clientId }` | `201 Message` | `422 NOT_ACCEPTED`, `400` | FR-013, AC12 |
+| `POST /api/conversations/{id}/accept` | Receiver | Accept | — | `{ conversation }` | `403` | FR-012 |
+| `POST /api/conversations/{id}/decline` | Receiver | Decline (silent to sender) | — | `204` | `403` | FR-014 |
+| `POST /api/blocks` | Student | Block | `{ userId }` | `201` | — | FR-015 |
+| `GET /api/blocks` / `DELETE /api/blocks/{userId}` | Student | List / unblock | — | `{ items: PublicUser[] }` / `204` | — | FR-034 |
+
+**Realtime (direct, not an API route):** the browser subscribes to INSERT on table `messages` (Prisma model `Message`, mapped per DATABASE_REQUIREMENTS naming) with filter `conversation_id=eq.{id}`. RLS permits SELECT only for participants. Payload columns: `id, conversation_id, sender_id, body, sent_at`.
+
+## 5. Trip planner
+
+| Method Path | Auth | Purpose | Request | Response | Errors | FR / AC |
+|---|---|---|---|---|---|---|
+| `GET /api/trip/areas?q=` | Visitor | Area name autocomplete from seeded `Area` + aliases | — | `{ items: [{ id, name }] }` | — | FR-026 |
+| `GET /api/trip/destinations` | Visitor | Departments with walking data flag | — | `{ items: [{ departmentId, name, hasWalkingData }] }` | — | FR-026 |
+| `POST /api/trip/plan` | Visitor | Compute options | `{ from: { areaId } | { lat, lng }, departmentId, direction: "to_ku"|"to_home" }` | `{ covered: boolean, options: TripOption[] (0–3), gateWalk?: Leg }` | `422 AREA_NOT_RECOGNIZED` | FR-027/028/029, AC18–20 |
+| `GET /api/trip/saved` | Student | Saved home + trip (owner only) | — | `{ home: { lat, lng, label } | null, departmentId }` | — | FR-031 |
+| `PUT /api/trip/saved` / `DELETE /api/trip/saved` | Student | Save / remove | `{ lat, lng, label, departmentId }` | `200` / `204` | `401` (visitor → UI prompts signup) | FR-030/031, AC21 |
+
+`TripOption`: `{ rank, label: "Fastest"|…, totalMinutes, fare: { minRs, maxRs, note }, changes, legs: Leg[], path: [lat,lng][] }`.
+`Leg`: `{ mode: "walk"|"chingchi"|"bus"|"point", routeNumber?, from, to, minutes, fare?, pickupWindow?, source, lastChecked: "YYYY-MM", stale: boolean }` (stale = lastChecked ≤ 2024-12, BR-017).
+
+## 6. First things first
+
+| Method Path | Auth | Purpose | Response |
+|---|---|---|---|
+| `GET /api/guide` | Visitor | Index ordered by `order` | `{ items: [{ slug, title, section, summary }] }` |
+| `GET /api/guide/{slug}` | Visitor | Page | `{ slug, title, section, body, lastChecked?, updatedAt }` |
+| `POST /api/admin/guide`, `PATCH /api/admin/guide/{id}`, `DELETE /api/admin/guide/{id}` | Admin | Create / edit / delete | `GuidePage` / `204` |
+
+`section`, `summary`, `lastChecked` appear in the approved admin design (S22) but not in the spec data model (Pending Q-15).
+
+## 7. Admin
+
+| Method Path | Auth | Purpose | Request | Response | FR / AC |
+|---|---|---|---|---|---|
+| `GET /api/admin/users` | Admin | Search users | `?q=&status=active|banned|reported&cursor` | `{ items: [{ id, name, email, department, batch, createdAt, status, reportCount }], total }` | FR-035 |
+| `GET /api/admin/users/{id}` | Admin | Detail + voucher signed URL (expires in 60 s) | — | `{ …, voucherUrl }` | FR-035, FR-004 |
+| `POST /api/admin/users/{id}/ban` / `…/unban` | Admin | Ban / unban (records ModerationAction) | — | `{ status }` | FR-035, AC22 |
+| `GET /api/admin/reports?status=open|resolved` | Admin | Queue grouped by target with count | — | `{ items: [{ targetType, targetId, wall, excerpt, author, count, createdAt }] }` | FR-036 |
+| `POST /api/admin/reports/{targetType}/{targetId}/remove` | Admin | Remove content (soft delete; disappears for everyone) | — | `204` | AC23 |
+| `POST /api/admin/reports/{targetType}/{targetId}/dismiss` | Admin | Dismiss | — | `204` | FR-036 |
+
+Admin routes return `403 NO_ACCESS` for non-admins (AC24).

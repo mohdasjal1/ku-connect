@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KU Connect · Guide page</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter+Tight:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;background:#F7F3EA;color:#1E2A24;font:15px/23px "Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box;min-width:0}
+.d{font-family:"Bricolage Grotesque","Inter Tight",sans-serif}
+a{color:#1F5B45}
+button{font:inherit;color:inherit}
+.meta{font-size:13px;line-height:18px;color:#56615B}
+.lbl{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#56615B}
+.btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 18px;border-radius:10px;font:600 15px "Inter Tight",sans-serif;text-decoration:none;border:0;cursor:pointer;white-space:nowrap}
+.pri{background:#1F5B45;color:#fff}.sec{background:#FFFDF8;color:#1E2A24;border:1px solid #948A78}.ghost{background:transparent;color:#1F5B45}
+.sm{min-height:36px;padding:0 12px;font-size:14px}
+.card{background:#FFFDF8;border:1px solid #E2DACB;border-radius:10px;box-shadow:0 1px 0 #E2DACB,0 2px 0 #E2DACB}
+.inp{width:100%;min-height:44px;padding:0 14px;border:1px solid #948A78;border-radius:10px;background:#FFFDF8;font:16px "Inter Tight",sans-serif;color:#1E2A24}
+.av{width:36px;height:36px;flex:none;border-radius:999px;background:#DCEBE3;color:#1F5B45;font-weight:700;font-size:13px;display:inline-grid;place-items:center}
+.av.s{width:28px;height:28px;font-size:11px}
+.stamp{display:inline-block;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;padding:1px 8px;background:#F5C842;border-radius:6px;transform:rotate(-2deg);box-shadow:inset 0 0 0 1.5px #1E2A24}
+.tag{display:inline-flex;align-items:center;min-height:24px;padding:0 8px;border-radius:999px;background:#EFE9DC;font-size:12px;font-weight:600;color:#56615B}
+.q{display:inline-flex;align-items:center;min-height:22px;padding:0 7px;border-radius:6px;background:#FCEFC0;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#1E2A24}
+.ok{display:inline-flex;align-items:center;gap:4px;min-height:22px;padding:0 7px;border-radius:6px;background:#DCEBE3;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#1F5B45}
+.pts{font-size:12px;font-weight:700;color:#1F5B45;background:#DCEBE3;border-radius:999px;padding:0 6px}
+.post{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:16px;text-decoration:none;color:#1E2A24}
+.vote{display:flex;flex-direction:column;align-items:center;gap:0;padding-top:2px}
+.vote button{width:40px;height:36px;border:1px solid #E2DACB;background:#FFFDF8;border-radius:10px;display:grid;place-items:center;cursor:pointer}
+.vote b{font-size:14px;margin-top:2px}
+.vote.on button{background:#1F5B45;border-color:#1F5B45}
+.vote.on button svg{stroke:#fff}
+.ptitle{font-weight:600;font-size:17px;line-height:24px;margin:2px 0 4px}
+.who{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;line-height:18px;color:#56615B}
+.who b{color:#1E2A24;font-weight:600}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sk{background:linear-gradient(90deg,#EFE9DC 0,#F7F3EA 50%,#EFE9DC 100%);background-size:200% 100%;animation:sh 1.2s linear infinite;border-radius:6px}
+@keyframes sh{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.sk{animation:none}}
+.state{text-align:center;padding:40px 20px}
+.state svg{margin-bottom:8px}
+.seg{display:inline-flex;padding:3px;background:#EFE9DC;border-radius:10px;gap:2px}
+.seg a,.seg span{min-height:36px;display:inline-flex;align-items:center;padding:0 14px;border-radius:8px;font-weight:600;font-size:14px;color:#56615B;text-decoration:none}
+.seg .on{background:#FFFDF8;color:#1E2A24;box-shadow:0 1px 0 #E2DACB}
+.tabs{display:flex;gap:4px;border-bottom:1px solid #E2DACB}
+.tabs a{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;font-weight:600;color:#56615B;text-decoration:none;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs a.on{color:#1E2A24;border-color:#1F5B45}
+/* shell */
+.app{display:flex;flex:1}
+.side{width:248px;flex:none;border-right:1px solid #E2DACB;background:#EFE9DC;padding:20px 12px;display:flex;flex-direction:column;gap:2px}
+.side a.it{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:10px;color:#1E2A24;text-decoration:none;font-weight:500}
+.side a.it.on{background:#FFFDF8;color:#1F5B45;font-weight:700;box-shadow:0 1px 0 #E2DACB}
+.side a.it.on svg{stroke:#1F5B45}
+.side .sub{font-size:14px;min-height:38px;color:#56615B}
+.soon{margin-left:auto;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:#FFFDF8;border:1px solid #E2DACB;border-radius:6px;padding:0 5px;color:#56615B}
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 32px;border-bottom:1px solid #E2DACB;background:#F7F3EA;position:sticky;top:0;z-index:3}
+.top .wm{display:none}
+.ib{position:relative;width:44px;height:44px;border-radius:10px;border:1px solid #E2DACB;background:#FFFDF8;display:grid;place-items:center;text-decoration:none}
+.cnt{position:absolute;top:-5px;right:-5px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#A8372A;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;border:2px solid #F7F3EA}
+.page{padding:28px 32px 48px;max-width:1180px;width:100%}
+.tabbar{display:none}
+@media (max-width:959px){
+ .side{display:none}
+ .top{padding:8px 16px}
+ .top .wm{display:block}
+ .top .crumb{display:none}
+ .page{padding:16px 16px 96px}
+ .tabbar{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;position:fixed;left:0;right:0;bottom:0;height:64px;background:#FFFDF8;border-top:1px solid #E2DACB;z-index:5}
+ .tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:600;color:#56615B;text-decoration:none;border-top:3px solid transparent}
+ .tabbar a.on{color:#1F5B45;border-color:#1F5B45}
+ .tabbar a.on svg{stroke:#1F5B45}
+ .dk{display:none !important}
+}
+@media (min-width:960px){.ph{display:none !important}}
+/* prototype state bar */
+.bar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:8px 32px;background:#1E2A24;color:#F7F3EA;font-size:13px}
+.bar label{padding:3px 10px;border-radius:999px;border:1px solid #56615B;cursor:pointer}
+@media (max-width:959px){.bar{padding:8px 16px}.bar b{width:100%}}
+.st{position:absolute;opacity:0;pointer-events:none}
+.v{display:none}
+#Sa:checked~.bar label[for=Sa]{background:#F5C842;color:#1E2A24;border-color:#F5C842}#Sa:checked~.app .v-a{display:block}#Sa:checked~.app .vf-a{display:flex}#Sa:checked~.app .vh-a{display:none !important}#Sb:checked~.bar label[for=Sb]{background:#F5C842;color:#1E2A24;border-color:#F5C842}#Sb:checked~.app .v-b{display:block}#Sb:checked~.app .vf-b{display:flex}#Sb:checked~.app .vh-b{display:none !important}</style>
+<style>
+.plate{width:72px;flex:none;text-align:center;padding:5px 2px;border-radius:6px;color:#fff;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:14px;line-height:17px}
+.plate span{display:block;font-family:"Inter Tight";font-size:9.5px;letter-spacing:.06em;font-weight:600}
+.leg{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px dashed #E2DACB}
+.src{font-size:12px;line-height:16px;color:#56615B}
+.warn{color:#9A4A12;font-weight:700}
+.opt{padding:16px 18px}
+.opt.on{border:2px solid #1F5B45}
+.tp{display:grid;grid-template-columns:400px 1fr;gap:20px;align-items:start}
+.mapc{position:sticky;top:84px}
+@media (max-width:959px){.tp{display:block}.mapc{position:static;margin-bottom:12px}}
+.prose h2{font-family:"Bricolage Grotesque",sans-serif;font-size:21px;line-height:28px;margin:28px 0 8px}
+.prose p,.prose li{font-size:16px;line-height:26px;max-width:68ch}
+.step{display:grid;grid-template-columns:36px 1fr;gap:12px;padding:12px 0;border-top:1px solid #E2DACB}
+.step b.n{width:32px;height:32px;border-radius:999px;background:#1F5B45;color:#fff;display:grid;place-items:center;font-size:14px}
+</style></helmet>
+<div style="min-height:100vh;display:flex;flex-direction:column">
+<input type="radio" name="st" id="Sa" class="st" checked><input type="radio" name="st" id="Sb" class="st">
+<div class="bar"><b style="margin-right:6px">Prototype state</b><label for="Sa">Article</label><label for="Sb">Page not found</label></div>
+<div class="app">
+<nav class="side" aria-label="Main">
+<a href="Home.dc.html" class="d" style="font-weight:800;font-size:22px;color:#1E2A24;text-decoration:none;padding:4px 12px 20px">KU<span style="color:#1F5B45">Connect</span></a>
+<a class="it" href="Home.dc.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1E2A24" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Home</a><a class="it" href="Batch.dc.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1E2A24" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.6c2.7.2 4.6 1.9 5.3 4.9"/></svg>My batch</a><a class="it" href="Walls.dc.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1E2A24" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>Walls</a><a class="it" href="Trip.dc.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1E2A24" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 11h16M8 17v3M16 17v3"/></svg>Trip</a><a class="it on" href="More.dc.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1E2A24" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg>More</a><div class="lbl" style="padding:16px 12px 6px">More</div><a class="it sub" href="Guide.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#56615B" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h7"/></svg>First things first</a><a class="it sub" href="Profile.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#56615B" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Profile</a><a class="it sub" href="Soon.dc.html">Events<span class="soon">Soon</span></a><a class="it sub" href="Soon.dc.html">Marketplace<span class="soon">Soon</span></a><a class="it sub" href="Soon.dc.html">Lost and found<span class="soon">Soon</span></a><a class="it sub" href="Soon.dc.html">Student deals<span class="soon">Soon</span></a>
+<div style="margin-top:auto;padding:16px 12px 0" class="meta">Not an official University of Karachi service.</div>
+</nav>
+<div class="main">
+<header class="top">
+<a href="Home.dc.html" class="d wm" style="font-weight:800;font-size:20px;color:#1E2A24;text-decoration:none">KU<span style="color:#1F5B45">Connect</span></a>
+<div class="crumb meta" style="font-size:14px">More / First things first</div>
+<div class="row" style="gap:10px"><a class="ib" href="Messages.dc.html" aria-label="Messages, 2 new requests"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1E2A24" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span class="cnt">2</span></a><a href="Profile.dc.html" class="av dk" style="text-decoration:none" aria-label="Your profile">HK</a></div>
+</header>
+<main class="page">
+<div style="max-width:760px"><div class="vh-b"><a href="Guide.dc.html" class="row" style="gap:6px;color:#1F5B45;font-weight:600;text-decoration:none;margin-bottom:14px;min-height:36px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1F5B45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M15 5l-7 7 7 7"/></svg>First things first</a>
+<article class="prose card" style="padding:28px;border-radius:16px"><div class="lbl">Getting around</div><h1 class="d" style="margin:4px 0 8px;font-size:30px;line-height:36px;font-weight:800">Silver Jubilee Gate to UBIT on foot</h1>
+<div class="row" style="gap:16px;margin-bottom:8px"><span class="d" style="font-weight:800;font-size:22px;color:#1F5B45">18 min</span><span class="meta">About 1.4 km · flat · shade for half of it</span></div>
+<p style="margin:0 0 8px">If your point drops you at Silver Jubilee Gate, give yourself 20 minutes to reach UBIT, longer in the first week when you'll stop to check the signs.</p>
+<h2>The route</h2><div class="step"><b class="n">1</b><div><b style="font-size:16px">Enter at Silver Jubilee Gate</b><p style="margin:2px 0 0;color:#1E2A24">Most points drop you just inside the gate. Keep the gate behind you.</p></div></div><div class="step"><b class="n">2</b><div><b style="font-size:16px">Walk straight along the main road</b><p style="margin:2px 0 0;color:#1E2A24">Follow the main road for about 8 minutes. You'll pass the administration block on your right.</p></div></div><div class="step"><b class="n">3</b><div><b style="font-size:16px">Turn left at the second roundabout</b><p style="margin:2px 0 0;color:#1E2A24">Look for the signboards pointing to the Department of Computer Science.</p></div></div><div class="step"><b class="n">4</b><div><b style="font-size:16px">UBIT is the building with the big front steps</b><p style="margin:2px 0 0;color:#1E2A24">Classes for first years are usually on the ground and first floor. Ask at reception if your room isn't listed.</p></div></div>
+<h2>Good to know</h2><ul style="margin:0;padding-left:20px"><li>Points start leaving from 1:30 PM. Leave UBIT by 1:10 PM to make the walk back.</li><li>Carry water from April to October. The middle stretch has little shade.</li><li>Coming from Maskan Gate is shorter: about 12 minutes.</li></ul>
+<div class="row" style="margin-top:24px;padding-top:16px;border-top:1px solid #E2DACB;justify-content:space-between"><span class="meta">Written by the KU Connect team · checked Dec 2026</span><a href="Trip.dc.html" class="btn sec sm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1E2A24" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 11h16M8 17v3M16 17v3"/></svg>Plan the whole trip</a></div></article>
+<p class="meta" style="margin:12px 0 0">Sample content for the prototype. The team will write the real route after walking it.</p></div><div class="v v-b"><div class="card state" style="padding:56px 20px"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#56615B" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h7"/></svg><h1 class="d" style="margin:6px 0;font-size:24px">This guide page isn't here anymore</h1><p class="meta" style="margin:0 0 16px;font-size:15px">It may have been renamed or merged into another page.</p><a href="Guide.dc.html" class="btn sec">See all guide pages</a></div></div></div>
+</main>
+</div>
+<nav class="tabbar" aria-label="Main"><a class="" href="Home.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#56615B" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Home</a><a class="" href="Batch.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#56615B" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.6c2.7.2 4.6 1.9 5.3 4.9"/></svg>My batch</a><a class="" href="Walls.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#56615B" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>Walls</a><a class="" href="Trip.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#56615B" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 11h16M8 17v3M16 17v3"/></svg>Trip</a><a class="on" href="More.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#56615B" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg>More</a></nav>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1250}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

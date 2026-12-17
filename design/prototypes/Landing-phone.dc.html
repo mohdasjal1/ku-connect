@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KU Connect · Landing phone</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter+Tight:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;background:#F7F3EA;color:#1E2A24;font:15px/23px "Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box;min-width:0}
+.d{font-family:"Bricolage Grotesque","Inter Tight",sans-serif}
+.btn{min-height:48px;display:flex;align-items:center;justify-content:center;padding:0 20px;border-radius:10px;font-weight:600;text-decoration:none;font-size:16px}
+.pri{background:#1F5B45;color:#fff}.sec{background:#FFFDF8;color:#1E2A24;border:1px solid #948A78}
+.card{background:#FFFDF8;border:1px solid #E2DACB;border-radius:10px;box-shadow:0 1px 0 #E2DACB,0 2px 0 #E2DACB;padding:16px}
+.lbl{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#56615B}
+.leg{display:grid;grid-template-columns:64px 1fr auto;gap:10px;padding:10px 0;border-bottom:1px dashed #E2DACB;align-items:center}
+.plate{text-align:center;padding:5px 2px;border-radius:6px;color:#fff;font-weight:800;font-size:13px;line-height:16px}
+.plate span{display:block;font-family:"Inter Tight";font-size:9px;letter-spacing:.06em;font-weight:600}
+.src{font-size:12px;line-height:16px;color:#56615B}
+</style>
+</helmet>
+<div style="width:100%;min-height:100vh">
+  <header style="position:sticky;top:0;z-index:2;background:#F7F3EA;border-bottom:1px solid #E2DACB;padding:10px 16px;display:flex;align-items:center;justify-content:space-between">
+    <a href="Landing-phone.dc.html" class="d" style="font-weight:800;font-size:20px;color:#1E2A24;text-decoration:none">KU<span style="color:#1F5B45">Connect</span></a>
+    <div style="display:flex;gap:4px;align-items:center">
+      <a href="Login-phone.dc.html" style="min-height:44px;display:flex;align-items:center;padding:0 12px;color:#1F5B45;font-weight:600;text-decoration:none">Log in</a>
+      <button aria-label="Open menu" style="width:44px;height:44px;border:1px solid #E2DACB;background:#FFFDF8;border-radius:10px;display:grid;place-items:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1E2A24" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </header>
+
+  <section style="padding:28px 16px 32px">
+    <span class="d" style="display:inline-block;font-weight:800;font-size:14px;padding:2px 8px;background:#F5C842;border-radius:6px;transform:rotate(-2deg);box-shadow:inset 0 0 0 1.5px #1E2A24">Admissions 2027 are open</span>
+    <h1 class="d" style="margin:16px 0 12px;font-size:40px;line-height:42px;font-weight:800;letter-spacing:-.02em">Meet your batch before day one.</h1>
+    <p style="margin:0 0 20px;font-size:16px;line-height:25px;color:#56615B">Find your batchmates, ask seniors anything, and plan the trip from home to your department.</p>
+    <div style="display:grid;gap:10px">
+      <a href="Signup-phone.dc.html" class="btn pri">Find my batch</a>
+      <a href="#trip" class="btn sec">Plan my trip to KU</a>
+    </div>
+    <p style="margin:12px 0 0;font-size:13px;line-height:18px;color:#56615B;text-align:center">Free for every KU student. Sign up with your admission fee voucher.</p>
+
+    <div class="card" style="margin-top:28px;transform:rotate(1deg);border-radius:16px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <div><div class="lbl">My batch</div><div class="d" style="font-size:20px;font-weight:800">UBIT · BSCS</div></div>
+        <span class="d" style="font-weight:800;font-size:15px;padding:2px 8px;background:#F5C842;border-radius:6px;transform:rotate(-3deg);box-shadow:inset 0 0 0 1.5px #1E2A24">2027</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid #E2DACB;border-radius:10px;background:#F7F3EA;margin-bottom:8px"><span style="width:32px;height:32px;border-radius:999px;background:#DCEBE3;color:#1F5B45;font-weight:700;font-size:12px;display:grid;place-items:center">HK</span><div style="flex:1"><div style="font-weight:600">Hira Khan</div><div class="src" style="font-size:13px">UBIT · BSCS 2027</div></div></div>
+      <div style="padding:10px 12px;border-radius:10px;background:#FCEFC0"><div style="font-weight:600">Who's coming from Gulshan on the 7th?</div><div class="src" style="font-size:13px">Ayesha Siddiqui · 14 replies</div></div>
+      <div class="src" style="margin-top:10px;font-size:13px">42 of your batchmates have joined</div>
+    </div>
+  </section>
+
+  <section style="background:#EFE9DC;border-top:1px solid #E2DACB;border-bottom:1px solid #E2DACB;padding:28px 16px;display:grid;gap:12px">
+    <article class="card"><div style="display:flex;gap:12px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1F5B45" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.6c2.7.2 4.6 1.9 5.3 4.9"/></svg><div><h2 class="d" style="margin:0 0 4px;font-size:18px;line-height:24px">Your batch, before orientation</h2><p style="margin:0;color:#56615B">Post on the batch wall and send a message request to anyone in it.</p></div></div></article>
+    <article class="card"><div style="display:flex;gap:12px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1F5B45" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><div><h2 class="d" style="margin:0 0 4px;font-size:18px;line-height:24px">Ask seniors anything</h2><p style="margin:0;color:#56615B">The general wall is for every KU student. Your department wall is just for your department.</p></div></div></article>
+    <article class="card"><div style="display:flex;gap:12px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1F5B45" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 11h16M8 17v3M16 17v3"/></svg><div><h2 class="d" style="margin:0 0 4px;font-size:18px;line-height:24px">Home to your department</h2><p style="margin:0;color:#56615B">Chingchi, bus, KU point and the walk from the gate, in one plan.</p></div></div></article>
+  </section>
+
+  <section id="trip" style="padding:32px 16px">
+    <div class="lbl">Trip planner</div>
+    <h2 class="d" style="margin:6px 0 10px;font-size:28px;line-height:32px;font-weight:800">Silver Jubilee Gate is not the end of the trip.</h2>
+    <p style="margin:0 0 16px;color:#56615B">Some departments are an 18 minute walk from the main gate. The planner covers every leg.</p>
+    <div class="card">
+      <div style="font-weight:600">Gulshan Block 13 to UBIT</div>
+      <div class="src" style="font-size:13px;padding-bottom:8px;border-bottom:1px solid #E2DACB">About 64 min · about Rs 100</div>
+      <div class="leg"><div class="plate d" style="background:#2D4F8A"><span>CHINGCHI</span>Blk 13</div><div><div style="font-weight:600;line-height:20px">To Gulshan Chowrangi</div><div class="src">Team survey, Dec 2026</div></div><b>10m</b></div>
+      <div class="leg"><div class="plate d" style="background:#9A4A12"><span>BUS</span>W-11</div><div><div style="font-weight:600;line-height:20px">To NIPA Chowrangi</div><div class="src">DAR Lab, Oct 2024 · <b style="color:#9A4A12">may have changed</b></div></div><b>14m</b></div>
+      <div class="leg"><div class="plate d" style="background:#1F5B45"><span>POINT</span>9</div><div><div style="font-weight:600;line-height:20px">To Silver Jubilee Gate</div><div class="src">KU point list, June 2025</div></div><b>22m</b></div>
+      <div class="leg" style="border:0"><div class="plate d" style="background:#FFFDF8;color:#1E2A24;box-shadow:inset 0 0 0 1.5px #56615B"><span>WALK</span>18 min</div><div><div style="font-weight:600;line-height:20px">Gate to UBIT</div><div class="src">Team-measured, Dec 2026</div></div><b>18m</b></div>
+    </div>
+    <a href="Signup-phone.dc.html" class="btn pri" style="margin-top:16px">Try the trip planner</a>
+  </section>
+
+  <section style="background:#1F5B45;color:#fff;padding:32px 16px">
+    <h2 class="d" style="margin:0 0 8px;font-size:26px;line-height:30px;font-weight:800">First things first</h2>
+    <p style="margin:0 0 16px;color:#DCEBE3">The gate-to-department walk, which canteen to try first, and the day-one basics. Written by seniors.</p>
+    <a href="#" class="btn" style="background:#F5C842;color:#1E2A24;font-weight:700">Read the fresher guide</a>
+  </section>
+
+  <footer style="padding:20px 16px 28px;font-size:13px;line-height:18px;color:#56615B">
+    A student project, not an official University of Karachi service.<br>Made by UBIT final-year students · 2026
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":2240}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

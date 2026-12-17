@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KU Connect · Admin users phone</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter+Tight:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;background:#F7F3EA;color:#1E2A24;font:15px/23px "Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box;min-width:0}
+.d{font-family:"Bricolage Grotesque","Inter Tight",sans-serif}
+a{color:#1F5B45}
+button{font:inherit;color:inherit}
+.meta{font-size:13px;line-height:18px;color:#56615B}
+.lbl{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#56615B}
+.btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 18px;border-radius:10px;font:600 15px "Inter Tight",sans-serif;text-decoration:none;border:0;cursor:pointer;white-space:nowrap}
+.pri{background:#1F5B45;color:#fff}.sec{background:#FFFDF8;color:#1E2A24;border:1px solid #948A78}.ghost{background:transparent;color:#1F5B45}
+.sm{min-height:36px;padding:0 12px;font-size:14px}
+.card{background:#FFFDF8;border:1px solid #E2DACB;border-radius:10px;box-shadow:0 1px 0 #E2DACB,0 2px 0 #E2DACB}
+.inp{width:100%;min-height:44px;padding:0 14px;border:1px solid #948A78;border-radius:10px;background:#FFFDF8;font:16px "Inter Tight",sans-serif;color:#1E2A24}
+.av{width:36px;height:36px;flex:none;border-radius:999px;background:#DCEBE3;color:#1F5B45;font-weight:700;font-size:13px;display:inline-grid;place-items:center}
+.av.s{width:28px;height:28px;font-size:11px}
+.stamp{display:inline-block;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;padding:1px 8px;background:#F5C842;border-radius:6px;transform:rotate(-2deg);box-shadow:inset 0 0 0 1.5px #1E2A24}
+.tag{display:inline-flex;align-items:center;min-height:24px;padding:0 8px;border-radius:999px;background:#EFE9DC;font-size:12px;font-weight:600;color:#56615B}
+.q{display:inline-flex;align-items:center;min-height:22px;padding:0 7px;border-radius:6px;background:#FCEFC0;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#1E2A24}
+.ok{display:inline-flex;align-items:center;gap:4px;min-height:22px;padding:0 7px;border-radius:6px;background:#DCEBE3;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#1F5B45}
+.pts{font-size:12px;font-weight:700;color:#1F5B45;background:#DCEBE3;border-radius:999px;padding:0 6px}
+.post{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:16px;text-decoration:none;color:#1E2A24}
+.vote{display:flex;flex-direction:column;align-items:center;gap:0;padding-top:2px}
+.vote button{width:40px;height:36px;border:1px solid #E2DACB;background:#FFFDF8;border-radius:10px;display:grid;place-items:center;cursor:pointer}
+.vote b{font-size:14px;margin-top:2px}
+.vote.on button{background:#1F5B45;border-color:#1F5B45}
+.vote.on button svg{stroke:#fff}
+.ptitle{font-weight:600;font-size:17px;line-height:24px;margin:2px 0 4px}
+.who{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;line-height:18px;color:#56615B}
+.who b{color:#1E2A24;font-weight:600}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sk{background:linear-gradient(90deg,#EFE9DC 0,#F7F3EA 50%,#EFE9DC 100%);background-size:200% 100%;animation:sh 1.2s linear infinite;border-radius:6px}
+@keyframes sh{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.sk{animation:none}}
+.state{text-align:center;padding:40px 20px}
+.state svg{margin-bottom:8px}
+.seg{display:inline-flex;padding:3px;background:#EFE9DC;border-radius:10px;gap:2px}
+.seg a,.seg span{min-height:36px;display:inline-flex;align-items:center;padding:0 14px;border-radius:8px;font-weight:600;font-size:14px;color:#56615B;text-decoration:none}
+.seg .on{background:#FFFDF8;color:#1E2A24;box-shadow:0 1px 0 #E2DACB}
+.tabs{display:flex;gap:4px;border-bottom:1px solid #E2DACB}
+.tabs a{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;font-weight:600;color:#56615B;text-decoration:none;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs a.on{color:#1E2A24;border-color:#1F5B45}
+/* shell */
+.app{display:flex;flex:1}
+.side{width:248px;flex:none;border-right:1px solid #E2DACB;background:#EFE9DC;padding:20px 12px;display:flex;flex-direction:column;gap:2px}
+.side a.it{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:10px;color:#1E2A24;text-decoration:none;font-weight:500}
+.side a.it.on{background:#FFFDF8;color:#1F5B45;font-weight:700;box-shadow:0 1px 0 #E2DACB}
+.side a.it.on svg{stroke:#1F5B45}
+.side .sub{font-size:14px;min-height:38px;color:#56615B}
+.soon{margin-left:auto;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:#FFFDF8;border:1px solid #E2DACB;border-radius:6px;padding:0 5px;color:#56615B}
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 32px;border-bottom:1px solid #E2DACB;background:#F7F3EA;position:sticky;top:0;z-index:3}
+.top .wm{display:none}
+.ib{position:relative;width:44px;height:44px;border-radius:10px;border:1px solid #E2DACB;background:#FFFDF8;display:grid;place-items:center;text-decoration:none}
+.cnt{position:absolute;top:-5px;right:-5px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#A8372A;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;border:2px solid #F7F3EA}
+.page{padding:28px 32px 48px;max-width:1180px;width:100%}
+.tabbar{display:none}
+@media (max-width:959px){
+ .side{display:none}
+ .top{padding:8px 16px}
+ .top .wm{display:block}
+ .top .crumb{display:none}
+ .page{padding:16px 16px 96px}
+ .tabbar{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;position:fixed;left:0;right:0;bottom:0;height:64px;background:#FFFDF8;border-top:1px solid #E2DACB;z-index:5}
+ .tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:600;color:#56615B;text-decoration:none;border-top:3px solid transparent}
+ .tabbar a.on{color:#1F5B45;border-color:#1F5B45}
+ .tabbar a.on svg{stroke:#1F5B45}
+ .dk{display:none !important}
+}
+@media (min-width:960px){.ph{display:none !important}}
+/* prototype state bar */
+.bar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:8px 32px;background:#1E2A24;color:#F7F3EA;font-size:13px}
+.bar label{padding:3px 10px;border-radius:999px;border:1px solid #56615B;cursor:pointer}
+@media (max-width:959px){.bar{padding:8px 16px}.bar b{width:100%}}
+.st{position:absolute;opacity:0;pointer-events:none}
+.v{display:none}
+#Sa:checked~.bar label[for=Sa]{background:#F5C842;color:#1E2A24;border-color:#F5C842}#Sa:checked~.app .v-a{display:block}#Sa:checked~.app .vf-a{display:flex}#Sa:checked~.app .vh-a{display:none !important}#Sb:checked~.bar label[for=Sb]{background:#F5C842;color:#1E2A24;border-color:#F5C842}#Sb:checked~.app .v-b{display:block}#Sb:checked~.app .vf-b{display:flex}#Sb:checked~.app .vh-b{display:none !important}#Sc:checked~.bar label[for=Sc]{background:#F5C842;color:#1E2A24;border-color:#F5C842}#Sc:checked~.app .v-c{display:block}#Sc:checked~.app .vf-c{display:flex}#Sc:checked~.app .vh-c{display:none !important}#Sd:checked~.bar label[for=Sd]{background:#F5C842;color:#1E2A24;border-color:#F5C842}#Sd:checked~.app .v-d{display:block}#Sd:checked~.app .vf-d{display:flex}#Sd:checked~.app .vh-d{display:none !important}</style>
+</helmet>
+<div style="min-height:100vh;display:flex;flex-direction:column">
+<input type="radio" name="st" id="Sa" class="st" checked><input type="radio" name="st" id="Sb" class="st"><input type="radio" name="st" id="Sc" class="st"><input type="radio" name="st" id="Sd" class="st">
+<div class="bar"><b style="margin-right:6px">Prototype state</b><label for="Sa">User list</label><label for="Sb">User detail</label><label for="Sc">Ban confirm</label><label for="Sd">Banned</label></div>
+<div class="app">
+<nav class="side" aria-label="Main">
+<a href="Home-phone.dc.html" class="d" style="font-weight:800;font-size:22px;color:#1E2A24;text-decoration:none;padding:4px 12px 20px">KU<span style="color:#1F5B45">Connect</span></a>
+<a class="it on" href="AdminUsers-phone.dc.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1E2A24" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Users</a><a class="it" href="AdminReports-phone.dc.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1E2A24" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M5 21V4M5 4h12l-2 4 2 4H5"/></svg>Reports</a><a class="it" href="AdminGuide-phone.dc.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1E2A24" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h7"/></svg>Guide pages</a><div class="meta" style="padding:16px 12px">Signed in as Admin</div>
+<div style="margin-top:auto;padding:16px 12px 0" class="meta">Not an official University of Karachi service.</div>
+</nav>
+<div class="main">
+<header class="top">
+<a href="Home-phone.dc.html" class="d wm" style="font-weight:800;font-size:20px;color:#1E2A24;text-decoration:none">KU<span style="color:#1F5B45">Connect</span></a>
+<div class="crumb meta" style="font-size:14px">Admin / Users</div>
+<div class="row" style="gap:10px"><span class="stamp" style="font-size:13px">Admin</span><a href="Login-phone.dc.html" class="btn sec sm">Log out</a></div>
+</header>
+<main class="page">
+<h1 class="d" style="margin:0 0 16px;font-size:28px;line-height:34px;font-weight:800">Users</h1><div class="vh-b vh-c vh-d"><div class="row" style="margin-bottom:12px"><label style="position:relative;flex:1 1 260px"><span style="position:absolute;left:12px;top:12px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#56615B" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span><input class="inp" style="padding-left:38px" placeholder="Search by name or email" aria-label="Search users"></label><span class="inp" style="flex:0 1 200px;display:flex;align-items:center;justify-content:space-between">All statuses<span>▾</span></span></div><div class="card" style="overflow-x:auto;padding:0"><table style="width:100%;border-collapse:collapse;font-size:14px"><thead><tr class="lbl" style="text-align:left;background:#EFE9DC"><th style="padding:10px 12px">Name</th><th class="dk" style="padding:10px 12px">Email</th><th style="padding:10px 12px">Department · batch</th><th class="dk" style="padding:10px 12px">Joined</th><th style="padding:10px 12px">Status</th></tr></thead><tbody><tr style="border-top:1px solid #E2DACB"><td style="padding:10px 12px"><div class="row" style="flex-wrap:nowrap"><span class="av s">HK</span><b>Hira Khan</b></div></td><td class="dk" style="padding:10px 12px">hira.khan@gmail.com</td><td style="padding:10px 12px">Computer Science · BSCS 2027</td><td class="dk" style="padding:10px 12px">3 Dec 2026</td><td style="padding:10px 12px"><span class="tag" style="background:#DCEBE3;color:#1F5B45">Active</span></td></tr><tr style="border-top:1px solid #E2DACB"><td style="padding:10px 12px"><div class="row" style="flex-wrap:nowrap"><span class="av s">FA</span><b>Faraz Ahmed</b></div></td><td class="dk" style="padding:10px 12px">faraz.a92@gmail.com</td><td style="padding:10px 12px">Applied Physics · BS 2026</td><td class="dk" style="padding:10px 12px">1 Dec 2026</td><td style="padding:10px 12px"><span class="tag" style="background:#FCEFC0;color:#1E2A24">3 reports</span></td></tr><tr style="border-top:1px solid #E2DACB"><td style="padding:10px 12px"><div class="row" style="flex-wrap:nowrap"><span class="av s">SQ</span><b>Sana Qureshi</b></div></td><td class="dk" style="padding:10px 12px">sanaq.ku@gmail.com</td><td style="padding:10px 12px">Mass Comm · BS 2027</td><td class="dk" style="padding:10px 12px">5 Dec 2026</td><td style="padding:10px 12px"><span class="tag" style="background:#DCEBE3;color:#1F5B45">Active</span></td></tr><tr style="border-top:1px solid #E2DACB"><td style="padding:10px 12px"><div class="row" style="flex-wrap:nowrap"><span class="av s">UR</span><b>Usman Raza</b></div></td><td class="dk" style="padding:10px 12px">usman.raza@outlook.com</td><td style="padding:10px 12px">Business Admin · BBA 2025</td><td class="dk" style="padding:10px 12px">28 Nov 2026</td><td style="padding:10px 12px"><span class="tag" style="background:#DCEBE3;color:#1F5B45">Active</span></td></tr><tr style="border-top:1px solid #E2DACB"><td style="padding:10px 12px"><div class="row" style="flex-wrap:nowrap"><span class="av s">ZK</span><b>Zoya Kazmi</b></div></td><td class="dk" style="padding:10px 12px">zoyakazmi@gmail.com</td><td style="padding:10px 12px">Pharmacy · PharmD 2027</td><td class="dk" style="padding:10px 12px">9 Dec 2026</td><td style="padding:10px 12px"><span class="tag" style="background:#F6DDD7;color:#A8372A">Banned</span></td></tr></tbody></table></div></div><div class="v v-b"><section class="card" style="padding:20px"><div class="row" style="margin-bottom:12px"><span class="av" style="width:48px;height:48px;font-size:16px">FA</span><div style="flex:1"><b style="font-size:17px">Faraz Ahmed</b><div class="meta">faraz.a92@gmail.com</div></div></div>
+<div class="row" style="justify-content:space-between;padding:12px 0;border-top:1px solid #E2DACB;flex-wrap:nowrap"><div><div class="meta">Department · batch</div><div style="font-weight:600">Applied Physics · BS 2026</div></div></div><div class="row" style="justify-content:space-between;padding:12px 0;border-top:1px solid #E2DACB;flex-wrap:nowrap"><div><div class="meta">Joined</div><div style="font-weight:600">1 Dec 2026</div></div></div><div class="row" style="justify-content:space-between;padding:12px 0;border-top:1px solid #E2DACB;flex-wrap:nowrap"><div><div class="meta">Reports against</div><div style="font-weight:600">3 (2 replies, 1 post)</div></div><a href="AdminReports-phone.dc.html" class="btn sec sm">View</a></div>
+<div class="lbl" style="margin:14px 0 8px">Fee voucher</div><div style="aspect-ratio:4/3;border-radius:10px;background:#FFFDF8;border:1px solid #E2DACB;padding:14px;font-size:11px;line-height:15px;color:#56615B;position:relative;overflow:hidden;transform:rotate(-1deg)"><b style="color:#1E2A24;font-size:12px">ADMISSION FEE VOUCHER</b><div style="margin:6px 0;height:1px;background:#E2DACB"></div>Name: Faraz Ahmed<br>Program: BS Applied Physics<br>Challan no: 2026-•••••<br>Amount: Rs ••,•••<div style="position:absolute;right:12px;bottom:12px;padding:4px 8px;border:2px solid #1F5B45;color:#1F5B45;font-weight:700;transform:rotate(-8deg)">PAID</div><div style="position:absolute;left:14px;bottom:10px" class="meta">Sample image</div></div>
+<div class="row" style="margin-top:16px"><button class="btn" style="background:#A8372A;color:#fff;flex:1">Ban user</button></div><p class="meta" style="margin:8px 0 0">Banned users can't log in. Their content stays, shown as "Removed user".</p></section></div><div class="v v-c"><section class="card" style="padding:20px"><div class="row" style="margin-bottom:12px"><span class="av" style="width:48px;height:48px;font-size:16px">FA</span><div style="flex:1"><b style="font-size:17px">Faraz Ahmed</b><div class="meta">faraz.a92@gmail.com</div></div></div>
+<div class="row" style="justify-content:space-between;padding:12px 0;border-top:1px solid #E2DACB;flex-wrap:nowrap"><div><div class="meta">Department · batch</div><div style="font-weight:600">Applied Physics · BS 2026</div></div></div><div class="row" style="justify-content:space-between;padding:12px 0;border-top:1px solid #E2DACB;flex-wrap:nowrap"><div><div class="meta">Joined</div><div style="font-weight:600">1 Dec 2026</div></div></div><div class="row" style="justify-content:space-between;padding:12px 0;border-top:1px solid #E2DACB;flex-wrap:nowrap"><div><div class="meta">Reports against</div><div style="font-weight:600">3 (2 replies, 1 post)</div></div><a href="AdminReports-phone.dc.html" class="btn sec sm">View</a></div>
+<div class="lbl" style="margin:14px 0 8px">Fee voucher</div><div style="aspect-ratio:4/3;border-radius:10px;background:#FFFDF8;border:1px solid #E2DACB;padding:14px;font-size:11px;line-height:15px;color:#56615B;position:relative;overflow:hidden;transform:rotate(-1deg)"><b style="color:#1E2A24;font-size:12px">ADMISSION FEE VOUCHER</b><div style="margin:6px 0;height:1px;background:#E2DACB"></div>Name: Faraz Ahmed<br>Program: BS Applied Physics<br>Challan no: 2026-•••••<br>Amount: Rs ••,•••<div style="position:absolute;right:12px;bottom:12px;padding:4px 8px;border:2px solid #1F5B45;color:#1F5B45;font-weight:700;transform:rotate(-8deg)">PAID</div><div style="position:absolute;left:14px;bottom:10px" class="meta">Sample image</div></div>
+<div class="row" style="margin-top:16px"><button class="btn" style="background:#A8372A;color:#fff;flex:1">Ban user</button></div><p class="meta" style="margin:8px 0 0">Banned users can't log in. Their content stays, shown as "Removed user".</p></section><div style="position:fixed;inset:0;background:rgba(30,42,36,.45);z-index:9;display:grid;place-items:center;padding:16px"><div role="dialog" aria-modal="true" class="card" style="max-width:420px;width:100%;padding:24px;border-radius:16px"><h2 class="d" style="margin:0 0 8px;font-size:21px">Ban Faraz Ahmed?</h2><p style="margin:0 0 6px">He won't be able to log in. His posts, replies and messages stay, shown as "Removed user".</p><p class="meta" style="margin:0">You can unban him later from this page.</p><div class="row" style="justify-content:flex-end;margin-top:20px"><button class="btn sec">Cancel</button><button class="btn" style="background:#A8372A;color:#fff">Ban user</button></div></div></div></div><div class="v v-d"><section class="card" style="padding:20px"><div class="row" style="margin-bottom:12px"><span class="av" style="width:48px;height:48px;font-size:16px">FA</span><div style="flex:1"><b style="font-size:17px">Faraz Ahmed</b><div class="meta">faraz.a92@gmail.com</div></div></div>
+<div class="row" style="justify-content:space-between;padding:12px 0;border-top:1px solid #E2DACB;flex-wrap:nowrap"><div><div class="meta">Department · batch</div><div style="font-weight:600">Applied Physics · BS 2026</div></div></div><div class="row" style="justify-content:space-between;padding:12px 0;border-top:1px solid #E2DACB;flex-wrap:nowrap"><div><div class="meta">Joined</div><div style="font-weight:600">1 Dec 2026</div></div></div><div class="row" style="justify-content:space-between;padding:12px 0;border-top:1px solid #E2DACB;flex-wrap:nowrap"><div><div class="meta">Reports against</div><div style="font-weight:600">3 (2 replies, 1 post)</div></div><a href="AdminReports-phone.dc.html" class="btn sec sm">View</a></div>
+<div class="lbl" style="margin:14px 0 8px">Fee voucher</div><div style="aspect-ratio:4/3;border-radius:10px;background:#FFFDF8;border:1px solid #E2DACB;padding:14px;font-size:11px;line-height:15px;color:#56615B;position:relative;overflow:hidden;transform:rotate(-1deg)"><b style="color:#1E2A24;font-size:12px">ADMISSION FEE VOUCHER</b><div style="margin:6px 0;height:1px;background:#E2DACB"></div>Name: Faraz Ahmed<br>Program: BS Applied Physics<br>Challan no: 2026-•••••<br>Amount: Rs ••,•••<div style="position:absolute;right:12px;bottom:12px;padding:4px 8px;border:2px solid #1F5B45;color:#1F5B45;font-weight:700;transform:rotate(-8deg)">PAID</div><div style="position:absolute;left:14px;bottom:10px" class="meta">Sample image</div></div>
+<div class="row" style="margin-top:16px"><div class="row" style="flex:1;justify-content:space-between;padding:10px 12px;border-radius:10px;background:#F6DDD7"><b style="color:#A8372A">Banned 17 Dec 2026</b><button class="btn sec sm">Unban</button></div></div><p class="meta" style="margin:8px 0 0">Banned users can't log in. Their content stays, shown as "Removed user".</p></section><div role="status" style="position:fixed;left:50%;transform:translateX(-50%);bottom:88px;z-index:6;display:flex;gap:10px;align-items:center;padding:12px 16px;border-radius:10px;background:#1E2A24;color:#F7F3EA;font-weight:500;white-space:nowrap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F5C842" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Faraz Ahmed is banned</div></div>
+</main>
+</div>
+<nav class="tabbar" aria-label="Main"><a class="on" href="AdminUsers-phone.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#56615B" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Users</a><a class="" href="AdminReports-phone.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#56615B" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M5 21V4M5 4h12l-2 4 2 4H5"/></svg>Reports</a><a class="" href="AdminGuide-phone.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#56615B" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h7"/></svg>Guide pages</a></nav>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

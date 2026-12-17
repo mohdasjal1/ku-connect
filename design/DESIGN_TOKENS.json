@@ -1,0 +1,397 @@
+{
+  "$schema_note": "KU Connect design tokens v1. Values copied from the approved design system (design-system/tokens.json). Light theme only (Phase 1). Format: {value, type, usage}.",
+  "meta": {
+    "name": "KU Connect",
+    "version": 1,
+    "source": "design-system/tokens.json",
+    "themes": [
+      "light"
+    ],
+    "status": "Approved"
+  },
+  "color": {
+    "paper": {
+      "value": "#F7F3EA",
+      "type": "color",
+      "usage": "Page background everywhere. Warm notice-board paper."
+    },
+    "paper-raised": {
+      "value": "#FFFDF8",
+      "type": "color",
+      "usage": "Cards, sheets, inputs, chat bubbles from others."
+    },
+    "paper-sunk": {
+      "value": "#EFE9DC",
+      "type": "color",
+      "usage": "Sidebar, tab bar, grouped list background, skeleton blocks."
+    },
+    "line": {
+      "value": "#E2DACB",
+      "type": "color",
+      "usage": "Hairline borders and dividers on paper and paper-raised."
+    },
+    "line-strong": {
+      "value": "#948A78",
+      "type": "color",
+      "usage": "Input and control borders (3.3:1 on paper-raised). Not for card edges."
+    },
+    "ink": {
+      "value": "#1E2A24",
+      "type": "color",
+      "usage": "Primary text on paper, paper-raised, paper-sunk, highlight and every soft tint."
+    },
+    "ink-muted": {
+      "value": "#56615B",
+      "type": "color",
+      "usage": "Secondary text (meta, timestamps, helper text) on paper, paper-raised and paper-sunk. 5.8:1 on paper."
+    },
+    "green": {
+      "value": "#1F5B45",
+      "type": "color",
+      "usage": "Brand ink green: primary buttons, active nav, links, focus ring, KU point legs. Text in green on paper passes 7:1."
+    },
+    "green-deep": {
+      "value": "#16402F",
+      "type": "color",
+      "usage": "Pressed/hover state of green surfaces."
+    },
+    "green-soft": {
+      "value": "#DCEBE3",
+      "type": "color",
+      "usage": "Selected rows, own chat bubbles, accepted-answer band. Text on it is ink."
+    },
+    "on-green": {
+      "value": "#FFFFFF",
+      "type": "color",
+      "usage": "Text and icons on green and green-deep only."
+    },
+    "highlight": {
+      "value": "#F5C842",
+      "type": "color",
+      "usage": "Highlighter yellow: NEW markers, unread counts, the batch stamp. Never for text colour; text on it is ink."
+    },
+    "highlight-soft": {
+      "value": "#FCEFC0",
+      "type": "color",
+      "usage": "Highlighted text runs (search matches), info notices. Text on it is ink."
+    },
+    "brick": {
+      "value": "#A8372A",
+      "type": "color",
+      "usage": "Errors, destructive actions, report and block. Text in brick on paper-raised passes 6.4:1."
+    },
+    "brick-soft": {
+      "value": "#F6DDD7",
+      "type": "color",
+      "usage": "Error notice background. Text on it is ink; the icon is brick."
+    },
+    "on-brick": {
+      "value": "#FFFFFF",
+      "type": "color",
+      "usage": "Text on brick buttons only."
+    },
+    "bus": {
+      "value": "#9A4A12",
+      "type": "color",
+      "usage": "Public bus legs and route plates (W-11, D-7). White text on it passes 6.2:1."
+    },
+    "chingchi": {
+      "value": "#2D4F8A",
+      "type": "color",
+      "usage": "Chingchi and rickshaw legs. White text on it passes 8.1:1."
+    },
+    "walk": {
+      "value": "#56615B",
+      "type": "color",
+      "usage": "Walking legs: dotted line and outline plate. Same value as ink-muted, kept as its own name for the trip planner."
+    },
+    "focus-ring": {
+      "value": "#1F5B45",
+      "type": "color",
+      "usage": "Keyboard focus: 2px paper gap, then a 2px green ring."
+    }
+  },
+  "fontFamily": {
+    "display": {
+      "value": "\"Bricolage Grotesque\", \"Inter Tight\", system-ui, sans-serif",
+      "type": "fontFamily"
+    },
+    "sans": {
+      "value": "\"Inter Tight\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "type": "fontFamily"
+    }
+  },
+  "typography": {
+    "display-xl": {
+      "value": {
+        "fontFamily": "{fontFamily.display}",
+        "fontSize": "44px",
+        "lineHeight": "46px",
+        "fontWeight": 700,
+        "letterSpacing": "-0.02em"
+      },
+      "type": "typography"
+    },
+    "h1": {
+      "value": {
+        "fontFamily": "{fontFamily.display}",
+        "fontSize": "28px",
+        "lineHeight": "34px",
+        "fontWeight": 700,
+        "letterSpacing": "-0.01em"
+      },
+      "type": "typography"
+    },
+    "h2": {
+      "value": {
+        "fontFamily": "{fontFamily.display}",
+        "fontSize": "21px",
+        "lineHeight": "28px",
+        "fontWeight": 650
+      },
+      "type": "typography"
+    },
+    "plate": {
+      "value": {
+        "fontFamily": "{fontFamily.display}",
+        "fontSize": "15px",
+        "lineHeight": "18px",
+        "fontWeight": 800,
+        "letterSpacing": "0.02em"
+      },
+      "type": "typography"
+    },
+    "title": {
+      "value": {
+        "fontFamily": "{fontFamily.sans}",
+        "fontSize": "17px",
+        "lineHeight": "24px",
+        "fontWeight": 600
+      },
+      "type": "typography"
+    },
+    "body": {
+      "value": {
+        "fontFamily": "{fontFamily.sans}",
+        "fontSize": "15px",
+        "lineHeight": "23px",
+        "fontWeight": 400
+      },
+      "type": "typography"
+    },
+    "body-strong": {
+      "value": {
+        "fontFamily": "{fontFamily.sans}",
+        "fontSize": "15px",
+        "lineHeight": "23px",
+        "fontWeight": 600
+      },
+      "type": "typography"
+    },
+    "meta": {
+      "value": {
+        "fontFamily": "{fontFamily.sans}",
+        "fontSize": "13px",
+        "lineHeight": "18px",
+        "fontWeight": 450
+      },
+      "type": "typography"
+    },
+    "label": {
+      "value": {
+        "fontFamily": "{fontFamily.sans}",
+        "fontSize": "12px",
+        "lineHeight": "16px",
+        "fontWeight": 600,
+        "letterSpacing": "0.06em",
+        "textTransform": "uppercase"
+      },
+      "type": "typography"
+    }
+  },
+  "spacing": {
+    "space-1": {
+      "value": "4px",
+      "type": "dimension",
+      "usage": "Icon to label gap, tag inner padding."
+    },
+    "space-2": {
+      "value": "8px",
+      "type": "dimension",
+      "usage": "Between meta items; chip padding."
+    },
+    "space-3": {
+      "value": "12px",
+      "type": "dimension",
+      "usage": "Inside list rows; between stacked fields' label and input."
+    },
+    "space-4": {
+      "value": "16px",
+      "type": "dimension",
+      "usage": "Card padding on phone; page gutter on phone."
+    },
+    "space-5": {
+      "value": "24px",
+      "type": "dimension",
+      "usage": "Card padding on desktop; between cards in a feed."
+    },
+    "space-6": {
+      "value": "32px",
+      "type": "dimension",
+      "usage": "Between page sections; desktop page gutter."
+    },
+    "space-7": {
+      "value": "48px",
+      "type": "dimension",
+      "usage": "Landing page section rhythm."
+    }
+  },
+  "radius": {
+    "radius-sm": {
+      "value": "6px",
+      "type": "dimension",
+      "usage": "Tags, route plates, small chips."
+    },
+    "radius-md": {
+      "value": "10px",
+      "type": "dimension",
+      "usage": "Buttons, inputs, cards."
+    },
+    "radius-lg": {
+      "value": "16px",
+      "type": "dimension",
+      "usage": "Sheets, dialogs, chat bubbles."
+    },
+    "radius-pill": {
+      "value": "999px",
+      "type": "dimension",
+      "usage": "Count badges, segmented switch, avatar initials."
+    }
+  },
+  "shadow": {
+    "shadow-pin": {
+      "value": "0 1px 0 #E2DACB, 0 2px 0 #E2DACB",
+      "type": "shadow",
+      "usage": "Pinned card: a heavier bottom edge instead of a soft shadow."
+    },
+    "shadow-pop": {
+      "value": "0 10px 28px rgba(30,42,36,0.14)",
+      "type": "shadow",
+      "usage": "Menus, dialogs, toasts only."
+    }
+  },
+  "layout": {
+    "content-max": {
+      "value": "720px",
+      "type": "dimension",
+      "usage": "Max width of feeds, chat and forms on desktop."
+    },
+    "page-max": {
+      "value": "1180px",
+      "type": "dimension",
+      "usage": "Max width of the whole desktop frame."
+    },
+    "sidebar-w": {
+      "value": "248px",
+      "type": "dimension",
+      "usage": "Desktop left navigation width."
+    },
+    "tabbar-h": {
+      "value": "64px",
+      "type": "dimension",
+      "usage": "Phone bottom tab bar height (plus safe area)."
+    },
+    "breakpoint-desktop": {
+      "value": "960px",
+      "type": "dimension",
+      "usage": "At and above this width, the sidebar replaces the bottom tab bar."
+    }
+  },
+  "motion": {
+    "duration-fast": {
+      "value": "150ms",
+      "type": "duration",
+      "usage": "Hover and press, ease-out"
+    },
+    "duration-sheet": {
+      "value": "200ms",
+      "type": "duration",
+      "usage": "Sheets and dialogs"
+    },
+    "easing": {
+      "value": "ease-out",
+      "type": "cubicBezier"
+    },
+    "reduced-motion": {
+      "value": "none",
+      "type": "rule",
+      "usage": "All motion stops under prefers-reduced-motion"
+    }
+  },
+  "border": {
+    "hairline": {
+      "value": "1px solid {color.line}",
+      "type": "border",
+      "usage": "Cards, dividers"
+    },
+    "control": {
+      "value": "1px solid {color.line-strong}",
+      "type": "border",
+      "usage": "Inputs, outlined buttons"
+    },
+    "focus": {
+      "value": "0 0 0 2px {color.paper}, 0 0 0 4px {color.focus-ring}",
+      "type": "shadow",
+      "usage": "Keyboard focus ring (2px paper gap + 2px green)"
+    }
+  },
+  "icon": {
+    "set": {
+      "value": "Lucide (outline)",
+      "type": "other"
+    },
+    "stroke": {
+      "value": 1.75,
+      "type": "number"
+    },
+    "size-list": {
+      "value": "20px",
+      "type": "dimension"
+    },
+    "size-tabbar": {
+      "value": "24px",
+      "type": "dimension"
+    }
+  },
+  "size": {
+    "touch-target-min": {
+      "value": "44px",
+      "type": "dimension"
+    },
+    "button-height": {
+      "value": "44px",
+      "type": "dimension"
+    },
+    "button-height-sm": {
+      "value": "36px",
+      "type": "dimension",
+      "usage": "Desktop only"
+    },
+    "phone-frame": {
+      "value": "390x844",
+      "type": "other",
+      "usage": "Prototype phone frame; must also work at 360px (AC26)"
+    },
+    "desktop-frame": {
+      "value": "1280",
+      "type": "other",
+      "usage": "Prototype desktop width"
+    }
+  },
+  "unknowns": {
+    "dark-theme": "Not defined (out of scope, light only).",
+    "z-index-scale": "Not defined in the design system. Recommendation: tabbar 40, topbar 40, dialog 60, toast 70.",
+    "grid-columns": "No column grid defined; layout uses content-max 720 / page-max 1180 / sidebar 248.",
+    "breakpoints-other": "Only breakpoint-desktop 960px is defined."
+  }
+}

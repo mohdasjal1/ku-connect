@@ -1,0 +1,46 @@
+# Decisions log
+
+Append-only. Newest at the bottom of each section. Each decision has an ID (D-xxx), date, status and who made it. To change a decision, add a new one that supersedes it; never edit history.
+
+Status: **Approved** (team/owner decided), **Recommendation** (proposed, awaiting approval), **Superseded**.
+
+## Product and design decisions (Approved before handoff)
+
+| ID | Date | Decision | By | Source |
+|---|---|---|---|---|
+| D-001 | 2026-12 | Positioning "Meet your batch before day one"; batchmates are the main feature. | Team | Spec §16 |
+| D-002 | 2026-12 | Website first, mobile-first layout; native app later. | Team | Spec §16 |
+| D-003 | 2026-12 | Stack: Next.js (TS, Tailwind), Supabase, Prisma, Vercel; free plans. | Claude, accepted by team | Spec §5, §16 |
+| D-004 | 2026-12 | Architecture: Hybrid C. | Team | Spec §6 |
+| D-005 | 2026-12 | Phase 1 features: signup, My batch, messaging, Discover, walls, trip planner, First things first, admin. | Team | Spec §16 |
+| D-006 | 2026-12 | Verification: fee voucher upload; no admin approval for the 21st; automation later. | Team | Spec §16 |
+| D-007 | 2026-12 | Messaging: Instagram-style requests. | Team | Spec §16 |
+| D-008 | 2026-12 | Visibility: name, department and batch only. | Team | Spec §16 |
+| D-009 | 2026-12 | Walls: general (all), department (department only), batch (batch only). | Team | Spec §16 |
+| D-010 | 2026-12 | Batch wall posts require a title (user correction during spec review). | Asjal Amir | Spec F6 |
+| D-011 | 2026-12 | First things first: team-written, admin-edited. | Team | Spec §16 |
+| D-012 | 2026-12 | Reporting messages: Phase 2. | Team | Spec §16 |
+| D-013 | 2026-12 | Trip planner: one owner, research first, 2 or 3 seeded areas, ends at the department. | Team | Spec §16 |
+| D-014 | 2026-12 | Brands fictional for now. | Team | Spec §16 |
+| D-015 | 2026-12 | Values proposed by Claude and accepted, open to change: 7-day decline wait, two reply levels, points values, text limits, 20 requests/day, batch change once, walking-only gate leg, blocks don't hide wall content, 5 MB voucher limit, upvotes on the batch wall, accepted reply changeable, 3-second live-message target, deleted account content as "Removed user". | Claude, accepted by team | Spec §16 |
+| D-016 | 2026-12-17 | Design system "campus notice board" (paper, ink green, highlighter yellow; Bricolage Grotesque + Inter Tight; Lucide icons; no KU crest). | Asjal Amir | Design system artifact |
+| D-017 | 2026-12-17 | Light mode only for the 21st. | Asjal Amir | Conversation |
+| D-018 | 2026-12-17 | Screen groups 1–5 (23 screens, desktop + phone, all states) approved. Group 5 was approved without an automated visual check. | Asjal Amir | Conversation |
+| D-019 | 2026-12-17 | Recommended defaults accepted for the 8 High open questions: Q-01 (no report reasons; hide the line on S21), Q-03 (own content shows count only, no upvote button), Q-06b (S25 built from StateBlock as described), Q-07 (Supabase "Confirm email" off), Q-08 (server-only demo login behind `DEMO_LOGIN_ENABLED`, passwords only in server env), Q-10 (Leaflet + OpenStreetMap tiles with attribution), Q-11 (seed the listed departments), Q-26 (Admin demo row only on a demo-only project; off after evaluation). | Asjal Amir | OPEN_QUESTIONS.md |
+
+## Handoff recommendations (awaiting approval)
+
+| ID | Date | Recommendation | Related |
+|---|---|---|---|
+| D-100 | 2026-12-17 | Claude corrected the landing prototype (`Main.dc.html`): the Point 9 leg no longer shows "may have changed", because June 2025 data is newer than 2024 (BR17). The exported PNGs and saved prototype include this correction. Needs owner confirmation. | Q-22 |
+| D-101 | 2026-12-17 | Use Next.js App Router, `@supabase/ssr`, latest patched Next.js 16.x. | ARCHITECTURE.md |
+| D-102 | 2026-12-17 | Proposed routes and API contracts as in ARCHITECTURE.md and API_CONTRACTS.md. | — |
+| D-103 | 2026-12-17 | Proposed Prisma schema in DATABASE_REQUIREMENTS.md. | T-02 |
+| D-104 | 2026-12-17 | Recommended defaults for the remaining Medium and Low questions in OPEN_QUESTIONS.md (High ones approved in D-019). | — |
+| D-105 | 2026-12-17 | Git workflow: trunk `main` + short-lived feature branches + PR review (development/GIT_WORKFLOW.md). | — |
+
+## Implementation decisions (add during development)
+
+| ID | Date | Decision | By | Task / PR |
+|---|---|---|---|---|
+| | | | | |

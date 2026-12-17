@@ -1,0 +1,576 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "AdminGuide-phone.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "g5",
+      "title": "Admin · guide pages · phone",
+      "w": 390,
+      "x": 1360,
+      "y": 7138
+    },
+    "AdminGuide.dc.html": {
+      "expand": "fill",
+      "h": 1000,
+      "is_interactive": true,
+      "page": "g5",
+      "title": "Admin · guide pages · desktop",
+      "w": 1280,
+      "x": 0,
+      "y": 7138
+    },
+    "AdminReports-phone.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "g5",
+      "title": "Admin · reports · phone",
+      "w": 390,
+      "x": 1360,
+      "y": 5938
+    },
+    "AdminReports.dc.html": {
+      "expand": "fill",
+      "h": 1000,
+      "is_interactive": true,
+      "page": "g5",
+      "title": "Admin · reports · desktop",
+      "w": 1280,
+      "x": 0,
+      "y": 5938
+    },
+    "AdminUsers-phone.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "g5",
+      "title": "Admin · users · phone",
+      "w": 390,
+      "x": 1360,
+      "y": 4738
+    },
+    "AdminUsers.dc.html": {
+      "expand": "fill",
+      "h": 1000,
+      "is_interactive": true,
+      "page": "g5",
+      "title": "Admin · users · desktop",
+      "w": 1280,
+      "x": 0,
+      "y": 4738
+    },
+    "Batch-phone.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "g2",
+      "title": "My batch · wall · phone",
+      "w": 390,
+      "x": 1360,
+      "y": 1200
+    },
+    "Batch.dc.html": {
+      "expand": "fill",
+      "h": 1180,
+      "is_interactive": true,
+      "page": "g2",
+      "title": "My batch · wall · desktop",
+      "w": 1280,
+      "x": 0,
+      "y": 1200
+    },
+    "Batchmates-phone.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "g2",
+      "title": "My batch · batchmates · phone",
+      "w": 390,
+      "x": 1360,
+      "y": 2580
+    },
+    "Batchmates.dc.html": {
+      "expand": "fill",
+      "h": 1100,
+      "is_interactive": true,
+      "page": "g2",
+      "title": "My batch · batchmates · desktop",
+      "w": 1280,
+      "x": 0,
+      "y": 2580
+    },
+    "Chat-phone.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "g3",
+      "title": "Chat · phone",
+      "w": 390,
+      "x": 1360,
+      "y": 1100
+    },
+    "Chat.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "page": "g3",
+      "title": "Chat · desktop",
+      "w": 1280,
+      "x": 0,
+      "y": 1100
+    },
+    "Discover-phone.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "g3",
+      "title": "Discover and message request · phone",
+      "w": 390,
+      "x": 1360,
+      "y": 2200
+    },
+    "Discover.dc.html": {
+      "expand": "fill",
+      "h": 1000,
+      "is_interactive": true,
+      "page": "g3",
+      "title": "Discover and message request · desktop",
+      "w": 1280,
+      "x": 0,
+      "y": 2200
+    },
+    "Error-phone.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "g5",
+      "title": "Errors: 404, server, offline · phone",
+      "w": 390,
+      "x": 1360,
+      "y": 3694
+    },
+    "Error.dc.html": {
+      "expand": "fill",
+      "h": 760,
+      "is_interactive": true,
+      "page": "g5",
+      "title": "Errors: 404, server, offline · desktop",
+      "w": 1280,
+      "x": 0,
+      "y": 3694
+    },
+    "Forgot-phone.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "g1",
+      "title": "Forgot password · phone",
+      "w": 390,
+      "x": 1360,
+      "y": 4800
+    },
+    "Forgot.dc.html": {
+      "expand": "fill",
+      "h": 700,
+      "is_interactive": true,
+      "page": "g1",
+      "title": "Forgot password · desktop",
+      "w": 1280,
+      "x": 0,
+      "y": 4800
+    },
+    "Guide-phone.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "g4",
+      "title": "First things first · index · phone",
+      "w": 390,
+      "x": 1360,
+      "y": 1620
+    },
+    "Guide.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "page": "g4",
+      "title": "First things first · index · desktop",
+      "w": 1280,
+      "x": 0,
+      "y": 1620
+    },
+    "GuidePage-phone.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "g4",
+      "title": "First things first · page · phone",
+      "w": 390,
+      "x": 1360,
+      "y": 2720
+    },
+    "GuidePage.dc.html": {
+      "expand": "fill",
+      "h": 1250,
+      "is_interactive": true,
+      "page": "g4",
+      "title": "First things first · page · desktop",
+      "w": 1280,
+      "x": 0,
+      "y": 2720
+    },
+    "Home-phone.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "g2",
+      "title": "Home · phone",
+      "w": 390,
+      "x": 1360,
+      "y": 0
+    },
+    "Home.dc.html": {
+      "expand": "fill",
+      "h": 1000,
+      "is_interactive": true,
+      "page": "g2",
+      "title": "Home · desktop",
+      "w": 1280,
+      "x": 0,
+      "y": 0
+    },
+    "Landing-phone.dc.html": {
+      "h": 2280,
+      "page": "g1",
+      "title": "Landing · phone",
+      "w": 390,
+      "x": 1360,
+      "y": 0
+    },
+    "Login-phone.dc.html": {
+      "h": 1240,
+      "is_interactive": true,
+      "page": "g1",
+      "title": "Log in · phone",
+      "w": 390,
+      "x": 1360,
+      "y": 2400
+    },
+    "Login.dc.html": {
+      "expand": "fill",
+      "h": 820,
+      "is_interactive": true,
+      "page": "g1",
+      "title": "Log in · desktop",
+      "w": 1280,
+      "x": 0,
+      "y": 2400
+    },
+    "Main.dc.html": {
+      "expand": "fill",
+      "h": 1640,
+      "page": "g1",
+      "title": "Landing · desktop",
+      "w": 1280,
+      "x": 0,
+      "y": 0
+    },
+    "Messages-phone.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "g3",
+      "title": "Messages · chats and requests · phone",
+      "w": 390,
+      "x": 1360,
+      "y": 0
+    },
+    "Messages.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "page": "g3",
+      "title": "Messages · chats and requests · desktop",
+      "w": 1280,
+      "x": 0,
+      "y": 0
+    },
+    "More-phone.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "g5",
+      "title": "More · phone",
+      "w": 390,
+      "x": 1360,
+      "y": 1450
+    },
+    "More.dc.html": {
+      "expand": "fill",
+      "h": 1000,
+      "is_interactive": true,
+      "page": "g5",
+      "title": "More · desktop",
+      "w": 1280,
+      "x": 0,
+      "y": 1450
+    },
+    "NewPost-phone.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "g2",
+      "title": "New / edit post · phone",
+      "w": 390,
+      "x": 1360,
+      "y": 6860
+    },
+    "NewPost.dc.html": {
+      "expand": "fill",
+      "h": 1080,
+      "is_interactive": true,
+      "page": "g2",
+      "title": "New / edit post · desktop",
+      "w": 1280,
+      "x": 0,
+      "y": 6860
+    },
+    "Post-phone.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "g2",
+      "title": "Post detail · phone",
+      "w": 390,
+      "x": 1360,
+      "y": 5160
+    },
+    "Post.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "page": "g2",
+      "title": "Post detail · desktop",
+      "w": 1280,
+      "x": 0,
+      "y": 5160
+    },
+    "Profile-phone.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "g5",
+      "title": "Profile and settings · phone",
+      "w": 390,
+      "x": 1360,
+      "y": 0
+    },
+    "Profile.dc.html": {
+      "expand": "fill",
+      "h": 1250,
+      "is_interactive": true,
+      "page": "g5",
+      "title": "Profile and settings · desktop",
+      "w": 1280,
+      "x": 0,
+      "y": 0
+    },
+    "Signup-phone.dc.html": {
+      "h": 1040,
+      "is_interactive": true,
+      "page": "g1",
+      "title": "Sign up · phone (all steps, click through)",
+      "w": 390,
+      "x": 1360,
+      "y": 3640
+    },
+    "Signup.dc.html": {
+      "expand": "fill",
+      "h": 860,
+      "is_interactive": true,
+      "page": "g1",
+      "title": "Sign up · desktop (all steps, click through)",
+      "w": 1280,
+      "x": 0,
+      "y": 3640
+    },
+    "Soon-phone.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "g5",
+      "title": "Coming soon · phone",
+      "w": 390,
+      "x": 1360,
+      "y": 2650
+    },
+    "Soon.dc.html": {
+      "expand": "fill",
+      "h": 820,
+      "is_interactive": true,
+      "page": "g5",
+      "title": "Coming soon · desktop",
+      "w": 1280,
+      "x": 0,
+      "y": 2650
+    },
+    "Trip-phone.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "g4",
+      "title": "Trip planner · phone",
+      "w": 390,
+      "x": 1360,
+      "y": 0
+    },
+    "Trip.dc.html": {
+      "expand": "fill",
+      "h": 1420,
+      "is_interactive": true,
+      "page": "g4",
+      "title": "Trip planner · desktop",
+      "w": 1280,
+      "x": 0,
+      "y": 0
+    },
+    "Walls-phone.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "g2",
+      "title": "Walls · general and department · phone",
+      "w": 390,
+      "x": 1360,
+      "y": 3880
+    },
+    "Walls.dc.html": {
+      "expand": "fill",
+      "h": 1080,
+      "is_interactive": true,
+      "page": "g2",
+      "title": "Walls · general and department · desktop",
+      "w": 1280,
+      "x": 0,
+      "y": 3880
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-12-17T19:16:22Z",
+    "v": 1
+  },
+  "designSystems": [
+    {
+      "artifact": "https://claude.ai/artifact/GhMBUHiiZHBaaDMQh1i3Kd",
+      "copiedAt": "2026-12-17T19:16:22Z",
+      "namespace": "kuconnect",
+      "title": "KU Connect design system",
+      "version": null
+    }
+  ],
+  "launch": {
+    "page": "g3",
+    "view": "canvas"
+  },
+  "notes": {
+    "n1": {
+      "kind": "title1",
+      "maxW": 1750,
+      "page": "g1",
+      "text": "Group 1 · Landing, sign up, log in",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "n2": {
+      "kind": "title1",
+      "maxW": 1750,
+      "page": "g2",
+      "text": "Group 2 · Home, My batch, walls",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "n3": {
+      "kind": "title1",
+      "maxW": 1750,
+      "page": "g3",
+      "text": "Group 3 · Messages, Discover",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "n4": {
+      "kind": "title1",
+      "maxW": 1750,
+      "page": "g4",
+      "text": "Group 4 · Trip planner, First things first",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "n5": {
+      "kind": "title1",
+      "maxW": 1750,
+      "page": "g5",
+      "text": "Group 5 · Profile, More, coming soon, admin, errors",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    }
+  },
+  "order": [
+    "Profile.dc.html",
+    "Profile-phone.dc.html",
+    "More.dc.html",
+    "More-phone.dc.html",
+    "Soon.dc.html",
+    "Soon-phone.dc.html",
+    "Error.dc.html",
+    "Error-phone.dc.html",
+    "AdminUsers.dc.html",
+    "AdminUsers-phone.dc.html",
+    "AdminReports.dc.html",
+    "AdminReports-phone.dc.html",
+    "AdminGuide.dc.html",
+    "AdminGuide-phone.dc.html",
+    "Trip.dc.html",
+    "Trip-phone.dc.html",
+    "Guide.dc.html",
+    "Guide-phone.dc.html",
+    "GuidePage.dc.html",
+    "GuidePage-phone.dc.html",
+    "Main.dc.html",
+    "Landing-phone.dc.html",
+    "Login.dc.html",
+    "Login-phone.dc.html",
+    "Signup.dc.html",
+    "Signup-phone.dc.html",
+    "Forgot.dc.html",
+    "Forgot-phone.dc.html",
+    "Home.dc.html",
+    "Home-phone.dc.html",
+    "Batch.dc.html",
+    "Batch-phone.dc.html",
+    "Batchmates.dc.html",
+    "Batchmates-phone.dc.html",
+    "Walls.dc.html",
+    "Walls-phone.dc.html",
+    "Post.dc.html",
+    "Post-phone.dc.html",
+    "NewPost.dc.html",
+    "NewPost-phone.dc.html",
+    "Messages.dc.html",
+    "Messages-phone.dc.html",
+    "Chat.dc.html",
+    "Chat-phone.dc.html",
+    "Discover.dc.html",
+    "Discover-phone.dc.html"
+  ],
+  "pages": [
+    {
+      "id": "g1",
+      "name": "1 · Landing, signup, login"
+    },
+    {
+      "id": "g2",
+      "name": "2 · Home, My batch, walls"
+    },
+    {
+      "id": "g3",
+      "name": "3 · Messages, Discover"
+    },
+    {
+      "id": "g4",
+      "name": "4 · Trip planner, First things first"
+    },
+    {
+      "id": "g5",
+      "name": "5 · Profile, More, admin, errors"
+    }
+  ],
+  "title": "KU Connect screens"
+}

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KU Connect · Forgot password</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter+Tight:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;background:#F7F3EA;color:#1E2A24;font:15px/23px "Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box;min-width:0}
+.d{font-family:"Bricolage Grotesque","Inter Tight",sans-serif}
+a{color:#1F5B45}
+.btn{min-height:48px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 20px;border-radius:10px;font:600 16px "Inter Tight",sans-serif;text-decoration:none;border:0;cursor:pointer}
+.pri{background:#1F5B45;color:#fff}
+.lab{display:block;font-weight:600;margin-bottom:6px}
+.inp{width:100%;min-height:48px;padding:0 14px;border:1px solid #948A78;border-radius:10px;background:#FFFDF8;font:16px "Inter Tight",sans-serif;color:#1E2A24}
+.inp:focus{outline:3px solid #1F5B45;outline-offset:1px}
+.card{background:#FFFDF8;border:1px solid #E2DACB;border-radius:16px;box-shadow:0 1px 0 #E2DACB,0 2px 0 #E2DACB}
+.demo{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid #E2DACB;border-radius:10px;background:#F7F3EA;text-decoration:none;color:#1E2A24;min-height:56px}
+.demo:hover{border-color:#1F5B45;background:#DCEBE3}
+.av{width:36px;height:36px;flex:none;border-radius:999px;background:#DCEBE3;color:#1F5B45;font-weight:700;font-size:13px;display:grid;place-items:center}
+.meta{font-size:13px;line-height:18px;color:#56615B}
+.bar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:10px 32px;background:#1E2A24;color:#F7F3EA;font-size:13px}
+.bar label{padding:4px 10px;border-radius:999px;border:1px solid #56615B;cursor:pointer}
+.st{position:absolute;opacity:0;pointer-events:none}
+.e,.l,.b,.f2,.er{display:none}
+#s2:checked~.bar label[for=s2],#s1:checked~.bar label[for=s1],#s3:checked~.bar label[for=s3],#s4:checked~.bar label[for=s4]{background:#F5C842;color:#1E2A24;border-color:#F5C842}
+#s2:checked~main .f1{display:none}#s2:checked~main .f2{display:block}#s3:checked~main .er{display:flex}#s3:checked~main .inp{border:2px solid #A8372A}
+#s2:checked~main .pw{border:2px solid #A8372A}
+#s3:checked~main .l{display:flex}#s3:checked~main .go{display:none}
+#s3:checked~main .inp{background:#EFE9DC;color:#56615B}
+#s4:checked~main .b{display:flex}
+.alert{gap:10px;padding:12px 14px;border-radius:10px;margin-bottom:16px;align-items:flex-start}
+.spin{width:18px;height:18px;border-radius:999px;border:2.5px solid #DCEBE3;border-top-color:#fff;animation:r .8s linear infinite}
+@keyframes r{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+</style>
+</helmet>
+<div style="min-height:100vh;display:flex;flex-direction:column">
+<input type="radio" name="st" id="s1" class="st" checked>
+<input type="radio" name="st" id="s3" class="st">
+<input type="radio" name="st" id="s2" class="st">
+<div class="bar"><b style="margin-right:6px">Prototype state</b><label for="s1">Default</label><label for="s3">Invalid email</label><label for="s2">Link sent</label></div>
+<header style="border-bottom:1px solid #E2DACB">
+  <div style="max-width:1180px;margin:0 auto;padding:16px 32px;display:flex;justify-content:space-between;align-items:center">
+    <a href="Main.dc.html" class="d" style="font-weight:800;font-size:22px;color:#1E2A24;text-decoration:none">KU<span style="color:#1F5B45">Connect</span></a>
+    <a href="Login.dc.html" style="font-weight:600">Back to log in</a>
+  </div>
+</header>
+<main style="flex:1;width:100%;padding:56px 32px;display:flex;justify-content:center;align-items:flex-start">
+  <section class="card f1" style="width:100%;max-width:460px;padding:32px">
+    <h1 class="d" style="margin:0 0 4px;font-size:28px;line-height:34px;font-weight:800">Reset your password</h1>
+    <p class="meta" style="margin:0 0 24px;font-size:15px;line-height:23px">Enter the email you signed up with. We'll send a link to set a new password.</p>
+    <form onsubmit="return false" style="display:grid;gap:16px">
+      <div><label class="lab" for="em">Email</label><input class="inp" id="em" type="email" value="hira.khan@gmail"><div class="er" role="alert" style="font-size:13px;line-height:18px;color:#A8372A;font-weight:600;margin-top:6px">Enter a full email address, like name@gmail.com.</div></div>
+      <label for="s2" class="btn pri">Send reset link</label>
+    </form>
+  </section>
+  <section class="card f2" style="width:100%;max-width:460px;padding:32px;text-align:center">
+    <div style="width:56px;height:56px;margin:0 auto 12px;border-radius:999px;background:#DCEBE3;display:grid;place-items:center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1F5B45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
+    <h1 class="d" style="margin:0 0 6px;font-size:24px;line-height:30px;font-weight:800">Check your email</h1>
+    <p class="meta" style="margin:0 0 20px;font-size:15px;line-height:23px">If an account uses hira.khan@gmail.com, a reset link is on its way. It can take a few minutes. Check spam too.</p>
+    <a href="Login.dc.html" class="btn pri">Back to log in</a>
+    <p class="meta" style="margin:16px 0 0">Didn't get it? <label for="s1" style="color:#1F5B45;font-weight:600;cursor:pointer;text-decoration:underline">Try again</label></p>
+  </section>
+</main>
+<footer style="border-top:1px solid #E2DACB"><div style="max-width:1180px;margin:0 auto;padding:16px 32px" class="meta">A student project, not an official University of Karachi service.</div></footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":700}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+ "v": 3,
+ "layout": "files",
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-17T19:12:25Z"
+ },
+ "title": "KU Connect design system",
+ "namespace": "KUConnect",
+ "libraries": [],
+ "sections": {},
+ "groups": [],
+ "assetGroups": {},
+ "blobs": {},
+ "docs": {
+  "readme": "project/README.md",
+  "sections": []
+ },
+ "lastChange": {
+  "by": "Asjal Amir",
+  "at": "2026-12-17T19:12:25Z",
+  "via": "Claude (project thread)",
+  "note": "First version: notice-board direction, tokens, 9 components, cover."
+ }
+}

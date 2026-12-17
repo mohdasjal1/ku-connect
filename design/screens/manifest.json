@@ -1,0 +1,896 @@
+[
+  {
+    "id": "S01",
+    "name": "landing",
+    "prototype_desktop": "prototypes/Main.dc.html",
+    "prototype_phone": "prototypes/Landing-phone.dc.html",
+    "desktop": [
+      {
+        "state": "Default",
+        "file": "screens/S01-landing/desktop--01-default.png"
+      }
+    ],
+    "phone": [
+      {
+        "state": "Default",
+        "file": "screens/S01-landing/phone--01-default.png"
+      }
+    ]
+  },
+  {
+    "id": "S02",
+    "name": "login",
+    "prototype_desktop": "prototypes/Login.dc.html",
+    "prototype_phone": "prototypes/Login-phone.dc.html",
+    "desktop": [
+      {
+        "state": "Default",
+        "file": "screens/S02-login/desktop--01-default.png"
+      },
+      {
+        "state": "Wrong password",
+        "file": "screens/S02-login/desktop--02-wrong-password.png"
+      },
+      {
+        "state": "Signing in",
+        "file": "screens/S02-login/desktop--03-signing-in.png"
+      },
+      {
+        "state": "Banned account",
+        "file": "screens/S02-login/desktop--04-banned-account.png"
+      }
+    ],
+    "phone": [
+      {
+        "state": "Default",
+        "file": "screens/S02-login/phone--01-default.png"
+      },
+      {
+        "state": "Wrong password",
+        "file": "screens/S02-login/phone--02-wrong-password.png"
+      },
+      {
+        "state": "Signing in",
+        "file": "screens/S02-login/phone--03-signing-in.png"
+      },
+      {
+        "state": "Banned account",
+        "file": "screens/S02-login/phone--04-banned-account.png"
+      }
+    ]
+  },
+  {
+    "id": "S03",
+    "name": "signup",
+    "prototype_desktop": "prototypes/Signup.dc.html",
+    "prototype_phone": "prototypes/Signup-phone.dc.html",
+    "desktop": [
+      {
+        "state": "1 \u00b7 Account",
+        "file": "screens/S03-signup/desktop--01-1-account.png"
+      },
+      {
+        "state": "1 \u00b7 Email taken",
+        "file": "screens/S03-signup/desktop--02-1-email-taken.png"
+      },
+      {
+        "state": "2 \u00b7 Program",
+        "file": "screens/S03-signup/desktop--03-2-program.png"
+      },
+      {
+        "state": "3 \u00b7 Voucher",
+        "file": "screens/S03-signup/desktop--04-3-voucher.png"
+      },
+      {
+        "state": "3 \u00b7 Uploading",
+        "file": "screens/S03-signup/desktop--05-3-uploading.png"
+      },
+      {
+        "state": "3 \u00b7 File too big",
+        "file": "screens/S03-signup/desktop--06-3-file-too-big.png"
+      },
+      {
+        "state": "Success",
+        "file": "screens/S03-signup/desktop--07-success.png"
+      }
+    ],
+    "phone": [
+      {
+        "state": "1 \u00b7 Account",
+        "file": "screens/S03-signup/phone--01-1-account.png"
+      },
+      {
+        "state": "1 \u00b7 Email taken",
+        "file": "screens/S03-signup/phone--02-1-email-taken.png"
+      },
+      {
+        "state": "2 \u00b7 Program",
+        "file": "screens/S03-signup/phone--03-2-program.png"
+      },
+      {
+        "state": "3 \u00b7 Voucher",
+        "file": "screens/S03-signup/phone--04-3-voucher.png"
+      },
+      {
+        "state": "3 \u00b7 Uploading",
+        "file": "screens/S03-signup/phone--05-3-uploading.png"
+      },
+      {
+        "state": "3 \u00b7 File too big",
+        "file": "screens/S03-signup/phone--06-3-file-too-big.png"
+      },
+      {
+        "state": "Success",
+        "file": "screens/S03-signup/phone--07-success.png"
+      }
+    ]
+  },
+  {
+    "id": "S04",
+    "name": "forgot-password",
+    "prototype_desktop": "prototypes/Forgot.dc.html",
+    "prototype_phone": "prototypes/Forgot-phone.dc.html",
+    "desktop": [
+      {
+        "state": "Default",
+        "file": "screens/S04-forgot-password/desktop--01-default.png"
+      },
+      {
+        "state": "Invalid email",
+        "file": "screens/S04-forgot-password/desktop--02-invalid-email.png"
+      },
+      {
+        "state": "Link sent",
+        "file": "screens/S04-forgot-password/desktop--03-link-sent.png"
+      }
+    ],
+    "phone": [
+      {
+        "state": "Default",
+        "file": "screens/S04-forgot-password/phone--01-default.png"
+      },
+      {
+        "state": "Invalid email",
+        "file": "screens/S04-forgot-password/phone--02-invalid-email.png"
+      },
+      {
+        "state": "Link sent",
+        "file": "screens/S04-forgot-password/phone--03-link-sent.png"
+      }
+    ]
+  },
+  {
+    "id": "S05",
+    "name": "home",
+    "prototype_desktop": "prototypes/Home.dc.html",
+    "prototype_phone": "prototypes/Home-phone.dc.html",
+    "desktop": [
+      {
+        "state": "Default",
+        "file": "screens/S05-home/desktop--01-default.png"
+      },
+      {
+        "state": "New account (empty)",
+        "file": "screens/S05-home/desktop--02-new-account-empty.png"
+      },
+      {
+        "state": "Loading",
+        "file": "screens/S05-home/desktop--03-loading.png"
+      }
+    ],
+    "phone": [
+      {
+        "state": "Default",
+        "file": "screens/S05-home/phone--01-default.png"
+      },
+      {
+        "state": "New account (empty)",
+        "file": "screens/S05-home/phone--02-new-account-empty.png"
+      },
+      {
+        "state": "Loading",
+        "file": "screens/S05-home/phone--03-loading.png"
+      }
+    ]
+  },
+  {
+    "id": "S06",
+    "name": "batch-wall",
+    "prototype_desktop": "prototypes/Batch.dc.html",
+    "prototype_phone": "prototypes/Batch-phone.dc.html",
+    "desktop": [
+      {
+        "state": "Posts",
+        "file": "screens/S06-batch-wall/desktop--01-posts.png"
+      },
+      {
+        "state": "Empty wall",
+        "file": "screens/S06-batch-wall/desktop--02-empty-wall.png"
+      },
+      {
+        "state": "Loading",
+        "file": "screens/S06-batch-wall/desktop--03-loading.png"
+      },
+      {
+        "state": "Error",
+        "file": "screens/S06-batch-wall/desktop--04-error.png"
+      }
+    ],
+    "phone": [
+      {
+        "state": "Posts",
+        "file": "screens/S06-batch-wall/phone--01-posts.png"
+      },
+      {
+        "state": "Empty wall",
+        "file": "screens/S06-batch-wall/phone--02-empty-wall.png"
+      },
+      {
+        "state": "Loading",
+        "file": "screens/S06-batch-wall/phone--03-loading.png"
+      },
+      {
+        "state": "Error",
+        "file": "screens/S06-batch-wall/phone--04-error.png"
+      }
+    ]
+  },
+  {
+    "id": "S07",
+    "name": "batchmates",
+    "prototype_desktop": "prototypes/Batchmates.dc.html",
+    "prototype_phone": "prototypes/Batchmates-phone.dc.html",
+    "desktop": [
+      {
+        "state": "List",
+        "file": "screens/S07-batchmates/desktop--01-list.png"
+      },
+      {
+        "state": "Loading",
+        "file": "screens/S07-batchmates/desktop--02-loading.png"
+      }
+    ],
+    "phone": [
+      {
+        "state": "List",
+        "file": "screens/S07-batchmates/phone--01-list.png"
+      },
+      {
+        "state": "Loading",
+        "file": "screens/S07-batchmates/phone--02-loading.png"
+      }
+    ]
+  },
+  {
+    "id": "S08",
+    "name": "post-detail",
+    "prototype_desktop": "prototypes/Post.dc.html",
+    "prototype_phone": "prototypes/Post-phone.dc.html",
+    "desktop": [
+      {
+        "state": "Question (asker view)",
+        "file": "screens/S08-post-detail/desktop--01-question-asker-view.png"
+      },
+      {
+        "state": "Reported",
+        "file": "screens/S08-post-detail/desktop--02-reported.png"
+      },
+      {
+        "state": "Post menu open",
+        "file": "screens/S08-post-detail/desktop--03-post-menu-open.png"
+      },
+      {
+        "state": "Post removed",
+        "file": "screens/S08-post-detail/desktop--04-post-removed.png"
+      }
+    ],
+    "phone": [
+      {
+        "state": "Question (asker view)",
+        "file": "screens/S08-post-detail/phone--01-question-asker-view.png"
+      },
+      {
+        "state": "Reported",
+        "file": "screens/S08-post-detail/phone--02-reported.png"
+      },
+      {
+        "state": "Post menu open",
+        "file": "screens/S08-post-detail/phone--03-post-menu-open.png"
+      },
+      {
+        "state": "Post removed",
+        "file": "screens/S08-post-detail/phone--04-post-removed.png"
+      }
+    ]
+  },
+  {
+    "id": "S09",
+    "name": "new-post",
+    "prototype_desktop": "prototypes/NewPost.dc.html",
+    "prototype_phone": "prototypes/NewPost-phone.dc.html",
+    "desktop": [
+      {
+        "state": "Filled in",
+        "file": "screens/S09-new-post/desktop--01-filled-in.png"
+      },
+      {
+        "state": "Missing title",
+        "file": "screens/S09-new-post/desktop--02-missing-title.png"
+      },
+      {
+        "state": "Posting",
+        "file": "screens/S09-new-post/desktop--03-posting.png"
+      }
+    ],
+    "phone": [
+      {
+        "state": "Filled in",
+        "file": "screens/S09-new-post/phone--01-filled-in.png"
+      },
+      {
+        "state": "Missing title",
+        "file": "screens/S09-new-post/phone--02-missing-title.png"
+      },
+      {
+        "state": "Posting",
+        "file": "screens/S09-new-post/phone--03-posting.png"
+      }
+    ]
+  },
+  {
+    "id": "S10",
+    "name": "walls",
+    "prototype_desktop": "prototypes/Walls.dc.html",
+    "prototype_phone": "prototypes/Walls-phone.dc.html",
+    "desktop": [
+      {
+        "state": "General wall",
+        "file": "screens/S10-walls/desktop--01-general-wall.png"
+      },
+      {
+        "state": "Department wall",
+        "file": "screens/S10-walls/desktop--02-department-wall.png"
+      },
+      {
+        "state": "No search results",
+        "file": "screens/S10-walls/desktop--03-no-search-results.png"
+      },
+      {
+        "state": "Loading",
+        "file": "screens/S10-walls/desktop--04-loading.png"
+      },
+      {
+        "state": "Error",
+        "file": "screens/S10-walls/desktop--05-error.png"
+      }
+    ],
+    "phone": [
+      {
+        "state": "General wall",
+        "file": "screens/S10-walls/phone--01-general-wall.png"
+      },
+      {
+        "state": "Department wall",
+        "file": "screens/S10-walls/phone--02-department-wall.png"
+      },
+      {
+        "state": "No search results",
+        "file": "screens/S10-walls/phone--03-no-search-results.png"
+      },
+      {
+        "state": "Loading",
+        "file": "screens/S10-walls/phone--04-loading.png"
+      },
+      {
+        "state": "Error",
+        "file": "screens/S10-walls/phone--05-error.png"
+      }
+    ]
+  },
+  {
+    "id": "S11",
+    "name": "messages",
+    "prototype_desktop": "prototypes/Messages.dc.html",
+    "prototype_phone": "prototypes/Messages-phone.dc.html",
+    "desktop": [
+      {
+        "state": "Chats",
+        "file": "screens/S11-messages/desktop--01-chats.png"
+      },
+      {
+        "state": "Requests",
+        "file": "screens/S11-messages/desktop--02-requests.png"
+      },
+      {
+        "state": "Empty",
+        "file": "screens/S11-messages/desktop--03-empty.png"
+      },
+      {
+        "state": "Loading",
+        "file": "screens/S11-messages/desktop--04-loading.png"
+      }
+    ],
+    "phone": [
+      {
+        "state": "Chats",
+        "file": "screens/S11-messages/phone--01-chats.png"
+      },
+      {
+        "state": "Requests",
+        "file": "screens/S11-messages/phone--02-requests.png"
+      },
+      {
+        "state": "Empty",
+        "file": "screens/S11-messages/phone--03-empty.png"
+      },
+      {
+        "state": "Loading",
+        "file": "screens/S11-messages/phone--04-loading.png"
+      }
+    ]
+  },
+  {
+    "id": "S12",
+    "name": "chat",
+    "prototype_desktop": "prototypes/Chat.dc.html",
+    "prototype_phone": "prototypes/Chat-phone.dc.html",
+    "desktop": [
+      {
+        "state": "Live chat",
+        "file": "screens/S12-chat/desktop--01-live-chat.png"
+      },
+      {
+        "state": "Message failed",
+        "file": "screens/S12-chat/desktop--02-message-failed.png"
+      },
+      {
+        "state": "Block confirm",
+        "file": "screens/S12-chat/desktop--03-block-confirm.png"
+      },
+      {
+        "state": "Blocked",
+        "file": "screens/S12-chat/desktop--04-blocked.png"
+      },
+      {
+        "state": "My request pending",
+        "file": "screens/S12-chat/desktop--05-my-request-pending.png"
+      }
+    ],
+    "phone": [
+      {
+        "state": "Live chat",
+        "file": "screens/S12-chat/phone--01-live-chat.png"
+      },
+      {
+        "state": "Message failed",
+        "file": "screens/S12-chat/phone--02-message-failed.png"
+      },
+      {
+        "state": "Block confirm",
+        "file": "screens/S12-chat/phone--03-block-confirm.png"
+      },
+      {
+        "state": "Blocked",
+        "file": "screens/S12-chat/phone--04-blocked.png"
+      },
+      {
+        "state": "My request pending",
+        "file": "screens/S12-chat/phone--05-my-request-pending.png"
+      }
+    ]
+  },
+  {
+    "id": "S13",
+    "name": "discover",
+    "prototype_desktop": "prototypes/Discover.dc.html",
+    "prototype_phone": "prototypes/Discover-phone.dc.html",
+    "desktop": [
+      {
+        "state": "Results",
+        "file": "screens/S13-discover/desktop--01-results.png"
+      },
+      {
+        "state": "Send request",
+        "file": "screens/S13-discover/desktop--02-send-request.png"
+      },
+      {
+        "state": "Request sent",
+        "file": "screens/S13-discover/desktop--03-request-sent.png"
+      },
+      {
+        "state": "Daily limit",
+        "file": "screens/S13-discover/desktop--04-daily-limit.png"
+      },
+      {
+        "state": "No results",
+        "file": "screens/S13-discover/desktop--05-no-results.png"
+      },
+      {
+        "state": "Loading",
+        "file": "screens/S13-discover/desktop--06-loading.png"
+      },
+      {
+        "state": "Before searching",
+        "file": "screens/S13-discover/desktop--07-before-searching.png"
+      }
+    ],
+    "phone": [
+      {
+        "state": "Results",
+        "file": "screens/S13-discover/phone--01-results.png"
+      },
+      {
+        "state": "Send request",
+        "file": "screens/S13-discover/phone--02-send-request.png"
+      },
+      {
+        "state": "Request sent",
+        "file": "screens/S13-discover/phone--03-request-sent.png"
+      },
+      {
+        "state": "Daily limit",
+        "file": "screens/S13-discover/phone--04-daily-limit.png"
+      },
+      {
+        "state": "No results",
+        "file": "screens/S13-discover/phone--05-no-results.png"
+      },
+      {
+        "state": "Loading",
+        "file": "screens/S13-discover/phone--06-loading.png"
+      },
+      {
+        "state": "Before searching",
+        "file": "screens/S13-discover/phone--07-before-searching.png"
+      }
+    ]
+  },
+  {
+    "id": "S14",
+    "name": "trip-planner",
+    "prototype_desktop": "prototypes/Trip.dc.html",
+    "prototype_phone": "prototypes/Trip-phone.dc.html",
+    "desktop": [
+      {
+        "state": "Home to KU",
+        "file": "screens/S14-trip-planner/desktop--01-home-to-ku.png"
+      },
+      {
+        "state": "KU to home",
+        "file": "screens/S14-trip-planner/desktop--02-ku-to-home.png"
+      },
+      {
+        "state": "Saved",
+        "file": "screens/S14-trip-planner/desktop--03-saved.png"
+      },
+      {
+        "state": "Visitor",
+        "file": "screens/S14-trip-planner/desktop--04-visitor.png"
+      },
+      {
+        "state": "Area not covered",
+        "file": "screens/S14-trip-planner/desktop--05-area-not-covered.png"
+      },
+      {
+        "state": "Loading",
+        "file": "screens/S14-trip-planner/desktop--06-loading.png"
+      },
+      {
+        "state": "Before input",
+        "file": "screens/S14-trip-planner/desktop--07-before-input.png"
+      }
+    ],
+    "phone": [
+      {
+        "state": "Home to KU",
+        "file": "screens/S14-trip-planner/phone--01-home-to-ku.png"
+      },
+      {
+        "state": "KU to home",
+        "file": "screens/S14-trip-planner/phone--02-ku-to-home.png"
+      },
+      {
+        "state": "Saved",
+        "file": "screens/S14-trip-planner/phone--03-saved.png"
+      },
+      {
+        "state": "Visitor",
+        "file": "screens/S14-trip-planner/phone--04-visitor.png"
+      },
+      {
+        "state": "Area not covered",
+        "file": "screens/S14-trip-planner/phone--05-area-not-covered.png"
+      },
+      {
+        "state": "Loading",
+        "file": "screens/S14-trip-planner/phone--06-loading.png"
+      },
+      {
+        "state": "Before input",
+        "file": "screens/S14-trip-planner/phone--07-before-input.png"
+      }
+    ]
+  },
+  {
+    "id": "S15",
+    "name": "guide-index",
+    "prototype_desktop": "prototypes/Guide.dc.html",
+    "prototype_phone": "prototypes/Guide-phone.dc.html",
+    "desktop": [
+      {
+        "state": "Guide pages",
+        "file": "screens/S15-guide-index/desktop--01-guide-pages.png"
+      },
+      {
+        "state": "Loading",
+        "file": "screens/S15-guide-index/desktop--02-loading.png"
+      }
+    ],
+    "phone": [
+      {
+        "state": "Guide pages",
+        "file": "screens/S15-guide-index/phone--01-guide-pages.png"
+      },
+      {
+        "state": "Loading",
+        "file": "screens/S15-guide-index/phone--02-loading.png"
+      }
+    ]
+  },
+  {
+    "id": "S16",
+    "name": "guide-page",
+    "prototype_desktop": "prototypes/GuidePage.dc.html",
+    "prototype_phone": "prototypes/GuidePage-phone.dc.html",
+    "desktop": [
+      {
+        "state": "Article",
+        "file": "screens/S16-guide-page/desktop--01-article.png"
+      },
+      {
+        "state": "Page not found",
+        "file": "screens/S16-guide-page/desktop--02-page-not-found.png"
+      }
+    ],
+    "phone": [
+      {
+        "state": "Article",
+        "file": "screens/S16-guide-page/phone--01-article.png"
+      },
+      {
+        "state": "Page not found",
+        "file": "screens/S16-guide-page/phone--02-page-not-found.png"
+      }
+    ]
+  },
+  {
+    "id": "S17",
+    "name": "profile",
+    "prototype_desktop": "prototypes/Profile.dc.html",
+    "prototype_phone": "prototypes/Profile-phone.dc.html",
+    "desktop": [
+      {
+        "state": "Default",
+        "file": "screens/S17-profile/desktop--01-default.png"
+      },
+      {
+        "state": "Editing name",
+        "file": "screens/S17-profile/desktop--02-editing-name.png"
+      },
+      {
+        "state": "Change program",
+        "file": "screens/S17-profile/desktop--03-change-program.png"
+      },
+      {
+        "state": "Delete account",
+        "file": "screens/S17-profile/desktop--04-delete-account.png"
+      },
+      {
+        "state": "Program locked",
+        "file": "screens/S17-profile/desktop--05-program-locked.png"
+      }
+    ],
+    "phone": [
+      {
+        "state": "Default",
+        "file": "screens/S17-profile/phone--01-default.png"
+      },
+      {
+        "state": "Editing name",
+        "file": "screens/S17-profile/phone--02-editing-name.png"
+      },
+      {
+        "state": "Change program",
+        "file": "screens/S17-profile/phone--03-change-program.png"
+      },
+      {
+        "state": "Delete account",
+        "file": "screens/S17-profile/phone--04-delete-account.png"
+      },
+      {
+        "state": "Program locked",
+        "file": "screens/S17-profile/phone--05-program-locked.png"
+      }
+    ]
+  },
+  {
+    "id": "S18",
+    "name": "more",
+    "prototype_desktop": "prototypes/More.dc.html",
+    "prototype_phone": "prototypes/More-phone.dc.html",
+    "desktop": [
+      {
+        "state": "Default",
+        "file": "screens/S18-more/desktop--01-default.png"
+      }
+    ],
+    "phone": [
+      {
+        "state": "Default",
+        "file": "screens/S18-more/phone--01-default.png"
+      }
+    ]
+  },
+  {
+    "id": "S19",
+    "name": "coming-soon",
+    "prototype_desktop": "prototypes/Soon.dc.html",
+    "prototype_phone": "prototypes/Soon-phone.dc.html",
+    "desktop": [
+      {
+        "state": "Default",
+        "file": "screens/S19-coming-soon/desktop--01-default.png"
+      }
+    ],
+    "phone": [
+      {
+        "state": "Default",
+        "file": "screens/S19-coming-soon/phone--01-default.png"
+      }
+    ]
+  },
+  {
+    "id": "S20",
+    "name": "admin-users",
+    "prototype_desktop": "prototypes/AdminUsers.dc.html",
+    "prototype_phone": "prototypes/AdminUsers-phone.dc.html",
+    "desktop": [
+      {
+        "state": "User list",
+        "file": "screens/S20-admin-users/desktop--01-user-list.png"
+      },
+      {
+        "state": "User detail",
+        "file": "screens/S20-admin-users/desktop--02-user-detail.png"
+      },
+      {
+        "state": "Ban confirm",
+        "file": "screens/S20-admin-users/desktop--03-ban-confirm.png"
+      },
+      {
+        "state": "Banned",
+        "file": "screens/S20-admin-users/desktop--04-banned.png"
+      }
+    ],
+    "phone": [
+      {
+        "state": "User list",
+        "file": "screens/S20-admin-users/phone--01-user-list.png"
+      },
+      {
+        "state": "User detail",
+        "file": "screens/S20-admin-users/phone--02-user-detail.png"
+      },
+      {
+        "state": "Ban confirm",
+        "file": "screens/S20-admin-users/phone--03-ban-confirm.png"
+      },
+      {
+        "state": "Banned",
+        "file": "screens/S20-admin-users/phone--04-banned.png"
+      }
+    ]
+  },
+  {
+    "id": "S21",
+    "name": "admin-reports",
+    "prototype_desktop": "prototypes/AdminReports.dc.html",
+    "prototype_phone": "prototypes/AdminReports-phone.dc.html",
+    "desktop": [
+      {
+        "state": "Queue",
+        "file": "screens/S21-admin-reports/desktop--01-queue.png"
+      },
+      {
+        "state": "Removed",
+        "file": "screens/S21-admin-reports/desktop--02-removed.png"
+      },
+      {
+        "state": "Empty queue",
+        "file": "screens/S21-admin-reports/desktop--03-empty-queue.png"
+      }
+    ],
+    "phone": [
+      {
+        "state": "Queue",
+        "file": "screens/S21-admin-reports/phone--01-queue.png"
+      },
+      {
+        "state": "Removed",
+        "file": "screens/S21-admin-reports/phone--02-removed.png"
+      },
+      {
+        "state": "Empty queue",
+        "file": "screens/S21-admin-reports/phone--03-empty-queue.png"
+      }
+    ]
+  },
+  {
+    "id": "S22",
+    "name": "admin-guide",
+    "prototype_desktop": "prototypes/AdminGuide.dc.html",
+    "prototype_phone": "prototypes/AdminGuide-phone.dc.html",
+    "desktop": [
+      {
+        "state": "Pages",
+        "file": "screens/S22-admin-guide/desktop--01-pages.png"
+      },
+      {
+        "state": "Edit and save",
+        "file": "screens/S22-admin-guide/desktop--02-edit-and-save.png"
+      },
+      {
+        "state": "Delete confirm",
+        "file": "screens/S22-admin-guide/desktop--03-delete-confirm.png"
+      }
+    ],
+    "phone": [
+      {
+        "state": "Pages",
+        "file": "screens/S22-admin-guide/phone--01-pages.png"
+      },
+      {
+        "state": "Edit and save",
+        "file": "screens/S22-admin-guide/phone--02-edit-and-save.png"
+      },
+      {
+        "state": "Delete confirm",
+        "file": "screens/S22-admin-guide/phone--03-delete-confirm.png"
+      }
+    ]
+  },
+  {
+    "id": "S23",
+    "name": "errors",
+    "prototype_desktop": "prototypes/Error.dc.html",
+    "prototype_phone": "prototypes/Error-phone.dc.html",
+    "desktop": [
+      {
+        "state": "Not found (404)",
+        "file": "screens/S23-errors/desktop--01-not-found-404.png"
+      },
+      {
+        "state": "Server error",
+        "file": "screens/S23-errors/desktop--02-server-error.png"
+      },
+      {
+        "state": "Offline",
+        "file": "screens/S23-errors/desktop--03-offline.png"
+      }
+    ],
+    "phone": [
+      {
+        "state": "Not found (404)",
+        "file": "screens/S23-errors/phone--01-not-found-404.png"
+      },
+      {
+        "state": "Server error",
+        "file": "screens/S23-errors/phone--02-server-error.png"
+      },
+      {
+        "state": "Offline",
+        "file": "screens/S23-errors/phone--03-offline.png"
+      }
+    ]
+  }
+]

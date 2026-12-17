@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KU Connect · Sign up</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter+Tight:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;background:#F7F3EA;color:#1E2A24;font:15px/23px "Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box;min-width:0}
+.d{font-family:"Bricolage Grotesque","Inter Tight",sans-serif}
+a{color:#1F5B45}
+.btn{min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 24px;border-radius:10px;font:600 16px "Inter Tight",sans-serif;text-decoration:none;border:0;cursor:pointer}
+.pri{background:#1F5B45;color:#fff}.sec{background:#FFFDF8;color:#1E2A24;border:1px solid #948A78}
+.lab{display:block;font-weight:600;margin-bottom:6px}
+.inp{width:100%;min-height:48px;padding:0 14px;border:1px solid #948A78;border-radius:10px;background:#FFFDF8;font:16px "Inter Tight",sans-serif;color:#1E2A24;display:flex;align-items:center;justify-content:space-between}
+.hint{font-size:13px;line-height:18px;color:#56615B;margin-top:6px}
+.err{font-size:13px;line-height:18px;color:#A8372A;margin-top:6px;font-weight:600;display:flex;gap:6px}
+.card{background:#FFFDF8;border:1px solid #E2DACB;border-radius:16px;box-shadow:0 1px 0 #E2DACB,0 2px 0 #E2DACB;padding:32px}
+.meta{font-size:13px;line-height:18px;color:#56615B}
+.bar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:10px 32px;background:#1E2A24;color:#F7F3EA;font-size:13px}
+.bar label{padding:4px 10px;border-radius:999px;border:1px solid #56615B;cursor:pointer}
+.st{position:absolute;opacity:0;pointer-events:none}
+.pg{display:none}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.steps li{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:10px;color:#56615B;font-weight:500}
+.steps .n{width:28px;height:28px;border-radius:999px;display:grid;place-items:center;font-weight:700;font-size:13px;border:1.5px solid #948A78;background:#FFFDF8;flex:none}
+.now{background:#DCEBE3;color:#1E2A24 !important;font-weight:600 !important}
+.now .n{background:#1F5B45;border-color:#1F5B45;color:#fff}
+.done .n{background:#1F5B45;border-color:#1F5B45;color:#fff}
+.drop{border:2px dashed #948A78;border-radius:16px;background:#F7F3EA;padding:28px;text-align:center}
+.file{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid #E2DACB;border-radius:10px;background:#F7F3EA}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:28px;flex-wrap:wrap}
+.track{height:6px;border-radius:999px;background:#EFE9DC;overflow:hidden}.track i{display:block;height:100%;width:62%;background:#1F5B45}
+/* state wiring */
+#a1:checked~.bar label[for=a1],#a1e:checked~.bar label[for=a1e],#a2:checked~.bar label[for=a2],#a3:checked~.bar label[for=a3],#a3u:checked~.bar label[for=a3u],#a3e:checked~.bar label[for=a3e],#ok:checked~.bar label[for=ok]{background:#F5C842;color:#1E2A24;border-color:#F5C842}
+#a1:checked~main .p1,#a1e:checked~main .p1,#a2:checked~main .p2,#a3:checked~main .p3,#a3u:checked~main .p3,#a3e:checked~main .p3,#ok:checked~main .p4{display:block}
+.x1e,.x3u,.x3e{display:none}
+#a1e:checked~main .x1e,#a3u:checked~main .x3u,#a3e:checked~main .x3e{display:flex}
+#a1e:checked~main .em{border:2px solid #A8372A}
+#a3u:checked~main .x3,#a3e:checked~main .x3{display:none}
+#a3e:checked~main .drop{border-color:#A8372A;background:#F6DDD7}
+#ok:checked~main .rail{display:none}
+</style>
+</helmet>
+<div style="min-height:100vh;display:flex;flex-direction:column">
+<input type="radio" name="st" id="a1" class="st" checked>
+<input type="radio" name="st" id="a1e" class="st">
+<input type="radio" name="st" id="a2" class="st">
+<input type="radio" name="st" id="a3" class="st">
+<input type="radio" name="st" id="a3u" class="st">
+<input type="radio" name="st" id="a3e" class="st">
+<input type="radio" name="st" id="ok" class="st">
+<div class="bar"><b style="margin-right:6px">Prototype state</b><label for="a1">1 · Account</label><label for="a1e">1 · Email taken</label><label for="a2">2 · Program</label><label for="a3">3 · Voucher</label><label for="a3u">3 · Uploading</label><label for="a3e">3 · File too big</label><label for="ok">Success</label></div>
+
+<header style="border-bottom:1px solid #E2DACB">
+  <div style="max-width:1180px;margin:0 auto;padding:16px 32px;display:flex;justify-content:space-between;align-items:center">
+    <a href="Main.dc.html" class="d" style="font-weight:800;font-size:22px;color:#1E2A24;text-decoration:none">KU<span style="color:#1F5B45">Connect</span></a>
+    <span class="meta">Already have an account? <a href="Login.dc.html" style="font-weight:600">Log in</a></span>
+  </div>
+</header>
+
+<main style="flex:1;max-width:1180px;width:100%;margin:0 auto;padding:40px 32px 56px;display:flex;gap:40px;align-items:flex-start;align-content:flex-start;flex-wrap:wrap">
+  <aside class="rail" style="flex:0 1 260px">
+    <h1 class="d" style="margin:0 0 6px;font-size:28px;line-height:34px;font-weight:800">Join your batch</h1>
+    <p class="meta" style="margin:0 0 20px;font-size:15px;line-height:23px">Three short steps. You land in your batch straight away.</p>
+    <div class="pg p1"><ol class="steps"><li class="now"><span class="n">1</span>Your account</li><li><span class="n">2</span>Your program</li><li><span class="n">3</span>Fee voucher</li></ol></div>
+    <div class="pg p2"><ol class="steps"><li class="done"><span class="n">✓</span>Your account</li><li class="now"><span class="n">2</span>Your program</li><li><span class="n">3</span>Fee voucher</li></ol></div>
+    <div class="pg p3"><ol class="steps"><li class="done"><span class="n">✓</span>Your account</li><li class="done"><span class="n">✓</span>Your program</li><li class="now"><span class="n">3</span>Fee voucher</li></ol></div>
+  </aside>
+
+  <section style="flex:1 1 520px;max-width:640px">
+    <!-- STEP 1 -->
+    <div class="card pg p1">
+      <div class="meta" style="font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:12px">Step 1 of 3</div>
+      <h2 class="d" style="margin:4px 0 20px;font-size:21px;line-height:28px">Your account</h2>
+      <div style="display:grid;gap:16px">
+        <div><label class="lab" for="nm">Full name</label><input class="inp" id="nm" value="Hira Khan"><div class="hint">Shown to other students with your department and batch. Nothing else.</div></div>
+        <div><label class="lab" for="em">Email</label><input class="inp em" id="em" type="email" value="hira.khan@gmail.com"><div class="err x1e" role="alert"><span>●</span>An account already uses this email. <a href="Login.dc.html" style="color:#A8372A">Log in instead?</a></div><div class="hint">We never show your email to other students.</div></div>
+        <div><label class="lab" for="pw">Password</label><input class="inp" id="pw" type="password" value="••••••••••"><div class="hint">At least 8 characters.</div></div>
+      </div>
+      <div class="row"><span></span><label for="a2" class="btn pri">Continue</label></div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="card pg p2">
+      <div class="meta" style="font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:12px">Step 2 of 3</div>
+      <h2 class="d" style="margin:4px 0 4px;font-size:21px;line-height:28px">Your program</h2>
+      <p class="meta" style="margin:0 0 20px;font-size:15px">This puts you in your batch. You can change it once later.</p>
+      <div style="display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+        <div><span class="lab">Faculty</span><div class="inp">Faculty of Science <span aria-hidden="true">▾</span></div></div>
+        <div><span class="lab">Department</span><div class="inp">Computer Science (UBIT) <span aria-hidden="true">▾</span></div></div>
+        <div><span class="lab">Program</span><div class="inp">BS Computer Science <span aria-hidden="true">▾</span></div></div>
+        <div><span class="lab">Intake year</span><div class="inp">2027 <span aria-hidden="true">▾</span></div></div>
+      </div>
+      <div style="margin-top:20px;display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:10px;background:#FCEFC0">
+        <span class="d" style="font-weight:800;font-size:15px;padding:2px 8px;background:#F5C842;border-radius:6px;transform:rotate(-3deg);box-shadow:inset 0 0 0 1.5px #1E2A24;flex:none">2027</span>
+        <div><b>UBIT · BSCS 2027</b><div class="meta">42 batchmates have already joined.</div></div>
+      </div>
+      <div class="row"><label for="a1" class="btn sec">Back</label><label for="a3" class="btn pri">Continue</label></div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="card pg p3">
+      <div class="meta" style="font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:12px">Step 3 of 3</div>
+      <h2 class="d" style="margin:4px 0 4px;font-size:21px;line-height:28px">Your fee voucher</h2>
+      <p class="meta" style="margin:0 0 20px;font-size:15px">Upload a photo of your paid KU admission fee voucher. Only the KU Connect admin can see it.</p>
+      <div class="drop x3">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#1F5B45" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7 9l5-5 5 5"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>
+        <div style="font-weight:600;margin-top:8px">Drag your voucher here, or <span style="color:#1F5B45;text-decoration:underline">choose a file</span></div>
+        <div class="hint">JPG, PNG or PDF, up to 5 MB. A clear phone photo is fine.</div>
+      </div>
+      <div class="drop x3e" style="flex-direction:column;align-items:center">
+        <div class="file" style="width:100%;background:#FFFDF8;text-align:left"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#A8372A" stroke-width="1.75"><rect x="4" y="3" width="16" height="18" rx="2"/></svg><div style="flex:1"><b>IMG_20270114_voucher.heic</b><div class="meta">8.4 MB</div></div></div>
+        <div class="err" role="alert" style="margin-top:12px">This file is too big and the wrong type. Use a JPG, PNG or PDF under 5 MB.</div>
+        <span class="btn sec" style="margin-top:12px">Choose another file</span>
+      </div>
+      <div class="x3u" style="flex-direction:column;gap:10px">
+        <div class="file"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1F5B45" stroke-width="1.75"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><div style="flex:1"><b>KU-fee-voucher-2027.jpg</b><div class="meta">2.1 MB · uploading 62%</div><div class="track" style="margin-top:6px"><i></i></div></div><span class="meta" style="color:#A8372A;font-weight:600">Cancel</span></div>
+      </div>
+      <p class="meta" style="margin:16px 0 0">The voucher isn't checked yet. It's kept for verification later. Uploading someone else's voucher breaks the community rules.</p>
+      <div class="row"><label for="a2" class="btn sec">Back</label><label for="ok" class="btn pri">Create account</label></div>
+    </div>
+
+    <!-- SUCCESS -->
+    <div class="pg p4" style="text-align:center;padding:24px 0">
+      <div style="width:72px;height:72px;margin:0 auto 16px;border-radius:999px;background:#1F5B45;display:grid;place-items:center"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h1 class="d" style="margin:0 0 8px;font-size:36px;line-height:40px;font-weight:800">You're in, Hira.</h1>
+      <p style="margin:0 auto 24px;color:#56615B;font-size:17px;line-height:26px;max-width:30em">Welcome to your batch. Say salaam on the wall, or find someone from your area.</p>
+      <div class="card" style="display:inline-flex;gap:16px;align-items:center;padding:16px 24px;text-align:left;transform:rotate(-1deg)">
+        <span class="d" style="font-weight:800;font-size:17px;padding:3px 10px;background:#F5C842;border-radius:6px;transform:rotate(-3deg);box-shadow:inset 0 0 0 1.5px #1E2A24">2027</span>
+        <div><div class="d" style="font-weight:800;font-size:20px">UBIT · BSCS</div><div class="meta">You're batchmate number 43</div></div>
+      </div>
+      <div style="margin-top:28px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a href="Batch.dc.html" class="btn pri">Go to my batch</a><a href="#" class="btn sec">Plan my trip to KU</a></div>
+    </div>
+  </section>
+</main>
+<footer style="border-top:1px solid #E2DACB"><div style="max-width:1180px;margin:0 auto;padding:16px 32px" class="meta">A student project, not an official University of Karachi service.</div></footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":860}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
