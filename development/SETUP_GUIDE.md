@@ -25,7 +25,7 @@ Windows users: paths with spaces work in Git Bash and PowerShell if quoted.
 
 1. Create a project in the Supabase dashboard (free plan; region closest to Pakistan available, e.g. Mumbai/Singapore; record choice).
 2. **Auth → Providers → Email:** enable email + password. **Turn off "Confirm email"** (BR-001, Q-07). Set minimum password length 8.
-3. **Auth → URL configuration:** site URL `http://localhost:3000` (and the Vercel URL later); add `/reset-password` as a redirect URL.
+3. **Auth → URL configuration:** site URL `http://localhost:3000` (and the Vercel URL later); add `http://localhost:3000/auth/callback**` as a redirect URL (the reset email returns there, then opens `/reset-password`; D-208). Open the reset link in the same browser that asked for it.
 4. **Storage:** create bucket `vouchers`, **private**.
 5. **Database → Replication / Realtime:** enable Realtime for the `Message` table only (after the migration creates it).
 6. Copy keys from **Project settings → API Keys**: URL, publishable (anon) key (public), secret (service-role) key (**server only**). From the **Connect** dialog copy the **Transaction pooler** string (port 6543) for `DATABASE_URL` (add `?pgbouncer=true&connection_limit=1`) and the **Session pooler** string (port 5432) for `DIRECT_URL`. Do not use the "Direct connection" host `db.<ref>.supabase.co`: it is IPv6-only and most home networks are IPv4 (D-204).
@@ -47,6 +47,7 @@ Copy `.env.example` to `.env.local` and fill in values. Never commit `.env.local
 | `NEXT_PUBLIC_CLASSES_START_DATE` | public, optional | Home countdown (Q-05) |
 | `NEXT_PUBLIC_USE_MOCKS` | public, dev only | Use labelled mocks before APIs exist |
 | `DEMO_LOGIN_ENABLED` | server | One-click demo sign-in (Q-08) |
+| `DEMO_LOGIN_ADMIN_ENABLED` | server | Also offer one-click Admin sign-in; only on a demo-only project (Q-26, D-209) |
 | `DEMO_PASSWORD_STUDENT`, `DEMO_PASSWORD_ADMIN` | **server only** | Seed and demo-login |
 
 Share real values with teammates through a private channel (not the repo, not chat logs that are public).
@@ -60,7 +61,7 @@ npm run db:seed             # structure data + demo accounts incl. admin (passwo
 npm run dev                 # http://localhost:3000
 ```
 
-Checks: `npm run lint`, `npm run typecheck`, `npm test`, `npm run test:e2e`, `npm run build`, and `npm run test:db` (live-database RLS/storage/seed tests; needs `.env.local`, not run in CI).
+Checks: `npm run lint`, `npm run typecheck`, `npm test`, `npm run test:e2e`, `npm run build`, and `npm run test:db` (live-database RLS/storage/seed tests; needs `.env.local`, not run in CI). `npm run test:api` runs the live auth API tests over HTTP: start the app first (`npm run build && npm run start`) with `DEMO_LOGIN_ENABLED=true`; they create and remove their own test students.
 
 **New migrations (T-02 workflow, D-204):** edit `prisma/schema.prisma`, then generate SQL against the current migrations and apply it:
 ```bash
