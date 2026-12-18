@@ -4,6 +4,7 @@ import type { Prisma } from "@/generated/prisma/client";
 import { getDb } from "@/server/db";
 import { ApiError, ruleError } from "@/server/errors";
 import { publicUserSelect, toPublicUser, type PublicUser } from "@/server/serializers";
+import type { ConversationView, MessageView } from "./types";
 import {
   decideRequest,
   decideResponse,
@@ -11,7 +12,6 @@ import {
   karachiDayStart,
   orderedPair,
   viewerStatus,
-  type ConversationStatus,
   type PairState,
 } from "./rules";
 
@@ -19,22 +19,6 @@ import {
 // one transaction. Privacy: the other person is always serialized with toPublicUser (BR-003).
 
 type Tx = Prisma.TransactionClient;
-
-export type MessageView = { id: string; conversationId: string; senderId: string; body: string; sentAt: string };
-
-export type ConversationView = {
-  id: string;
-  /** As this viewer may see it: a declined requester still sees REQUESTED (BR-006). */
-  status: ConversationStatus;
-  /** true when the viewer sent the request (S12 "My request pending" vs the incoming request banner). */
-  iAmRequester: boolean;
-  other: PublicUser;
-  lastMessage: MessageView | null;
-  /** Last activity: newest message, or the last status change. */
-  updatedAt: string;
-  /** When the request was accepted (S12 "Request accepted · Sunday"); null until then. */
-  acceptedAt: string | null;
-};
 
 const conversationSelect = {
   id: true,
@@ -89,6 +73,10 @@ async function pairState(db: Tx, meId: string, otherId: string, conversation: Pa
   const [otherAvailable, blocks] = await Promise.all([isAvailable(db, otherId), blocksBetween(db, meId, otherId)]);
   return { meId, otherId, otherAvailable, ...blocks, conversation };
 }
+
+// Prisma's default interactive-transaction limit is 5 s. Each statement is a round trip to the database
+// (Supabase, Mumbai), and a request does a few locked reads and writes, so allow more before P2028.
+const TX_OPTIONS = { maxWait: 10_000, timeout: 20_000 } as const;
 
 /** Serialize writes per pair and per sender (mutual requests, daily limit) with transaction-scoped locks. */
 async function lock(db: Tx, ...keys: string[]) {
@@ -163,7 +151,7 @@ export async function sendRequest(meId: string, toUserId: string, body: string, 
         return { status: 201, conversation: await loadView(db, created.id, meId) };
       }
     }
-  });
+  }, TX_OPTIONS);
 }
 
 /** POST /api/conversations/{id}/messages (accepted chats only, AC10/AC12). */
@@ -180,7 +168,7 @@ export async function sendMessage(meId: string, conversationId: string, body: st
     }
     // Realtime: this INSERT is what the other participant's open chat receives (RLS: participants only).
     return toMessageView(await db.message.create({ data: { conversationId, senderId: meId, body } }));
-  });
+  }, TX_OPTIONS);
 }
 
 /** POST …/accept and …/decline. Returns the view (accept) or null (decline). */
@@ -198,7 +186,7 @@ export async function answerRequest(meId: string, conversationId: string, answer
       await db.conversation.update({ where: { id: c.id }, data: { status: "DECLINED", declinedAt: new Date() } });
     }
     return answer === "accept" ? loadView(db, c.id, meId) : null;
-  });
+  }, TX_OPTIONS);
 }
 
 /** Conversations hidden from both people because one blocked the other (BR-007, AC14, S11 edge case). */

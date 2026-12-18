@@ -54,6 +54,8 @@ export function ruleError(e: RuleError): ApiError {
 /** Turn any thrown value into a client-safe response. Unknown errors never expose details (CODING_STANDARDS). */
 export function errorResponse(e: unknown): Response {
   if (e instanceof ApiError) return e.toResponse();
-  console.error("Unhandled API error:", e instanceof Error ? e.name : typeof e);
+  // Name and code only (e.g. PrismaClientKnownRequestError P2028): never the message, which can carry data.
+  const code = e && typeof e === "object" && "code" in e && typeof e.code === "string" ? e.code : "";
+  console.error("Unhandled API error:", e instanceof Error ? e.name : typeof e, code);
   return new ApiError(500, "SERVER_ERROR", "Something went wrong. Please try again.").toResponse();
 }
