@@ -35,7 +35,7 @@ Parallel-safe editing: each developer edits **only their own task rows** and add
 | T-00 | Bootstrap repository and tooling | DONE | Lead dev | [PR #1](https://github.com/mohdasjal1/ku-connect/pull/1), merged 2026-12-18 (`747d2b4`) | Local: lint ✓, typecheck ✓, unit 1/1 ✓, build ✓, e2e 2/2 ✓ (phone + desktop). CI run 50276759439: all steps green. |
 | T-01 | Design tokens and base UI components | IN PROGRESS | Lead dev | `feat/T-03-auth` | Tokens, styling approach (D-210) and 8 components done in T-03; rest open |
 | T-02 | Database schema, RLS policies and seed | DONE | Lead dev | [PR #2](https://github.com/mohdasjal1/ku-connect/pull/2), merged 2026-12-18 (`03b80cc`); CI green | 2026-12-18 local: lint ✓, typecheck ✓, unit 19/19 ✓, build ✓ (no secrets in `.next/static`), e2e 2/2 ✓, live DB `npm run test:db` 17/17 ✓ (RLS on all tables, browser writes denied, own-messages-only read, private bucket, seed idempotent). 3 migrations applied to the Mumbai project. |
-| T-03 | Auth: signup, login, demo accounts, password reset | IN REVIEW | Lead dev | `feat/T-03-auth` | All screens and API done; 188 unit, 21 API, 18 e2e passing locally; manual reset-email test pending |
+| T-03 | Auth: signup, login, demo accounts, password reset | DONE | Lead dev | [PR #3](https://github.com/mohdasjal1/ku-connect/pull/3), merged 2026-12-18 (`64830f5`); CI green | Local: lint ✓, typecheck ✓, unit 188 ✓, build ✓, e2e 18 ✓ (axe on all 4 auth pages, live AC1 + AC3), `test:api` 21 ✓, `test:db` 17 ✓. Reset flow checked live on `main`: email sent, link → S24, new password works, old refused, reused link → expired. |
 | T-04 | App shell, navigation, More, coming soon, errors, no-access | NOT STARTED | — | — | — |
 | T-05 | Walls API | NOT STARTED | — | — | — |
 | T-06 | Walls UI | NOT STARTED | — | — | — |
@@ -56,17 +56,17 @@ Parallel-safe editing: each developer edits **only their own task rows** and add
 
 ## 4. Current task
 
-T-03 Auth (branch `feat/T-03-auth`), lead dev: API, proxy, tokens, auth components and screens S02/S03/S04/S24 done; awaiting review and PR.
+None active. T-00, T-02 and T-03 are merged; the lead dev paused after T-03 (2026-12-18).
 
 ## 5. In progress
 
-T-03 in review (not pushed yet). T-01 partly done inside T-03 (tokens, styling approach, 8 components); the rest is open.
+T-01 partly done inside T-03 (tokens, styling approach, 8 components); the rest is open.
 
 ## 6. Upcoming (next 3)
 
-1. Push and PR for T-03 (lead dev go-ahead), lead dev merges after CI.
-2. Rest of T-01 (PostCard, RouteLeg, MessageBubble, nav shells, Dialog, Toast, SegmentedSwitch, Tabs, gallery).
-3. T-04 app shell so `/home`, `/batch` and `/admin/users` exist.
+1. Rest of T-01 (PostCard, RouteLeg, MessageBubble, nav shells, Dialog, Toast, SegmentedSwitch, Tabs, gallery).
+2. T-04 app shell so `/home`, `/batch` and `/admin/users` exist (post-login pages 404 until then).
+3. Feature lanes on top of auth: T-05 Walls API, T-08 Messaging API, T-10 trip data.
 
 ## 7. Blockers
 
@@ -133,6 +133,7 @@ One sub-entry per developer (`### T-XX (name)`). Each developer overwrites only 
 **Verification (local, after frontend):** lint ✓ · typecheck ✓ · `npm test` 188 passed · build ✓ (`/login`, `/signup`, `/forgot-password` static; `/reset-password` partial prerender) · `npm run test:e2e` 18 passed (phone + desktop: axe no serious/critical on all 4 pages, keyboard path, expired link, live AC1 signup → success + `/api/me` batch "BSCS 2027", live AC3 all four demo students) · leftover `t03-` users: none. Screenshots compared with `design/screens/S02…S04` (phone and desktop): match except Q-32 (44 vs 48 px controls), Q-33 (short department names), Q-34 (no batchmate counts), Admin demo row hidden while `DEMO_LOGIN_ADMIN_ENABLED` is off.
 **Frontend errors and attempts:** (5) RTL renders leaked between tests (no Vitest globals) → `tests/unit/setup.ts` cleanup. (6) Signup test ids were not UUIDs, so step 2 never advanced. (7) Cancel during upload left the screen stuck if the abort never resolved → cancel resets at once and ignores late replies. (8) A Suspense fallback form on `/login` was swapped after load and dropped focus/typing → page made fully static, `?next=` read at submit. (9) axe `label-content-name-mismatch` on the wordmark → removed the aria-label. (10) Playwright `getByLabel` substring-matched the card labelled "Set a new password" → `exact: true`.
 **Unfinished:** Rest of T-01 (PostCard, RouteLeg, MessageBubble, app nav shells, Dialog, Toast, SegmentedSwitch, Tabs, gallery). `/home`, `/batch`, `/admin/users` do not exist yet (other tasks), so post-login pages 404 for now.
-**Still to verify:** Supabase Auth URL Configuration must allow `http://localhost:3000/auth/callback**` (D-208); then a manual reset-email test (free-plan email limit, Q-07). CI run (proxy and pages without Supabase env) happens on the PR.
-**Next step:** Lead dev reviews; with go-ahead push `feat/T-03-auth` and open the PR. Then the rest of T-01 or T-04 (app shell) so `/home` and `/batch` have a frame.
+**Merged:** PR #3 (`64830f5`), CI green. Redirect URL `http://localhost:3000/auth/callback**` added in Supabase. Reset flow verified live with a throwaway account (removed): S04 → recovery email accepted by Supabase → link → S24 → new password logs in, old password 401, reused link → expired. Supabase refuses to email `@example.com` addresses (`email_address_invalid`), so demo accounts cannot reset; real addresses work. Inbox delivery itself not seen (free-plan SMTP, ~2–3 emails/hour, Q-07).
+**Still to verify:** Reset email arriving in a real inbox (one manual try with the lead dev's own address). Vercel redirect URL at deploy (T-20).
+**Next step:** Rest of T-01 or T-04 (app shell) so `/home` and `/batch` have a frame.
 **Open questions raised:** Q-29 still pending (S02 copy). New: Q-32, Q-33, Q-34.
