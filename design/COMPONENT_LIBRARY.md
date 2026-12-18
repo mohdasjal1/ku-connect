@@ -63,6 +63,11 @@ Approach (D-210): tokens as CSS variables in `src/styles/tokens.css` (checked ag
 | `Dialog` | `src/components/ui/Dialog.tsx` | `kc-dialog` | T-09 | native `<dialog>` + `showModal()`: focus trap, Escape, backdrop click, focus return |
 | Messages pieces (MessageBubble, composer, menu) | `src/features/messaging/ui/` | `kc-bubble*`, `kc-thread`, `kc-composer`, `kc-menu*`, `kc-inbox*`, `kc-chat*` | T-09 | own bubble solid green (Q-02, approved screens); failed bubble "Not sent, tap to retry" (Q-04) |
 | Shell and messages CSS | `src/styles/components.css` "Additions (T-04)", "Additions (T-09)" | as above | T-04, T-09 | tokens only; approved screens over design-system CSS where they differ (D-213) |
+| `Toast` | `src/components/ui/Toast.tsx` | `kc-toast` | T-07 | `role="status"`, auto-hides after 4 s; above the tab bar on phone |
+| `PersonRow`, `PersonAction` (Identity with action) | `src/features/people/ui/PersonRow.tsx` | `kc-person*`, `kc-initials` | T-07 | action by `relation`: Message / Request sent / Open chat / Reply / You / cooldown |
+| `RequestComposer` (Dialog) | `src/features/people/ui/RequestComposer.tsx` | `Dialog`, `kc-field` | T-07 | S13 "Message request"; counter, help line, inline errors; limit/cooldown handed to the page |
+| `BatchHeader` | `src/features/people/ui/BatchHeader.tsx` | `kc-batch-*`, `kc-stamp`, tabs | T-07 | S06/S07 header with Wall / Batchmates tabs |
+| People CSS | `src/styles/components.css` "Additions (T-07)" | search input, filters, chips, people grid, batch list | T-07 | tokens only |
 
 Not built yet (rest of T-01): PostCard, RouteLeg, MessageBubble, app navigation shells (top bar, tab bar, sidebars), Dialog, Toast, SegmentedSwitch, Tabs, Menu, the `/dev/components` gallery.
 

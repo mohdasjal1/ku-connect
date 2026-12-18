@@ -39,7 +39,7 @@ Parallel-safe editing: each developer edits **only their own task rows** and add
 | T-04 | App shell, navigation, More, coming soon, errors, no-access | IN REVIEW | Lead dev | `feat/T-08-messaging-api` (with T-08, T-09) | 2026-12-19 local: lint ✓, typecheck ✓, unit/component 257 ✓, build ✓, e2e 32 ✓ (phone + desktop, axe on landing/404/More/chat), `test:api` 38 ✓, `test:db` 17 ✓; AC24, AC25 e2e; placeholders name their tasks (D-213) |
 | T-05 | Walls API | NOT STARTED | — | — | — |
 | T-06 | Walls UI | NOT STARTED | — | — | — |
-| T-07 | People: batchmates and Discover | NOT STARTED | — | — | — |
+| T-07 | People: batchmates and Discover | IN REVIEW | Lead dev | `feat/T-08-messaging-api` (with T-08, T-04, T-09) | 2026-12-19 local: lint ✓, typecheck ✓, unit/component 268 ✓, build ✓, `test:api` 47 ✓ (9 people: AC14 both ways, AC16 fields), e2e 34 ✓ (request sent from Discover, axe on S07/S13) (D-215) |
 | T-08 | Messaging API | IN REVIEW | Lead dev | `feat/T-08-messaging-api` | 2026-12-19 local: lint ✓, typecheck ✓, unit 222 ✓ (34 messaging rules), build ✓, `test:api` 38 ✓ (17 messaging: AC10, AC11, AC13, AC14, AC15, BR-005, BR-007, Realtime < 3 s), `test:db` 17 ✓, e2e 18 ✓; no test users left |
 | T-09 | Messaging UI and Realtime chat | IN REVIEW | Lead dev | `feat/T-08-messaging-api` (with T-08, T-09) | 2026-12-19 local: lint ✓, typecheck ✓, unit/component 257 ✓, build ✓, e2e 32 ✓ (phone + desktop, axe on landing/404/More/chat), `test:api` 38 ✓, `test:db` 17 ✓; two-browser e2e AC10–AC14, AC12 5–920 ms after the message is stored (D-214) |
 | T-10 | Trip planner data research and seed | NOT STARTED | — | — | — |
@@ -56,17 +56,17 @@ Parallel-safe editing: each developer edits **only their own task rows** and add
 
 ## 4. Current task
 
-T-08 Messaging API, T-04 App shell and T-09 Messaging UI (all on branch `feat/T-08-messaging-api`, at the lead dev's request), lead dev: done and verified locally; awaiting review, push and PR.
+T-08 Messaging API, T-04 App shell, T-09 Messaging UI and T-07 People (all on branch `feat/T-08-messaging-api`, at the lead dev's request), lead dev: done and verified locally; awaiting review, push and PR.
 
 ## 5. In progress
 
-T-08, T-04, T-09 in review (one branch). T-01 partly done (tokens, styling approach, shell and messaging components); the rest is open.
+T-08, T-04, T-09, T-07 in review (one branch). T-01 partly done (tokens, styling approach, shell and messaging components); the rest is open.
 
 ## 6. Upcoming (next 3)
 
-1. Push and PR for `feat/T-08-messaging-api` (T-08 + T-04 + T-09) with the lead dev's go-ahead; lead dev merges after CI.
-2. T-07 People: batchmates and Discover (replaces the `/batch` and `/discover` placeholders; reuse `relationFor()` and add the "Message" request composer).
-3. T-05/T-06 Walls (replace the `/walls` placeholder) and T-13 Home.
+1. Push and PR for `feat/T-08-messaging-api` (T-08 + T-04 + T-09 + T-07) with the lead dev's go-ahead; lead dev merges after CI.
+2. T-05/T-06 Walls (replace the `/batch` wall and `/walls` placeholders; keep `BatchHeader`).
+3. T-13 Home and T-14 Profile (replace their placeholders; Log out moves to Profile).
 
 ## 7. Blockers
 
@@ -157,3 +157,9 @@ One sub-entry per developer (`### T-XX (name)`). Each developer overwrites only 
 **Errors and attempts:** e2e first failed on slow loads (1–4 s per API call), a 5 s transaction timeout (fixed), double list refreshes per message (coalesced), the faded "404" contrast (now CSS-drawn), and hidden pages kept mounted by Next 16 matching text locators (use role/visible locators).
 **Not done / pending:** Screens checked in e2e and by structure; a side-by-side visual pass with the lead dev is still worth doing. Q-35 (landing illustrations), Q-36 (deploy region), Q-14/Q-27/Q-28 copy.
 **Next step:** Lead dev reviews; with go-ahead, push the branch and open one PR covering T-08, T-04 and T-09.
+
+### T-07 (lead dev, 2026-12-19)
+
+**Done:** At the lead dev's request, T-07 on the same branch: `GET /api/people`, `GET /api/batch/members`, `GET /api/people/{id}` (blocked never listed, public fields + `relation`, `conversationId`), S13 Discover with the message-request dialog and all states, S07 Batchmates with the batch header; `/batch` wall placeholder now has the header and tabs. Toast component. Avatar accessible-name fix (axe). `E2E_PORT` for e2e on a free port. D-215; contracts confirmed with additions.
+**Verification:** lint ✓, typecheck ✓, unit/component 268 ✓, build ✓, `test:api` 47 ✓ and e2e 34 ✓, both against a server on port 3100 (port 3000 held by the lead dev's `next start`, left running; restart it to see the new build). No t07/t09 test users left. Four `t05-` users ("Test Ayesha…Danish", created 2026-12-18 by a teammate's T-05 tests) are still in the database; not touched.
+**Next step:** Lead dev reviews; with go-ahead, push the branch and open one PR for T-08, T-04, T-09 and T-07.

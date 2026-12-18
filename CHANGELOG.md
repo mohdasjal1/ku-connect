@@ -2,6 +2,11 @@
 
 All notable changes to this project and its documentation. Newest first. Format: date, area, change, reference (task / decision / PR).
 
+## 2026-12-19 — T-07 People: batchmates and Discover
+
+- `GET /api/people`, `GET /api/batch/members`, `GET /api/people/{id}`: name, department, batch + `relation` and `conversationId`; blocked people never listed (AC14). S13 Discover (search, department and batch filters, message request dialog, request sent toast, daily limit, cooldown, no results, before searching) and S07 Batchmates with the batch header (D-215).
+- Fix: avatar link accessible name now contains its visible initials (axe, WCAG 2.5.3).
+- Tests: 9 live API tests (AC14 both ways, AC16 fields, relations, filters, paging, batch members); 8 component tests; e2e: request sent from Discover in the two-browser messaging flow, axe on S07 and S13. Totals: unit/component 268, `test:api` 47, e2e 34.
 ## 2026-12-19 — T-04 App shell and T-09 Messaging UI
 
 - T-04: app shell for students, admin and visitors (sidebar from 960 px, tab bar below, Messages badge with the real pending count, offline state), S01 landing, S18 More, S19 coming soon (6 modules), S23 404/500, S25 no-access (students on admin pages), labelled placeholders for pages owned by later tasks (D-213).

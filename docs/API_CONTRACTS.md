@@ -34,6 +34,10 @@ Template when confirming: `| Method Path | Confirmed in commit/PR | Tests | Note
 | `GET /api/blocks`, `DELETE /api/blocks/{userId}` | T-08 (PR pending) | same | As proposed (`DELETE` idempotent). |
 | Realtime on `messages` | T-08 (PR pending) | `tests/api/messaging.test.ts` (participant gets the INSERT in < 3 s, outsider reads nothing) | As proposed. |
 | `relation` field (for T-07) | T-08 (PR pending) | `src/features/messaging/rules.test.ts` | Computed by `relationFor()` in `src/features/messaging/rules.ts`; T-07 should reuse it. Someone who blocked you shows as `none`. |
+| `GET /api/people` | T-07, branch `feat/T-08-messaging-api` (PR pending) | `tests/api/people.test.ts`, `src/features/people/schemas.test.ts` | Filters `q`, `departmentId`, **`year`** (intake year, instead of `batchId`: the Batch filter offers years, and `/api/structure` has no batch ids, D-215). Response `{ items: Person[], total, nextCursor }` (**added** `total`, for "86 students in Pharmacy"). Never includes the viewer. A to Z. `400` for a bad filter. |
+| `GET /api/batch/members` | T-07 (PR pending) | same | Response adds `total`, `nextCursor` and **`batch`** `{ id, label, code, intakeYear, programName, departmentName, departmentShortName, memberCount }` for the S07 header. Includes the viewer (`relation: "self"`). `?q` searches within the batch. |
+| `GET /api/people/{id}` | T-07 (PR pending) | same | As proposed; yourself returns `relation: "self"`. |
+| `Person` shape | T-07 (PR pending) | same | `PublicUser & { relation, conversationId }`. **Added** `conversationId` (the viewer's own conversation with that person, or `null`) so "Open chat" / "Reply" link straight to it. |
 
 ## Conventions (Proposed)
 
