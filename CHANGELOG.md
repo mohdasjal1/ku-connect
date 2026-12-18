@@ -2,6 +2,11 @@
 
 All notable changes to this project and its documentation. Newest first. Format: date, area, change, reference (task / decision / PR).
 
+## 2026-12-19 — T-08 Messaging API
+
+- Message requests, mutual auto-accept, accept, silent decline with 7-day cooldown, block/unblock with silent failure to the blocker, 20 requests per Karachi day, messages in accepted chats only, inbox tabs, pending-request count (API_CONTRACTS §4 confirmed, D-212). Q-30 resolved.
+- Tests: 34 rule unit tests; 17 live API tests covering AC10, AC11, AC13, AC14, AC15, BR-005, BR-007, and Realtime delivery to the other participant in under 3 s.
+
 ## 2026-12-18 — T-03 Auth (with the first part of T-01)
 
 - Merged as PR #3. Password reset checked live afterwards (email link → S24 → new password; reused link → expired). Supabase does not email `@example.com` addresses, so demo accounts cannot reset.

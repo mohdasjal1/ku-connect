@@ -40,7 +40,7 @@ Parallel-safe editing: each developer edits **only their own task rows** and add
 | T-05 | Walls API | NOT STARTED | — | — | — |
 | T-06 | Walls UI | NOT STARTED | — | — | — |
 | T-07 | People: batchmates and Discover | NOT STARTED | — | — | — |
-| T-08 | Messaging API | NOT STARTED | — | — | — |
+| T-08 | Messaging API | IN REVIEW | Lead dev | `feat/T-08-messaging-api` | 2026-12-19 local: lint ✓, typecheck ✓, unit 222 ✓ (34 messaging rules), build ✓, `test:api` 38 ✓ (17 messaging: AC10, AC11, AC13, AC14, AC15, BR-005, BR-007, Realtime < 3 s), `test:db` 17 ✓, e2e 18 ✓; no test users left |
 | T-09 | Messaging UI and Realtime chat | NOT STARTED | — | — | — |
 | T-10 | Trip planner data research and seed | NOT STARTED | — | — | — |
 | T-11 | Trip planner engine API | NOT STARTED | — | — | — |
@@ -56,17 +56,17 @@ Parallel-safe editing: each developer edits **only their own task rows** and add
 
 ## 4. Current task
 
-None active. T-00, T-02 and T-03 are merged; the lead dev paused after T-03 (2026-12-18).
+T-08 Messaging API (branch `feat/T-08-messaging-api`), lead dev: done and verified locally; awaiting review and PR.
 
 ## 5. In progress
 
-T-01 partly done inside T-03 (tokens, styling approach, 8 components); the rest is open.
+T-08 in review. T-01 partly done inside T-03 (tokens, styling approach, 8 components); the rest is open.
 
 ## 6. Upcoming (next 3)
 
-1. Rest of T-01 (PostCard, RouteLeg, MessageBubble, nav shells, Dialog, Toast, SegmentedSwitch, Tabs, gallery).
-2. T-04 app shell so `/home`, `/batch` and `/admin/users` exist (post-login pages 404 until then).
-3. Feature lanes on top of auth: T-05 Walls API, T-08 Messaging API, T-10 trip data.
+1. Push and PR for T-08 (lead dev go-ahead), lead dev merges after CI.
+2. T-09 Messaging UI and Realtime chat (needs T-04's shell and MessageBubble from T-01; can start on the real API).
+3. T-04 app shell so `/home`, `/batch` and `/admin/users` exist (post-login pages 404 until then).
 
 ## 7. Blockers
 
@@ -137,3 +137,13 @@ One sub-entry per developer (`### T-XX (name)`). Each developer overwrites only 
 **Still to verify:** Reset email arriving in a real inbox (one manual try with the lead dev's own address). Vercel redirect URL at deploy (T-20).
 **Next step:** Rest of T-01 or T-04 (app shell) so `/home` and `/batch` have a frame.
 **Open questions raised:** Q-29 still pending (S02 copy). New: Q-32, Q-33, Q-34.
+
+### T-08 (lead dev)
+
+**Last session (2026-12-19):** Branch `feat/T-08-messaging-api` from `main` `40f961e`. TDD: `src/features/messaging/rules.ts` (decideRequest, decideSend, decideResponse, viewerStatus, relationFor, karachiDayStart) with 34 unit tests; `service.ts` (Prisma, one transaction per write, advisory locks per pair and sender); `schemas.ts` (Zod), `http.ts`. Routes: `GET/POST /api/conversations`, `GET /api/conversations/unread-count`, `GET /api/conversations/{id}`, `POST …/{id}/messages|accept|decline`, `GET/POST /api/blocks`, `DELETE /api/blocks/{userId}`. Messaging error codes added to `src/server/errors.ts` (+ `ruleError`). Live tests `tests/api/messaging.test.ts`. Docs: API_CONTRACTS §4 confirmed, DECISIONS D-212, Q-30 resolved, CHANGELOG.
+**Verification (local):** see the T-08 row in section 3.
+**Errors and attempts:** The Realtime test missed the event when it inserted 0.5 s after `SUBSCRIBED`. A probe showed Realtime and RLS work (event in ~0.1 s once settled), so the test now waits 2.5 s after `SUBSCRIBED`; the 3 s AC12 timer still starts at the send. T-09 must allow for this settle time (D-212 item 10).
+**Unfinished / known limits:** A message or request to someone who blocked you is not stored, so it disappears for the sender after a reload (D-212 item 5). The blocked list shows banned or deleted people as "Removed user" with `id: null`, so they cannot be unblocked from S17 (rare; revisit in T-14 if needed).
+**Still to verify:** CI run on the PR (the live API tests do not run in CI).
+**Next step:** Lead dev reviews; with go-ahead push `feat/T-08-messaging-api` and open the PR. Then T-09 (UI) or help T-04. T-07 should reuse `relationFor()` for its `relation` field.
+**Open questions raised:** None new; Q-14, Q-27, Q-28 copy questions still pending and affect T-09.
