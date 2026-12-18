@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { Placeholder } from "@/components/shell/Placeholder";
+import { Discover } from "@/features/people/ui/Discover";
 
-// PLACEHOLDER until T-07 builds this screen (T-04 keeps every tab working, AC25).
-export const metadata: Metadata = { title: "Discover students · KU Connect" };
+// S13 Discover (T-07).
+export const metadata: Metadata = { title: "Discover · KU Connect" };
 
-export default function DiscoverstudentsPage() {
-  return <Placeholder title="Discover students" icon="search" task="T-07" />;
+export default function DiscoverPage() {
+  return <Discover />;
 }

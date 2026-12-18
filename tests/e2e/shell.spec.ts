@@ -73,7 +73,7 @@ test.describe("signed in (real Supabase project)", () => {
     for (const [label, heading] of [
       ["First things first", "First things first"],
       ["Profile and settings", "Profile and settings"],
-      ["Discover students", "Discover students"],
+      ["Discover students", "Discover"],
     ] as const) {
       await page.goto("/more");
       await main.getByRole("link", { name: new RegExp(`^${label}`) }).click();
@@ -95,5 +95,16 @@ test.describe("signed in (real Supabase project)", () => {
     await expect(page.getByRole("heading", { name: "You don't have access" })).toBeVisible();
     await expect(page.getByText("Admin pages are only for the KU Connect admin.")).toBeVisible();
     await expect(page.getByRole("link", { name: "Go to Home" })).toHaveAttribute("href", "/home");
+  });
+  test("S07 batchmates and S13 Discover: content, no serious axe violations (T-07)", async ({ page }) => {
+    await page.goto("/batch/members");
+    await expect(page.getByRole("heading", { level: 1, name: /BSCS/ })).toBeVisible({ timeout: 15_000 }); // API trip to Mumbai
+    await expect(page.getByText("You", { exact: true })).toBeVisible(); // Hira is in her own batch
+    await noSeriousAxe(page);
+    await page.goto("/discover");
+    await expect(page.getByRole("heading", { name: "Meet people outside your batch" })).toBeVisible();
+    await page.getByLabel("Search students by name").fill("Bilal Ahmed");
+    await expect(page.getByText(/1 student/)).toBeVisible({ timeout: 15_000 });
+    await noSeriousAxe(page);
   });
 });

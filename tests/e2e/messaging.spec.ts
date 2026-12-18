@@ -10,7 +10,7 @@ import pg from "pg";
 import { poolConfigFromUrl } from "../../src/server/db-config";
 
 // T-09 messaging UI with two real students in two browsers (AC10, AC11, AC12, AC14).
-// The first request is seeded through the API, because the "Message" button lives on Discover (T-07).
+// The first request goes through Discover (T-07), like a real student.
 // Creates "t09-…" users and removes them and everything they made afterwards.
 
 const live = !!process.env.DATABASE_URL && !!process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -75,11 +75,17 @@ test.describe("messaging (real Supabase project)", () => {
     const pa = await signIn(browser, a.email);
     const pb = await signIn(browser, b.email);
 
-    // A sends the request (Discover's composer arrives in T-07, so through the API here).
-    const sent = await pa.request.post("/api/conversations", { data: { toUserId: b.id, body: "Salam! Same batch?" } });
-    expect(sent.status()).toBe(201);
-    const conversationId = ((await sent.json()) as { conversation: { id: string } }).conversation.id;
-
+    // J2 part 1 (T-07): A finds B on Discover by name and sends the request from the composer.
+    await pa.goto("/discover");
+    await pa.getByLabel("Search students by name").fill(b.name);
+    await pa.getByRole("button", { name: `Message ${b.name}` }).click();
+    await pa.getByLabel("Your first message").fill("Salam! Same batch?");
+    const sent = pa.waitForResponse((r) => r.url().endsWith("/api/conversations") && r.request().method() === "POST");
+    await pa.getByRole("dialog").getByRole("button", { name: "Send request" }).click();
+    expect((await sent).status()).toBe(201);
+    const conversationId = ((await (await sent).json()) as { conversation: { id: string } }).conversation.id;
+    await expect(pa.getByText("Request sent to Bushra")).toBeVisible();
+    await expect(pa.getByLabel(`Request sent to ${b.name}`)).toBeVisible();
     // A: the chat shows "Waiting for Bushra to accept" and no composer.
     await pa.goto(`/messages/${conversationId}`);
     await expect(pa.getByText(`Waiting for Bushra to accept`)).toBeVisible();

@@ -246,8 +246,10 @@ export function AppShell({ children, variant = "student" }: { children: ReactNod
           <div className="kc-top-actions">
             {!admin && <MessagesButton count={pendingRequests} />}
             {me && !admin && (
-              <Link href="/profile" className="kc-avatar" aria-label={`Profile: ${me.name}`}>
+              <Link href="/profile" className="kc-avatar">
+                {/* Visible initials + hidden words, so the accessible name contains what is seen (WCAG 2.5.3). */}
                 {initials(me.name)}
+                <span className="kc-sr-only">, profile of {me.name}</span>
               </Link>
             )}
             {admin && (

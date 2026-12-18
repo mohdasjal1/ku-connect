@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { Placeholder } from "@/components/shell/Placeholder";
+import { BatchWallPlaceholder } from "@/features/people/ui/BatchWallPlaceholder";
 
-// PLACEHOLDER until T-06, T-07 builds this screen (T-04 keeps every tab working, AC25).
+// S06 batch wall: PLACEHOLDER until T-06. The batch header and the Batchmates tab (T-07) are real.
 export const metadata: Metadata = { title: "My batch · KU Connect" };
 
-export default function MybatchPage() {
-  return <Placeholder title="My batch" icon="batch" task="T-06, T-07" />;
+export default function BatchPage() {
+  return <BatchWallPlaceholder />;
 }

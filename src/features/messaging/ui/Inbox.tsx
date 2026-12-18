@@ -69,7 +69,7 @@ function Empty({ tab }: { tab: "chats" | "requests" }) {
       <h3>No chats yet</h3>
       <p>Message a batchmate or someone from another department. Your first message goes as a request.</p>
       <div className="kc-state-actions">
-        <Link href="/batch" className="kc-btn kc-btn-primary">
+        <Link href="/batch/members" className="kc-btn kc-btn-primary">
           See my batchmates
         </Link>
         <Link href="/discover" className="kc-btn">

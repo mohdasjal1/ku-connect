@@ -5,7 +5,8 @@ import { defineConfig, devices } from "@playwright/test";
 // CI has no .env.local: those flows are skipped and only the secret-free checks run.
 if (existsSync(".env.local")) process.loadEnvFile(".env.local");
 
-const PORT = 3000;
+// E2E_PORT lets e2e run against its own server while a dev server holds 3000.
+const PORT = Number(process.env.E2E_PORT ?? 3000);
 const baseURL = `http://localhost:${PORT}`;
 
 // E2E runs against a production build (`npm run build` first), as the Next.js testing guide recommends.
@@ -25,7 +26,7 @@ export default defineConfig({
     { name: "desktop", use: { ...devices["Desktop Chrome"], viewport: { width: 1280, height: 800 } } },
   ],
   webServer: {
-    command: "npm run start",
+    command: `npx next start -p ${PORT}`,
     url: baseURL,
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
