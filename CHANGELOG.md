@@ -2,6 +2,14 @@
 
 All notable changes to this project and its documentation. Newest first. Format: date, area, change, reference (task / decision / PR).
 
+## 2026-12-18 — T-00 Bootstrap
+
+- Scaffolded Next.js 16.5.3 (TypeScript strict, Tailwind CSS 4, ESLint, App Router, `src/`) and merged it into the repo; handoff docs unchanged. Starter page replaced with a placeholder (landing page is T-04).
+- Added scripts `lint`, `typecheck`, `test`, `test:watch`, `test:e2e`, `build`; Vitest 4 + React Testing Library smoke test; Playwright smoke test at 390 px and 1280 px; `@axe-core/playwright` installed for T-19.
+- Added CI workflow (lint, typecheck, unit tests, build, e2e) on pull requests and pushes to `main`.
+- Approved Q-16, Q-17, Q-20, Q-23 defaults (D-200); recorded versions and the npm 11 requirement (D-201) and the kept `AGENTS.md` (D-202).
+- README: Development section. CLAUDE.md: note on Next.js 16 docs in `node_modules/next/dist/docs/`. PROGRESS: blocker B-1 cleared (repository exists).
+
 ## 2026-12-17 — Handoff package v1.1
 
 - Project owner accepted the recommended defaults for the 8 High open questions (Q-01, Q-03, Q-06b, Q-07, Q-08, Q-10, Q-11, Q-26); recorded as D-019. Blocker B-2 cleared. Updated OPEN_QUESTIONS, DECISIONS, PROGRESS, ARCHITECTURE, API_CONTRACTS, INTEGRATION_GUIDE, COMPONENT_LIBRARY, S25 spec, assets README and T-12.

@@ -52,6 +52,26 @@ Next.js (TypeScript, Tailwind CSS) · Supabase (Postgres, Auth, Storage, Realtim
 2. Follow [`development/SETUP_GUIDE.md`](development/SETUP_GUIDE.md) (Node, Supabase project, environment variables).
 3. Start task [`T-00`] (it scaffolds Next.js in a scratch folder and merges it in, because the repository is not empty)(tasks/T-00-bootstrap-repository-and-tooling.md). The trip planner owner can start [`T-10`](tasks/T-10-trip-planner-data-research-and-seed.md) research at the same time.
 
+## Development
+
+Requirements: Node 22 (`.nvmrc`; `>=22.12`) and **npm 11** (`npm install -g npm@11`; npm 10 crashes installing the test tools, see D-201).
+
+```bash
+npm ci                          # install exact versions from the lockfile
+cp .env.example .env.local      # fill in values (shared privately; never commit)
+npm run dev                     # http://localhost:3000
+```
+
+| Script | What it does |
+|---|---|
+| `npm run lint` | ESLint (Next.js core-web-vitals + TypeScript rules) |
+| `npm run typecheck` | Generates route types, then `tsc --noEmit` (strict) |
+| `npm test` | Vitest unit and component tests (`src/**/*.test.tsx`) |
+| `npm run test:e2e` | Playwright against a production server at 390 px and 1280 px; run `npm run build` first, and `npx playwright install chromium` once |
+| `npm run build` | Production build |
+
+CI (`.github/workflows/ci.yml`) runs all of these on every pull request.
+
 ## Using this package with Claude Code
 
 - Put `CLAUDE.md` at the repository root (it is already there in this folder). Claude Code reads it automatically.
