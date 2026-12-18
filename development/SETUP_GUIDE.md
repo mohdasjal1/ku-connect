@@ -28,7 +28,8 @@ Windows users: paths with spaces work in Git Bash and PowerShell if quoted.
 3. **Auth → URL configuration:** site URL `http://localhost:3000` (and the Vercel URL later); add `/reset-password` as a redirect URL.
 4. **Storage:** create bucket `vouchers`, **private**.
 5. **Database → Replication / Realtime:** enable Realtime for the `Message` table only (after the migration creates it).
-6. Copy keys from **Project settings → API**: URL, anon key (public), service-role key (**server only**). Copy connection strings (pooled and direct) for Prisma.
+6. Copy keys from **Project settings → API Keys**: URL, publishable (anon) key (public), secret (service-role) key (**server only**). From the **Connect** dialog copy the **Transaction pooler** string (port 6543) for `DATABASE_URL` (add `?pgbouncer=true&connection_limit=1`) and the **Session pooler** string (port 5432) for `DIRECT_URL`. Do not use the "Direct connection" host `db.<ref>.supabase.co`: it is IPv6-only and most home networks are IPv4 (D-204).
+   _As built (T-02):_ the team's project is in ap-south-1 (Mumbai). The `vouchers` bucket and the Realtime publication are created by migrations (`npm run db:migrate`), so steps 4 and 5 are not manual any more.
 7. Remember: free projects **pause after 7 days without activity**. Open the dashboard before demos.
 
 ## 4. Environment variables
@@ -53,13 +54,20 @@ Share real values with teammates through a private channel (not the repo, not ch
 ## 5. First run (after T-00 and T-02)
 
 ```bash
-npm install
-npx prisma migrate dev      # applies migrations to the dev database
-npx prisma db seed          # structure data + demo accounts (reads passwords from env)
+npm ci                      # also runs `prisma generate` (postinstall)
+npm run db:migrate          # prisma migrate deploy: tables, RLS, vouchers bucket, Realtime
+npm run db:seed             # structure data + demo accounts incl. admin (passwords from env); safe to re-run
 npm run dev                 # http://localhost:3000
 ```
 
-Checks: `npm run lint`, `npm run typecheck`, `npm test`, `npm run test:e2e`, `npm run build` (script names fixed in T-00).
+Checks: `npm run lint`, `npm run typecheck`, `npm test`, `npm run test:e2e`, `npm run build`, and `npm run test:db` (live-database RLS/storage/seed tests; needs `.env.local`, not run in CI).
+
+**New migrations (T-02 workflow, D-204):** edit `prisma/schema.prisma`, then generate SQL against the current migrations and apply it:
+```bash
+npx prisma migrate diff --from-migrations prisma/migrations --to-schema prisma/schema.prisma --script -o prisma/migrations/<timestamp>_<name>/migration.sql
+npm run db:migrate
+```
+Every new table needs `enable row level security` in the same migration; `tests/db/rls.test.ts` fails otherwise. Never edit an applied migration.
 
 ## 6. Deploy (T-20, needs team authorisation)
 

@@ -2,6 +2,14 @@
 
 All notable changes to this project and its documentation. Newest first. Format: date, area, change, reference (task / decision / PR).
 
+## 2026-12-18 — T-02 Database, RLS and seed
+
+- Supabase project (Mumbai). Prisma 7.10.1 schema for all spec §15 entities with snake_case naming (Q-31); 3 migrations: tables, security (RLS everywhere, browser writes denied, own-accepted-messages read, CHECK constraints, private `vouchers` bucket with BR-024 limits, Realtime on `messages`), messages read grant fix.
+- Server helpers: `toPublicUser` (BR-003), `requireStudent`/`requireAdmin` with banned check (BR-015, AC24), `ApiError` error bodies, Prisma client (pg adapter), Supabase server/browser/admin clients.
+- Idempotent seed: structure data (Q-11), demo students and the admin account (passwords from env, Q-08), sample wall content (MOCK).
+- Tests: 18 new unit tests; `npm run test:db` live-database suite (RLS, grants, storage, seed idempotency).
+- Docs: DECISIONS D-204…D-206, SETUP_GUIDE (pooler URLs, migration workflow), `.env.example` hints, API_CONTRACTS (admin PublicUser, Proposed).
+
 ## 2026-12-18 — T-00 Bootstrap
 
 - Scaffolded Next.js 16.5.3 (TypeScript strict, Tailwind CSS 4, ESLint, App Router, `src/`) and merged it into the repo; handoff docs unchanged. Starter page replaced with a placeholder (landing page is T-04).

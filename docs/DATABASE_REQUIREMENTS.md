@@ -5,6 +5,7 @@
 - **Approved:** the entity list in spec §15 (tables and key fields) and the policy rules in spec §6.
 - **Proposed (Recommendation):** the Prisma schema sketch below: field types, enums, indexes, constraints and extra fields needed to implement approved rules. **No database or schema exists yet.** The backend owner confirms it in task T-02 and records changes in [`DECISIONS.md`](DECISIONS.md).
 - Extra fields not in spec §15 are marked `// + added` with the rule that needs them.
+- **As built (T-02, 2026-12-18):** the real schema is [`../prisma/schema.prisma`](../prisma/schema.prisma) with SQL in [`../prisma/migrations/`](../prisma/migrations/). Differences from the sketch below are listed in [`DECISIONS.md`](DECISIONS.md) D-204/D-205. When they differ, the repository is current behaviour.
 
 ## Entities per feature
 
