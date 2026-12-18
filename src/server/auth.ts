@@ -25,6 +25,12 @@ export async function getSessionUser(): Promise<SessionUser | null> {
   return getDb().user.findUnique({ where: { id: data.user.id }, select: sessionUserSelect });
 }
 
+/** Signed-in, not banned, not deleted, any role (e.g. GET /api/me for the student and the admin shell). */
+export async function requireUser(): Promise<SessionUser> {
+  const user = await getSessionUser();
+  return assertAccess(user, user?.role ?? "STUDENT");
+}
+
 /** Signed-in, not banned, not deleted, role STUDENT. Throws ApiError (401/403) otherwise. */
 export async function requireStudent(): Promise<SessionUser> {
   return assertAccess(await getSessionUser(), "STUDENT");

@@ -61,7 +61,11 @@ async function loadAuthUserIds(client: SupabaseClient): Promise<Map<string, stri
 async function upsertAuthUser(account: DemoAccount, password: string, authIds: Map<string, string>): Promise<string> {
   const existing = authIds.get(account.email.toLowerCase());
   if (existing) {
-    const { error } = await supabase.auth.admin.updateUserById(existing, { password, email_confirm: true });
+    const { error } = await supabase.auth.admin.updateUserById(existing, {
+      password,
+      email_confirm: true,
+      app_metadata: { role: account.role },
+    });
     if (error) throw new Error(`Updating ${account.email} failed: ${error.message}`);
     return existing;
   }
@@ -70,6 +74,8 @@ async function upsertAuthUser(account: DemoAccount, password: string, authIds: M
     password,
     email_confirm: true,
     user_metadata: { name: account.name },
+    // Read by src/proxy.ts for role redirects only; the users table stays the authority (D-209).
+    app_metadata: { role: account.role },
   });
   if (error || !data.user) throw new Error(`Creating ${account.email} failed: ${error?.message}`);
   return data.user.id;
