@@ -31,6 +31,7 @@ Add a `CODEOWNERS` file once GitHub usernames are known (Recommendation).
 
 - Title: `T-05 Walls API: posts, replies, votes`. Description: what/why, AC checklist with evidence (test output, screenshots desktop + phone), docs updated, open questions touched.
 - At least **one reviewer** who did not write the code. Reviewers check the DoD ([`DEFINITION_OF_DONE.md`](DEFINITION_OF_DONE.md)).
+- **Merging (D-203):** only the lead dev merges into `main`. The lead dev reviews and merges teammates' PRs, and may self-merge their own PRs once CI is green.
 - Merge style: squash merge (Recommendation) so `main` has one commit per task step.
 - Draft PRs early for UI tasks so others can see progress.
 

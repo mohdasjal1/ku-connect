@@ -8,6 +8,7 @@ All notable changes to this project and its documentation. Newest first. Format:
 - Added scripts `lint`, `typecheck`, `test`, `test:watch`, `test:e2e`, `build`; Vitest 4 + React Testing Library smoke test; Playwright smoke test at 390 px and 1280 px; `@axe-core/playwright` installed for T-19.
 - Added CI workflow (lint, typecheck, unit tests, build, e2e) on pull requests and pushes to `main`.
 - Approved Q-16, Q-17, Q-20, Q-23 defaults (D-200); recorded versions and the npm 11 requirement (D-201) and the kept `AGENTS.md` (D-202).
+- Merge rights recorded (D-203): lead dev merges all PRs and may self-merge their own; GIT_WORKFLOW updated.
 - README: Development section. CLAUDE.md: note on Next.js 16 docs in `node_modules/next/dist/docs/`. PROGRESS: blocker B-1 cleared (repository exists).
 
 ## 2026-12-17 — Handoff package v1.1
