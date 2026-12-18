@@ -1,3 +1,65 @@
 @import "tailwindcss";
+@import "../styles/tokens.css";
+@import "../styles/components.css";
 
-/* Design tokens from design/DESIGN_TOKENS.json are added in T-01 (src/styles/tokens.css). Light mode only (D-017). */
+/*
+ * Design tokens as Tailwind utilities (T-01, D-210). Values come from src/styles/tokens.css (which is
+ * checked against design/DESIGN_TOKENS.json); this block only names them for Tailwind. Light mode only.
+ *   colours   bg-paper, text-ink, border-line, text-green, bg-highlight …
+ *   spacing   p-space-4, gap-space-3, mt-space-5 … (token scale, 4 px base)
+ *   radius    rounded-sm (6) · rounded-md (10) · rounded-lg (16) · rounded-pill
+ *   shadow    shadow-pin, shadow-pop
+ *   layout    max-w-content (720), max-w-page (1180), w-sidebar
+ *   breakpoint desk: (960 px, sidebar replaces tab bar)
+ * Prefer the kc- component classes (components.css) for components; use utilities for page layout.
+ */
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-raised: var(--paper-raised);
+  --color-paper-sunk: var(--paper-sunk);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-green: var(--green);
+  --color-green-deep: var(--green-deep);
+  --color-green-soft: var(--green-soft);
+  --color-on-green: var(--on-green);
+  --color-highlight: var(--highlight);
+  --color-highlight-soft: var(--highlight-soft);
+  --color-brick: var(--brick);
+  --color-brick-soft: var(--brick-soft);
+  --color-on-brick: var(--on-brick);
+  --color-bus: var(--bus);
+  --color-chingchi: var(--chingchi);
+  --color-walk: var(--walk);
+  --color-focus-ring: var(--focus-ring);
+
+  --spacing-space-1: var(--space-1);
+  --spacing-space-2: var(--space-2);
+  --spacing-space-3: var(--space-3);
+  --spacing-space-4: var(--space-4);
+  --spacing-space-5: var(--space-5);
+  --spacing-space-6: var(--space-6);
+  --spacing-space-7: var(--space-7);
+
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-pill: var(--radius-pill);
+
+  --shadow-pin: var(--shadow-pin);
+  --shadow-pop: var(--shadow-pop);
+
+  --container-content: var(--content-max);
+  --container-page: var(--page-max);
+  --width-sidebar: var(--sidebar-w);
+
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+}
+
+@theme {
+  /* Media queries cannot use var(): same value as --breakpoint-desktop in tokens.css. */
+  --breakpoint-desk: 960px;
+}

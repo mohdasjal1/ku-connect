@@ -13,7 +13,9 @@ export default defineConfig({
   test: {
     environment: "jsdom",
     include: ["src/**/*.test.{ts,tsx}", "tests/unit/**/*.test.{ts,tsx}"],
-    // Playwright specs (tests/e2e) and live-database tests (tests/db, `npm run test:db`) run separately.
-    exclude: ["node_modules", ".next", "tests/e2e/**", "tests/db/**"],
+    // Playwright specs (tests/e2e) and live tests (tests/db, tests/api) run separately.
+    exclude: ["node_modules", ".next", "tests/e2e/**", "tests/db/**", "tests/api/**"],
+    // Unmount React Testing Library renders after each test (no globals, so RTL cannot do it itself).
+    setupFiles: ["tests/unit/setup.ts"],
   },
 });
