@@ -39,6 +39,24 @@ States legend: D default · H hover · F focus · A active/pressed · Dis disabl
 | `ComingSoonCard` | More, Soon | Title, one line, "Soon" chip |
 | `MarkdownEditor` (simple) | Admin guide | Toolbar B, H2, List, Link + textarea (Q-15, Q-21) |
 
+## Implemented in code
+
+Approach (D-210): tokens as CSS variables in `src/styles/tokens.css` (checked against `DESIGN_TOKENS.json` by `src/styles/tokens.test.ts`), the approved `kc-` CSS in `src/styles/components.css`, the same tokens as Tailwind utilities in `src/app/globals.css`, React wrappers in `src/components/ui/`. Fonts via `next/font`.
+
+| React component | File | Wraps | Added in | Notes |
+|---|---|---|---|---|
+| `Button`, `ButtonLink` | `src/components/ui/Button.tsx` | `kc-btn*` | T-03 | `loading` + `loadingLabel` give the L state (disabled, `aria-busy`, spinner) |
+| `TextField`, `SelectField` | `src/components/ui/Field.tsx` | `kc-field`, `kc-input`, `kc-help` | T-03 | `error` replaces help, sets `aria-invalid`; `labelAction` (e.g. "Forgot password?") |
+| `Notice` | `src/components/ui/Notice.tsx` | `kc-notice*` | T-03 | error = `role="alert"`, info/ok = `role="status"`; icon per tone |
+| `Identity`, `initials()` | `src/components/ui/Identity.tsx` | `kc-id`, `kc-initials` | T-03 | name + one sub line only (BR-003) |
+| `BatchStamp` | `src/components/ui/BatchStamp.tsx` | `kc-stamp` | T-03 | |
+| `Stepper` (Rec.) | `src/components/ui/Stepper.tsx` | `kc-steps` | T-03 | `aria-current="step"`; horizontal on phone |
+| `PublicShell` (Navigation, visitor) | `src/components/ui/PublicShell.tsx` | `kc-public*`, `kc-wordmark` | T-03 | header with one link, disclaimer footer |
+| `Icon` | `src/components/ui/Icon.tsx` | inline SVG from `assets/icons` | T-03 | decorative only; no icon package |
+| Auth-only pieces | `src/styles/components.css` "Additions (T-03)" | `kc-auth-card`, `kc-demo`, `kc-drop` states, `kc-file`, `kc-track`, `kc-spin`, `kc-tag-stamp` | T-03 | tokens only |
+
+Not built yet (rest of T-01): PostCard, RouteLeg, MessageBubble, app navigation shells (top bar, tab bar, sidebars), Dialog, Toast, SegmentedSwitch, Tabs, Menu, the `/dev/components` gallery.
+
 ## Tooltip, dropdown, table, badge notes
 
 - **Tooltips:** not used in approved screens. Do not add tooltips as the only way to convey information.
