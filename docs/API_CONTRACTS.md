@@ -23,6 +23,21 @@ Template when confirming: `| Method Path | Confirmed in commit/PR | Tests | Note
 | `GET /auth/callback` | T-03 (PR pending) | manual (reset email) | **Added**: exchanges the reset-email code for a recovery session, redirects to `/reset-password` or `/reset-password?error=expired`. Not under `/api`: it is the URL in the email. |
 | `GET /api/me` | T-03 (PR pending) | `tests/api/auth.test.ts`, `src/server/serializers-self.test.ts` | Student **or admin** (the admin's `department`/`batch` are `null`). Code: `toSelfUser` in `src/server/serializers.ts`. |
 | `GET /api/structure` | T-03 (PR pending) | `tests/api/auth.test.ts` | As proposed. `intakeYears` = years with a seeded batch, newest first. |
+| `GET /api/conversations?tab=` | T-08, branch `feat/T-08-messaging-api` (PR pending) | `tests/api/messaging.test.ts` | Response `{ items: ConversationView[], nextCursor, requestCount }`. `ConversationView = { id, status, iAmRequester, other: PublicUser, lastMessage: Message \| null, updatedAt, acceptedAt }`. Chats = accepted + my waiting requests; Requests = incoming (D-212). `?limit` max 50. |
+| `GET /api/conversations/unread-count` | T-08 (PR pending) | same | As proposed. |
+| `POST /api/conversations` | T-08 (PR pending) | same, `src/features/messaging/rules.test.ts` | As proposed. Errors: `400 VALIDATION` (also to yourself), `404 NOT_FOUND` (missing, banned, deleted, admin, or someone you blocked), `409 ALREADY_PENDING`, `409 ALREADY_CHAT`, `422 COOLDOWN` ("You can't message this person right now."), `422 DAILY_LIMIT` ("Daily request limit reached"). |
+| `GET /api/conversations/{id}` | T-08 (PR pending) | same | `?before=<ISO time>&limit=30`. Response `{ conversation: ConversationView & { blockedByMe, closed }, messages (oldest first), nextBefore }`. Non-participant → `404`. |
+| `POST /api/conversations/{id}/messages` | T-08 (PR pending) | same | `201 Message & { clientId }` (`clientId` echoed, not stored). Errors: `422 NOT_ACCEPTED`, `422 CLOSED` (other person banned or deleted), `403 BLOCKED` (you blocked them), `404`. To someone who blocked you: `201`, not stored (D-212). |
+| `POST /api/conversations/{id}/accept` | T-08 (PR pending) | same | `{ conversation }`. Requester → `403`; block either way or non-participant → `404`; already declined → `409`; repeat accept is harmless. |
+| `POST /api/conversations/{id}/decline` | T-08 (PR pending) | same | `204`. Same errors as accept; repeat decline is harmless. |
+| `POST /api/blocks` | T-08 (PR pending) | same | `201`, idempotent. Yourself → `400`; unknown user or admin → `404`. |
+| `GET /api/blocks`, `DELETE /api/blocks/{userId}` | T-08 (PR pending) | same | As proposed (`DELETE` idempotent). |
+| Realtime on `messages` | T-08 (PR pending) | `tests/api/messaging.test.ts` (participant gets the INSERT in < 3 s, outsider reads nothing) | As proposed. |
+| `relation` field (for T-07) | T-08 (PR pending) | `src/features/messaging/rules.test.ts` | Computed by `relationFor()` in `src/features/messaging/rules.ts`; T-07 should reuse it. Someone who blocked you shows as `none`. |
+| `GET /api/people` | T-07, branch `feat/T-08-messaging-api` (PR pending) | `tests/api/people.test.ts`, `src/features/people/schemas.test.ts` | Filters `q`, `departmentId`, **`year`** (intake year, instead of `batchId`: the Batch filter offers years, and `/api/structure` has no batch ids, D-215). Response `{ items: Person[], total, nextCursor }` (**added** `total`, for "86 students in Pharmacy"). Never includes the viewer. A to Z. `400` for a bad filter. |
+| `GET /api/batch/members` | T-07 (PR pending) | same | Response adds `total`, `nextCursor` and **`batch`** `{ id, label, code, intakeYear, programName, departmentName, departmentShortName, memberCount }` for the S07 header. Includes the viewer (`relation: "self"`). `?q` searches within the batch. |
+| `GET /api/people/{id}` | T-07 (PR pending) | same | As proposed; yourself returns `relation: "self"`. |
+| `Person` shape | T-07 (PR pending) | same | `PublicUser & { relation, conversationId }`. **Added** `conversationId` (the viewer's own conversation with that person, or `null`) so "Open chat" / "Reply" link straight to it. |
 
 ## Conventions (Proposed)
 

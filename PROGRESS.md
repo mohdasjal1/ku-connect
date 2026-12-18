@@ -33,15 +33,15 @@ Parallel-safe editing: each developer edits **only their own task rows** and add
 | Task | Title | Status | Owner | Branch / PR | Verified evidence |
 |---|---|---|---|---|---|
 | T-00 | Bootstrap repository and tooling | DONE | Lead dev | [PR #1](https://github.com/mohdasjal1/ku-connect/pull/1), merged 2026-12-18 (`747d2b4`) | Local: lint ✓, typecheck ✓, unit 1/1 ✓, build ✓, e2e 2/2 ✓ (phone + desktop). CI run 50276759439: all steps green. |
-| T-01 | Design tokens and base UI components | IN PROGRESS | Lead dev | `feat/T-03-auth` | Tokens, styling approach (D-210) and 8 components done in T-03; rest open |
+| T-01 | Design tokens and base UI components | IN PROGRESS | Lead dev | `feat/T-03-auth`, `feat/T-08-messaging-api` | Tokens, styling approach (D-210) and 8 components done in T-03; shell, StateBlock, Dialog and message pieces added in T-04/T-09; open: PostCard, RouteLeg component, Toast, SegmentedSwitch, gallery |
 | T-02 | Database schema, RLS policies and seed | DONE | Lead dev | [PR #2](https://github.com/mohdasjal1/ku-connect/pull/2), merged 2026-12-18 (`03b80cc`); CI green | 2026-12-18 local: lint ✓, typecheck ✓, unit 19/19 ✓, build ✓ (no secrets in `.next/static`), e2e 2/2 ✓, live DB `npm run test:db` 17/17 ✓ (RLS on all tables, browser writes denied, own-messages-only read, private bucket, seed idempotent). 3 migrations applied to the Mumbai project. |
 | T-03 | Auth: signup, login, demo accounts, password reset | DONE | Lead dev | [PR #3](https://github.com/mohdasjal1/ku-connect/pull/3), merged 2026-12-18 (`64830f5`); CI green | Local: lint ✓, typecheck ✓, unit 188 ✓, build ✓, e2e 18 ✓ (axe on all 4 auth pages, live AC1 + AC3), `test:api` 21 ✓, `test:db` 17 ✓. Reset flow checked live on `main`: email sent, link → S24, new password works, old refused, reused link → expired. |
-| T-04 | App shell, navigation, More, coming soon, errors, no-access | NOT STARTED | — | — | — |
+| T-04 | App shell, navigation, More, coming soon, errors, no-access | IN REVIEW | Lead dev | `feat/T-08-messaging-api` (with T-08, T-09) | 2026-12-19 local: lint ✓, typecheck ✓, unit/component 257 ✓, build ✓, e2e 32 ✓ (phone + desktop, axe on landing/404/More/chat), `test:api` 38 ✓, `test:db` 17 ✓; AC24, AC25 e2e; placeholders name their tasks (D-213) |
 | T-05 | Walls API | NOT STARTED | — | — | — |
 | T-06 | Walls UI | NOT STARTED | — | — | — |
-| T-07 | People: batchmates and Discover | NOT STARTED | — | — | — |
-| T-08 | Messaging API | NOT STARTED | — | — | — |
-| T-09 | Messaging UI and Realtime chat | NOT STARTED | — | — | — |
+| T-07 | People: batchmates and Discover | IN REVIEW | Lead dev | `feat/T-08-messaging-api` (with T-08, T-04, T-09) | 2026-12-19 local: lint ✓, typecheck ✓, unit/component 268 ✓, build ✓, `test:api` 47 ✓ (9 people: AC14 both ways, AC16 fields), e2e 34 ✓ (request sent from Discover, axe on S07/S13) (D-215) |
+| T-08 | Messaging API | IN REVIEW | Lead dev | `feat/T-08-messaging-api` | 2026-12-19 local: lint ✓, typecheck ✓, unit 222 ✓ (34 messaging rules), build ✓, `test:api` 38 ✓ (17 messaging: AC10, AC11, AC13, AC14, AC15, BR-005, BR-007, Realtime < 3 s), `test:db` 17 ✓, e2e 18 ✓; no test users left |
+| T-09 | Messaging UI and Realtime chat | IN REVIEW | Lead dev | `feat/T-08-messaging-api` (with T-08, T-09) | 2026-12-19 local: lint ✓, typecheck ✓, unit/component 257 ✓, build ✓, e2e 32 ✓ (phone + desktop, axe on landing/404/More/chat), `test:api` 38 ✓, `test:db` 17 ✓; two-browser e2e AC10–AC14, AC12 5–920 ms after the message is stored (D-214) |
 | T-10 | Trip planner data research and seed | NOT STARTED | — | — | — |
 | T-11 | Trip planner engine API | NOT STARTED | — | — | — |
 | T-12 | Trip planner UI, map and saved home | NOT STARTED | — | — | — |
@@ -56,17 +56,17 @@ Parallel-safe editing: each developer edits **only their own task rows** and add
 
 ## 4. Current task
 
-None active. T-00, T-02 and T-03 are merged; the lead dev paused after T-03 (2026-12-18).
+T-08 Messaging API, T-04 App shell, T-09 Messaging UI and T-07 People (all on branch `feat/T-08-messaging-api`, at the lead dev's request), lead dev: done and verified locally; awaiting review, push and PR.
 
 ## 5. In progress
 
-T-01 partly done inside T-03 (tokens, styling approach, 8 components); the rest is open.
+T-08, T-04, T-09, T-07 in review (one branch). T-01 partly done (tokens, styling approach, shell and messaging components); the rest is open.
 
 ## 6. Upcoming (next 3)
 
-1. Rest of T-01 (PostCard, RouteLeg, MessageBubble, nav shells, Dialog, Toast, SegmentedSwitch, Tabs, gallery).
-2. T-04 app shell so `/home`, `/batch` and `/admin/users` exist (post-login pages 404 until then).
-3. Feature lanes on top of auth: T-05 Walls API, T-08 Messaging API, T-10 trip data.
+1. Push and PR for `feat/T-08-messaging-api` (T-08 + T-04 + T-09 + T-07) with the lead dev's go-ahead; lead dev merges after CI.
+2. T-05/T-06 Walls (replace the `/batch` wall and `/walls` placeholders; keep `BatchHeader`).
+3. T-13 Home and T-14 Profile (replace their placeholders; Log out moves to Profile).
 
 ## 7. Blockers
 
@@ -79,7 +79,9 @@ T-01 partly done inside T-03 (tokens, styling approach, 8 components); the rest 
 
 ## 8. Known bugs and technical debt
 
-None in code (no code yet). Design-level issues are listed in `docs/OPEN_QUESTIONS.md` §A.
+- API calls take 1–4 s from a laptop (Auth check + several round trips to the Mumbai database). Deploy functions in Mumbai (Q-36).
+- `tests/db/seed.test.ts` counts every `@example.com` user, so it fails if someone runs the auth/API tests (temporary `t03-`/`t08-` users) against the shared project at the same time. Rerun alone; better: count only the demo emails.
+- Design-level issues are listed in `docs/OPEN_QUESTIONS.md` §A.
 
 ## 9. Recent decisions
 
@@ -137,3 +139,27 @@ One sub-entry per developer (`### T-XX (name)`). Each developer overwrites only 
 **Still to verify:** Reset email arriving in a real inbox (one manual try with the lead dev's own address). Vercel redirect URL at deploy (T-20).
 **Next step:** Rest of T-01 or T-04 (app shell) so `/home` and `/batch` have a frame.
 **Open questions raised:** Q-29 still pending (S02 copy). New: Q-32, Q-33, Q-34.
+
+### T-08 (lead dev)
+
+**Last session (2026-12-19):** Branch `feat/T-08-messaging-api` from `main` `40f961e`. TDD: `src/features/messaging/rules.ts` (decideRequest, decideSend, decideResponse, viewerStatus, relationFor, karachiDayStart) with 34 unit tests; `service.ts` (Prisma, one transaction per write, advisory locks per pair and sender); `schemas.ts` (Zod), `http.ts`. Routes: `GET/POST /api/conversations`, `GET /api/conversations/unread-count`, `GET /api/conversations/{id}`, `POST …/{id}/messages|accept|decline`, `GET/POST /api/blocks`, `DELETE /api/blocks/{userId}`. Messaging error codes added to `src/server/errors.ts` (+ `ruleError`). Live tests `tests/api/messaging.test.ts`. Docs: API_CONTRACTS §4 confirmed, DECISIONS D-212, Q-30 resolved, CHANGELOG.
+**Verification (local):** see the T-08 row in section 3.
+**Errors and attempts:** The Realtime test missed the event when it inserted 0.5 s after `SUBSCRIBED`. A probe showed Realtime and RLS work (event in ~0.1 s once settled), so the test now waits 2.5 s after `SUBSCRIBED`; the 3 s AC12 timer still starts at the send. T-09 must allow for this settle time (D-212 item 10).
+**Unfinished / known limits:** A message or request to someone who blocked you is not stored, so it disappears for the sender after a reload (D-212 item 5). The blocked list shows banned or deleted people as "Removed user" with `id: null`, so they cannot be unblocked from S17 (rare; revisit in T-14 if needed).
+**Still to verify:** CI run on the PR (the live API tests do not run in CI).
+**Next step:** Lead dev reviews; with go-ahead push `feat/T-08-messaging-api` and open the PR. Then T-09 (UI) or help T-04. T-07 should reuse `relationFor()` for its `relation` field.
+**Open questions raised:** None new; Q-14, Q-27, Q-28 copy questions still pending and affect T-09.
+
+### T-04 + T-09 (lead dev, 2026-12-19)
+
+**Done:** At the lead dev's request, T-04 (app shell, S01 landing, S18 More, S19 coming soon, S23 errors, S25 no-access, admin layout, labelled placeholders) and T-09 (S11 inbox, S12 chat with Realtime, optimistic send/retry, accept/decline/block, Dialog) on `feat/T-08-messaging-api`. Decisions D-213, D-214; components registered in COMPONENT_LIBRARY; Q-35, Q-36 raised. Fix to T-08 code: messaging transactions now allow 20 s (P2028 seen from a laptop).
+**Verification:** lint ✓, typecheck ✓, unit/component 257 ✓, build ✓, e2e 32 ✓ (phone + desktop), `test:api` 38 ✓, `test:db` 17 ✓ (one earlier failure caused by someone else's test users on the shared project; passed on rerun). No test users left.
+**Errors and attempts:** e2e first failed on slow loads (1–4 s per API call), a 5 s transaction timeout (fixed), double list refreshes per message (coalesced), the faded "404" contrast (now CSS-drawn), and hidden pages kept mounted by Next 16 matching text locators (use role/visible locators).
+**Not done / pending:** Screens checked in e2e and by structure; a side-by-side visual pass with the lead dev is still worth doing. Q-35 (landing illustrations), Q-36 (deploy region), Q-14/Q-27/Q-28 copy.
+**Next step:** Lead dev reviews; with go-ahead, push the branch and open one PR covering T-08, T-04 and T-09.
+
+### T-07 (lead dev, 2026-12-19)
+
+**Done:** At the lead dev's request, T-07 on the same branch: `GET /api/people`, `GET /api/batch/members`, `GET /api/people/{id}` (blocked never listed, public fields + `relation`, `conversationId`), S13 Discover with the message-request dialog and all states, S07 Batchmates with the batch header; `/batch` wall placeholder now has the header and tabs. Toast component. Avatar accessible-name fix (axe). `E2E_PORT` for e2e on a free port. D-215; contracts confirmed with additions.
+**Verification:** lint ✓, typecheck ✓, unit/component 268 ✓, build ✓, `test:api` 47 ✓ and e2e 34 ✓, both against a server on port 3100 (port 3000 held by the lead dev's `next start`, left running; restart it to see the new build). No t07/t09 test users left. Four `t05-` users ("Test Ayesha…Danish", created 2026-12-18 by a teammate's T-05 tests) are still in the database; not touched.
+**Next step:** Lead dev reviews; with go-ahead, push the branch and open one PR for T-08, T-04, T-09 and T-07.

@@ -1,4 +1,5 @@
 import "server-only";
+import type { RuleError } from "@/features/messaging/rules";
 
 // Error body and codes from docs/API_CONTRACTS.md "Conventions".
 export type ErrorCode =
@@ -14,7 +15,15 @@ export type ErrorCode =
   | "VOUCHER_TYPE"
   | "VOUCHER_SIZE"
   | "RULE"
-  | "SERVER_ERROR";
+  | "SERVER_ERROR"
+  // Messaging (T-08, API_CONTRACTS §4): the rule that refused, so the UI can pick the right state.
+  | "DAILY_LIMIT"
+  | "COOLDOWN"
+  | "ALREADY_PENDING"
+  | "ALREADY_CHAT"
+  | "NOT_ACCEPTED"
+  | "BLOCKED"
+  | "CLOSED";
 
 export class ApiError extends Error {
   constructor(
@@ -37,9 +46,16 @@ export class ApiError extends Error {
   }
 }
 
+/** A refusal from a pure rule function (e.g. src/features/messaging/rules.ts) as a throwable ApiError. */
+export function ruleError(e: RuleError): ApiError {
+  return new ApiError(e.status, e.code, e.message);
+}
+
 /** Turn any thrown value into a client-safe response. Unknown errors never expose details (CODING_STANDARDS). */
 export function errorResponse(e: unknown): Response {
   if (e instanceof ApiError) return e.toResponse();
-  console.error("Unhandled API error:", e instanceof Error ? e.name : typeof e);
+  // Name and code only (e.g. PrismaClientKnownRequestError P2028): never the message, which can carry data.
+  const code = e && typeof e === "object" && "code" in e && typeof e.code === "string" ? e.code : "";
+  console.error("Unhandled API error:", e instanceof Error ? e.name : typeof e, code);
   return new ApiError(500, "SERVER_ERROR", "Something went wrong. Please try again.").toResponse();
 }
