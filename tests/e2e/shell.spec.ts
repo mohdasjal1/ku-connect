@@ -23,8 +23,12 @@ test("S01 landing: headline, calls to action, no serious axe violations", async 
 });
 
 test("visitor: protected pages go to log in; Trip opens with the public header (no tab bar)", async ({ page }) => {
-  await page.goto("/more");
-  await expect(page).toHaveURL(/\/login/);
+  // Without Supabase settings (CI) the proxy passes through and the APIs refuse instead, so the
+  // redirect is only checked against the real project.
+  if (live) {
+    await page.goto("/more");
+    await expect(page).toHaveURL(/\/login/);
+  }
   await page.goto("/trip");
   await expect(page.getByRole("link", { name: "Sign up" })).toBeVisible();
   await expect(page.locator(".kc-app-tabs")).toHaveCount(0);
