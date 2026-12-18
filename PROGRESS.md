@@ -33,9 +33,9 @@ Parallel-safe editing: each developer edits **only their own task rows** and add
 | Task | Title | Status | Owner | Branch / PR | Verified evidence |
 |---|---|---|---|---|---|
 | T-00 | Bootstrap repository and tooling | DONE | Lead dev | [PR #1](https://github.com/mohdasjal1/ku-connect/pull/1), merged 2026-12-18 (`747d2b4`) | Local: lint ✓, typecheck ✓, unit 1/1 ✓, build ✓, e2e 2/2 ✓ (phone + desktop). CI run 50276759439: all steps green. |
-| T-01 | Design tokens and base UI components | NOT STARTED | — | — | — |
-| T-02 | Database schema, RLS policies and seed | IN REVIEW | Lead dev | `feat/T-02-database` (not pushed) | 2026-12-18 local: lint ✓, typecheck ✓, unit 19/19 ✓, build ✓ (no secrets in `.next/static`), e2e 2/2 ✓, live DB `npm run test:db` 17/17 ✓ (RLS on all tables, browser writes denied, own-messages-only read, private bucket, seed idempotent). 3 migrations applied to the Mumbai project. |
-| T-03 | Auth: signup, login, demo accounts, password reset | NOT STARTED | — | — | — |
+| T-01 | Design tokens and base UI components | IN PROGRESS | Lead dev | `feat/T-03-auth` | Tokens, styling approach (D-210) and 8 components done in T-03; rest open |
+| T-02 | Database schema, RLS policies and seed | DONE | Lead dev | [PR #2](https://github.com/mohdasjal1/ku-connect/pull/2), merged 2026-12-18 (`03b80cc`); CI green | 2026-12-18 local: lint ✓, typecheck ✓, unit 19/19 ✓, build ✓ (no secrets in `.next/static`), e2e 2/2 ✓, live DB `npm run test:db` 17/17 ✓ (RLS on all tables, browser writes denied, own-messages-only read, private bucket, seed idempotent). 3 migrations applied to the Mumbai project. |
+| T-03 | Auth: signup, login, demo accounts, password reset | IN REVIEW | Lead dev | `feat/T-03-auth` | All screens and API done; 188 unit, 21 API, 18 e2e passing locally; manual reset-email test pending |
 | T-04 | App shell, navigation, More, coming soon, errors, no-access | NOT STARTED | — | — | — |
 | T-05 | Walls API | NOT STARTED | — | — | — |
 | T-06 | Walls UI | NOT STARTED | — | — | — |
@@ -56,17 +56,17 @@ Parallel-safe editing: each developer edits **only their own task rows** and add
 
 ## 4. Current task
 
-T-02 Database (branch `feat/T-02-database`), lead dev. Then T-03 (auth and seeded admin). Teammates can start T-01 and T-10 now.
+T-03 Auth (branch `feat/T-03-auth`), lead dev: API, proxy, tokens, auth components and screens S02/S03/S04/S24 done; awaiting review and PR.
 
 ## 5. In progress
 
-T-02 in review (branch `feat/T-02-database`). Next for the lead dev: T-03 Auth.
+T-03 in review (not pushed yet). T-01 partly done inside T-03 (tokens, styling approach, 8 components); the rest is open.
 
 ## 6. Upcoming (next 3)
 
-1. T-00 Bootstrap repository and tooling.
-2. T-01 Design tokens and components ∥ T-02 Database, RLS and seed.
-3. T-03 Auth.
+1. Push and PR for T-03 (lead dev go-ahead), lead dev merges after CI.
+2. Rest of T-01 (PostCard, RouteLeg, MessageBubble, nav shells, Dialog, Toast, SegmentedSwitch, Tabs, gallery).
+3. T-04 app shell so `/home`, `/batch` and `/admin/users` exist.
 
 ## 7. Blockers
 
@@ -122,3 +122,17 @@ One sub-entry per developer (`### T-XX (name)`). Each developer overwrites only 
 **Still to verify:** Supabase Auth "URL Configuration" (site URL, `/reset-password` redirect) cannot be checked with the API keys; the lead dev confirms in the dashboard before T-03 password reset.
 **Next step:** T-03 Auth on `feat/T-03-auth` from `main` after T-02 merges (or stacked on `feat/T-02-database`): read screen specs S02/S03/S04/S24 and API_CONTRACTS §1; write failing API tests first (signup success, duplicate email 409, voucher type/size 400, banned login 403, demo-login 404 when flag off). Reuse `DEMO_ACCOUNTS`, `requireStudent`/`requireAdmin`, `ApiError`, the admin Supabase client; session refresh goes in `src/proxy.ts` (Next.js 16).
 **Open questions raised:** None new. API_CONTRACTS note on the admin PublicUser (null department/batch) is Proposed.
+**Closed:** PR #2 merged by the lead dev on 2026-12-18 (`03b80cc`), CI green. T-02 DONE.
+
+### T-03 (lead dev)
+
+**Last session (2026-12-18):** Branch `feat/T-03-auth` from `main` `03b80cc`. Backend done with TDD: `src/features/auth/` (`voucher.ts` magic-byte check, `schemas.ts` Zod with screen copy, `login-rules.ts`, `route-access.ts`, `demo.ts`, `signup.ts` use case with injected I/O and rollback, `signup-deps.ts`, `session.ts` `signInAndCheck`). Routes: `POST /api/auth/{signup,login,demo-login,logout,forgot-password,reset-password}`, `GET /api/auth/demo-accounts`, `GET /api/me`, `GET /api/structure`, `GET /auth/callback`. `src/server/route.ts` (`apiRoute` awaits `connection()`, so Cache Components never prerenders an API GET), `requireUser()`, `toSelfUser`. `src/proxy.ts`: session refresh + route-table redirects; passes through without Supabase env (CI). Seed sets `app_metadata.role`. Live HTTP tests `tests/api/auth.test.ts` (`npm run test:api`). Docs: API_CONTRACTS (auth routes confirmed, PR pending), DECISIONS D-207…D-209, SETUP_GUIDE, `.env.example` (`DEMO_LOGIN_ADMIN_ENABLED`).
+**Verification (local):** lint ✓ · typecheck ✓ · `npm test` 90 passed · `npm run build` ✓ (all API routes dynamic) · `npm run test:e2e` 2 passed · `npm run test:db` 17 passed · `npm run test:api` 21 passed against `npm run start`, leftover test users checked: none.
+**Errors and attempts:** (1) `npm ci` hit EPERM while a dev server held a lightningcss DLL; reinstalled after it stopped. (2) npm 11 blocked `prisma`/`@prisma/engines` install scripts; approved in `allowScripts`. (3) `next build` typechecks config files and rejects importing a `.mts` path, so `vitest.api.config.mts` repeats the DB config instead of importing it. (4) PowerShell cannot pipe a here-string into `git commit -F -`; a mixed local commit was undone with `reset --soft` and redone with a message file.
+**Frontend (same day, same branch, at the lead dev's request):** First part of T-01 (D-210): `src/styles/tokens.css` + drift test, `src/styles/components.css` (approved `kc-` CSS + auth additions), Tailwind token utilities in `globals.css`, fonts via `next/font` in `layout.tsx`, components in `src/components/ui/` (Button, Field, Notice, Identity, BatchStamp, Stepper, PublicShell, Icon) with tests; `tests/unit/setup.ts` (RTL cleanup). Screens (D-211): `/login` (LoginForm + DemoAccounts), `/signup` (SignupWizard, XHR upload with progress/cancel), `/forgot-password`, `/reset-password`; client helper `src/lib/api-client.ts`. E2E `tests/e2e/auth.spec.ts`; Playwright loads `.env.local` when present. Docs: DECISIONS D-210, D-211; COMPONENT_LIBRARY "Implemented in code"; OPEN_QUESTIONS Q-32…Q-34; CHANGELOG.
+**Verification (local, after frontend):** lint ✓ · typecheck ✓ · `npm test` 188 passed · build ✓ (`/login`, `/signup`, `/forgot-password` static; `/reset-password` partial prerender) · `npm run test:e2e` 18 passed (phone + desktop: axe no serious/critical on all 4 pages, keyboard path, expired link, live AC1 signup → success + `/api/me` batch "BSCS 2027", live AC3 all four demo students) · leftover `t03-` users: none. Screenshots compared with `design/screens/S02…S04` (phone and desktop): match except Q-32 (44 vs 48 px controls), Q-33 (short department names), Q-34 (no batchmate counts), Admin demo row hidden while `DEMO_LOGIN_ADMIN_ENABLED` is off.
+**Frontend errors and attempts:** (5) RTL renders leaked between tests (no Vitest globals) → `tests/unit/setup.ts` cleanup. (6) Signup test ids were not UUIDs, so step 2 never advanced. (7) Cancel during upload left the screen stuck if the abort never resolved → cancel resets at once and ignores late replies. (8) A Suspense fallback form on `/login` was swapped after load and dropped focus/typing → page made fully static, `?next=` read at submit. (9) axe `label-content-name-mismatch` on the wordmark → removed the aria-label. (10) Playwright `getByLabel` substring-matched the card labelled "Set a new password" → `exact: true`.
+**Unfinished:** Rest of T-01 (PostCard, RouteLeg, MessageBubble, app nav shells, Dialog, Toast, SegmentedSwitch, Tabs, gallery). `/home`, `/batch`, `/admin/users` do not exist yet (other tasks), so post-login pages 404 for now.
+**Still to verify:** Supabase Auth URL Configuration must allow `http://localhost:3000/auth/callback**` (D-208); then a manual reset-email test (free-plan email limit, Q-07). CI run (proxy and pages without Supabase env) happens on the PR.
+**Next step:** Lead dev reviews; with go-ahead push `feat/T-03-auth` and open the PR. Then the rest of T-01 or T-04 (app shell) so `/home` and `/batch` have a frame.
+**Open questions raised:** Q-29 still pending (S02 copy). New: Q-32, Q-33, Q-34.

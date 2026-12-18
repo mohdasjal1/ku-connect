@@ -1,4 +1,9 @@
+import { existsSync } from "node:fs";
 import { defineConfig, devices } from "@playwright/test";
+
+// Local runs read .env.local so the live auth flows (tests/e2e/auth.spec.ts) can run and clean up.
+// CI has no .env.local: those flows are skipped and only the secret-free checks run.
+if (existsSync(".env.local")) process.loadEnvFile(".env.local");
 
 const PORT = 3000;
 const baseURL = `http://localhost:${PORT}`;

@@ -42,6 +42,48 @@ export function batchLabel(batch: { intakeYear: number; program: { code: string 
   return `${batch.program.code} ${batch.intakeYear}`;
 }
 
+/** GET /api/me: the signed-in user's own view (API_CONTRACTS §1). Only ever sent to that user. */
+export type SelfUser = PublicUser & {
+  id: string;
+  email: string;
+  role: "STUDENT" | "ADMIN";
+  points: number;
+  batchChanged: boolean;
+  createdAt: string;
+};
+
+export type SelfUserSource = PublicUserSource & {
+  email: string;
+  role: "STUDENT" | "ADMIN";
+  points: number;
+  batchChanged: boolean;
+  createdAt: Date;
+};
+
+export const selfUserSelect = {
+  ...publicUserSelect,
+  email: true,
+  role: true,
+  points: true,
+  batchChanged: true,
+  createdAt: true,
+} as const;
+
+export function toSelfUser(user: SelfUserSource): SelfUser {
+  // Built from the identity fields directly: the owner sees their own name even if a flag is set.
+  return {
+    id: user.id,
+    name: user.name,
+    department: user.department ? { id: user.department.id, shortName: user.department.shortName } : null,
+    batch: user.batch ? { id: user.batch.id, label: batchLabel(user.batch) } : null,
+    email: user.email,
+    role: user.role,
+    points: user.points,
+    batchChanged: user.batchChanged,
+    createdAt: user.createdAt.toISOString(),
+  };
+}
+
 export function toPublicUser(user: PublicUserSource): PublicUser {
   if (user.banned || user.deletedAt) return { ...REMOVED_USER };
   return {

@@ -2,14 +2,27 @@
 
 ## Status: ALL CONTRACTS BELOW ARE **PROPOSED**
 
-- **Confirmed contracts: none.** No backend exists yet. No endpoint in this file has been implemented.
+- **Confirmed contracts:** the auth routes of §1 implemented in T-03 (see "Confirmed contracts" below). Everything else is still Proposed.
 - **Proposed contracts:** everything below. They are a Recommendation derived from the approved spec (features, rules, AC) and the approved screens. The backend owner confirms or changes each one when implementing, then moves it to the "Confirmed" section with a link to the code and its tests.
 - The only **approved** facts are architectural: all writes and almost all reads go through Next.js API routes (Hybrid C), auth is Supabase Auth, and the browser reads `Message` rows directly only for Realtime on its own conversations.
 - AI agents must **not** invent endpoints beyond this list without recording the addition here (as Proposed) and in [`DECISIONS.md`](DECISIONS.md).
 
 ## Confirmed contracts
 
-_None yet._ Template when confirming: `| Method Path | Confirmed in commit/PR | Tests | Notes |`.
+Template when confirming: `| Method Path | Confirmed in commit/PR | Tests | Notes |`.
+
+| Method Path | Confirmed in commit/PR | Tests | Notes |
+|---|---|---|---|
+| `POST /api/auth/signup` | T-03, branch `feat/T-03-auth` (PR pending) | `src/features/auth/signup.test.ts` (rollback paths), `tests/api/auth.test.ts` | As proposed. Signs the new student in (session cookie). `fields.voucher` carries the voucher message. Code: `src/app/api/auth/signup/route.ts`, `src/features/auth/signup.ts` |
+| `POST /api/auth/login` | T-03 (PR pending) | `tests/api/auth.test.ts`, `src/features/auth/login-rules.test.ts` | Done server-side (sets the cookie). Adds `400 VALIDATION`. Deleted accounts get the same `401` as a wrong password. |
+| `POST /api/auth/demo-login` | T-03 (PR pending) | `tests/api/auth.test.ts`, `src/features/auth/demo.test.ts` | `404` also for an unknown or hidden account. Admin account needs `DEMO_LOGIN_ADMIN_ENABLED=true` too (Q-26, D-209). |
+| `GET /api/auth/demo-accounts` | T-03 (PR pending) | same | `404` when the flag is off (the login page hides the panel). Accounts not yet seeded are left out. |
+| `POST /api/auth/logout` | T-03 (PR pending) | `tests/api/auth.test.ts` | Callable without a session (still `204`). |
+| `POST /api/auth/forgot-password` | T-03 (PR pending) | `tests/api/auth.test.ts` (validation only; real email is a manual test, Q-07) | Adds `429 RULE` when Supabase's email limit is hit (says nothing about the account). Link returns via `GET /auth/callback` (D-208). |
+| `POST /api/auth/reset-password` | T-03 (PR pending) | `tests/api/auth.test.ts` | Request is `{ password, confirm }` (S24's two fields, checked server-side). `401` message "This link has expired. Request a new one." Signs the user out after success. |
+| `GET /auth/callback` | T-03 (PR pending) | manual (reset email) | **Added**: exchanges the reset-email code for a recovery session, redirects to `/reset-password` or `/reset-password?error=expired`. Not under `/api`: it is the URL in the email. |
+| `GET /api/me` | T-03 (PR pending) | `tests/api/auth.test.ts`, `src/server/serializers-self.test.ts` | Student **or admin** (the admin's `department`/`batch` are `null`). Code: `toSelfUser` in `src/server/serializers.ts`. |
+| `GET /api/structure` | T-03 (PR pending) | `tests/api/auth.test.ts` | As proposed. `intakeYears` = years with a seeded batch, newest first. |
 
 ## Conventions (Proposed)
 

@@ -1,0 +1,68 @@
+/*
+ * KU Connect design tokens as CSS custom properties, named exactly as in design/DESIGN_TOKENS.json
+ * (approved, light theme only). Do not edit values here without changing the JSON:
+ * src/styles/tokens.test.ts fails on any drift.
+ */
+:root {
+  /* color */
+  --paper: #F7F3EA;
+  --paper-raised: #FFFDF8;
+  --paper-sunk: #EFE9DC;
+  --line: #E2DACB;
+  --line-strong: #948A78;
+  --ink: #1E2A24;
+  --ink-muted: #56615B;
+  --green: #1F5B45;
+  --green-deep: #16402F;
+  --green-soft: #DCEBE3;
+  --on-green: #FFFFFF;
+  --highlight: #F5C842;
+  --highlight-soft: #FCEFC0;
+  --brick: #A8372A;
+  --brick-soft: #F6DDD7;
+  --on-brick: #FFFFFF;
+  --bus: #9A4A12;
+  --chingchi: #2D4F8A;
+  --walk: #56615B;
+  --focus-ring: #1F5B45;
+
+  /* font families: next/font sets --font-bricolage and --font-inter-tight on <html> (src/app/layout.tsx) */
+  --font-display: var(--font-bricolage), "Bricolage Grotesque", "Inter Tight", system-ui, sans-serif;
+  --font-sans: var(--font-inter-tight), "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  /* radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* shadow */
+  --shadow-pin: 0 1px 0 #E2DACB, 0 2px 0 #E2DACB;
+  --shadow-pop: 0 10px 28px rgba(30,42,36,0.14);
+
+  /* layout */
+  --content-max: 720px;
+  --page-max: 1180px;
+  --sidebar-w: 248px;
+  --tabbar-h: 64px;
+  --breakpoint-desktop: 960px;
+
+  /* motion (all motion stops under prefers-reduced-motion: see components.css) */
+  --duration-fast: 150ms;
+  --duration-sheet: 200ms;
+  --easing: ease-out;
+
+  /* size */
+  --touch-target-min: 44px;
+  --button-height: 44px;
+  --button-height-sm: 36px;
+}

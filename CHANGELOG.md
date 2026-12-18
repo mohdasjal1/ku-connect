@@ -2,6 +2,14 @@
 
 All notable changes to this project and its documentation. Newest first. Format: date, area, change, reference (task / decision / PR).
 
+## 2026-12-18 — T-03 Auth (with the first part of T-01)
+
+- Auth API: signup (one multipart request, voucher type checked from its bytes, rollback on failure), login, demo login (Admin behind `DEMO_LOGIN_ADMIN_ENABLED`, Q-26), logout, forgot/reset password via `/auth/callback`, `GET /api/me`, `GET /api/structure`. `src/proxy.ts` refreshes the session and applies the route-table redirects (D-207…D-209). Contracts confirmed in API_CONTRACTS.
+- Design tokens as CSS variables + Tailwind utilities with a drift test; approved `kc-` component CSS; fonts via `next/font`; React components Button, TextField/SelectField, Notice, Identity, BatchStamp, Stepper, PublicShell, Icon (D-210, COMPONENT_LIBRARY "Implemented in code").
+- Screens S02 Log in (with demo panel), S03 Sign up (3 steps, upload progress, cancel, success), S04 Forgot password, S24 Set new password, all states, phone and desktop (D-211).
+- Tests: 188 unit/component tests; `npm run test:api` live HTTP tests (21); e2e 18 (axe on every auth page, keyboard path, expired link, AC1 signup and AC3 demo sign-in against the real project when `.env.local` exists).
+- New open questions Q-32 (48 vs 44 px controls), Q-33 (demo department names), Q-34 (batchmate counts).
+
 ## 2026-12-18 — T-02 Database, RLS and seed
 
 - Supabase project (Mumbai). Prisma 7.10.1 schema for all spec §15 entities with snake_case naming (Q-31); 3 migrations: tables, security (RLS everywhere, browser writes denied, own-accepted-messages read, CHECK constraints, private `vouchers` bucket with BR-024 limits, Realtime on `messages`), messages read grant fix.
