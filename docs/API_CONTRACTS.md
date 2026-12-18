@@ -25,6 +25,7 @@ _None yet._ Template when confirming: `| Method Path | Confirmed in commit/PR | 
   // Removed users (banned or deleted): { id: null, name: "Removed user", department: null, batch: null }
   ```
   Walls add `points: number` next to the author (F6). Nothing else, ever.
+  - _Proposed addition (T-02, 2026-12-18):_ the admin account has no department or batch (Q-17), so its PublicUser is `{ id, name: "Admin", department: null, batch: null }`. Implemented in `src/server/serializers.ts` (`toPublicUser`, `publicUserSelect`); consumers must handle `null` department/batch.
 
 ## 1. Auth and account
 
