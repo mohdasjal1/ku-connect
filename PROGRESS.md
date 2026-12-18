@@ -34,7 +34,7 @@ Parallel-safe editing: each developer edits **only their own task rows** and add
 |---|---|---|---|---|---|
 | T-00 | Bootstrap repository and tooling | DONE | Lead dev | [PR #1](https://github.com/mohdasjal1/ku-connect/pull/1), merged 2026-12-18 (`747d2b4`) | Local: lint ✓, typecheck ✓, unit 1/1 ✓, build ✓, e2e 2/2 ✓ (phone + desktop). CI run 50276759439: all steps green. |
 | T-01 | Design tokens and base UI components | NOT STARTED | — | — | — |
-| T-02 | Database schema, RLS policies and seed | IN REVIEW | Lead dev | `feat/T-02-database` (not pushed) | 2026-12-18 local: lint ✓, typecheck ✓, unit 19/19 ✓, build ✓ (no secrets in `.next/static`), e2e 2/2 ✓, live DB `npm run test:db` 17/17 ✓ (RLS on all tables, browser writes denied, own-messages-only read, private bucket, seed idempotent). 3 migrations applied to the Mumbai project. |
+| T-02 | Database schema, RLS policies and seed | DONE | Lead dev | [PR #2](https://github.com/mohdasjal1/ku-connect/pull/2), merged 2026-12-18 (`03b80cc`); CI green | 2026-12-18 local: lint ✓, typecheck ✓, unit 19/19 ✓, build ✓ (no secrets in `.next/static`), e2e 2/2 ✓, live DB `npm run test:db` 17/17 ✓ (RLS on all tables, browser writes denied, own-messages-only read, private bucket, seed idempotent). 3 migrations applied to the Mumbai project. |
 | T-03 | Auth: signup, login, demo accounts, password reset | NOT STARTED | — | — | — |
 | T-04 | App shell, navigation, More, coming soon, errors, no-access | NOT STARTED | — | — | — |
 | T-05 | Walls API | NOT STARTED | — | — | — |
