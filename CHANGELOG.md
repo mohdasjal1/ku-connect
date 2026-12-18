@@ -4,6 +4,8 @@ All notable changes to this project and its documentation. Newest first. Format:
 
 ## 2026-12-18 — T-03 Auth (with the first part of T-01)
 
+- Merged as PR #3. Password reset checked live afterwards (email link → S24 → new password; reused link → expired). Supabase does not email `@example.com` addresses, so demo accounts cannot reset.
+
 - Auth API: signup (one multipart request, voucher type checked from its bytes, rollback on failure), login, demo login (Admin behind `DEMO_LOGIN_ADMIN_ENABLED`, Q-26), logout, forgot/reset password via `/auth/callback`, `GET /api/me`, `GET /api/structure`. `src/proxy.ts` refreshes the session and applies the route-table redirects (D-207…D-209). Contracts confirmed in API_CONTRACTS.
 - Design tokens as CSS variables + Tailwind utilities with a drift test; approved `kc-` component CSS; fonts via `next/font`; React components Button, TextField/SelectField, Notice, Identity, BatchStamp, Stepper, PublicShell, Icon (D-210, COMPONENT_LIBRARY "Implemented in code").
 - Screens S02 Log in (with demo panel), S03 Sign up (3 steps, upload progress, cancel, success), S04 Forgot password, S24 Set new password, all states, phone and desktop (D-211).
