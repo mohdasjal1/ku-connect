@@ -8,9 +8,9 @@ Parallel-safe editing: each developer edits **only their own task rows** and add
 
 | | |
 |---|---|
-| Phase | Pre-development complete; development **not started** |
-| Last updated | 2026-12-17 (handoff package created) |
-| Repository | Not created yet (no Git/GitHub repo exists) |
+| Phase | Development started (M1 Foundation) |
+| Last updated | 2026-12-18 (T-00 bootstrap) |
+| Repository | `github.com/mohdasjal1/ku-connect` (private); Next.js app at the root |
 | Frontend | NOT STARTED |
 | Backend | NOT STARTED |
 | Integration | NOT STARTED |
@@ -32,7 +32,7 @@ Parallel-safe editing: each developer edits **only their own task rows** and add
 
 | Task | Title | Status | Owner | Branch / PR | Verified evidence |
 |---|---|---|---|---|---|
-| T-00 | Bootstrap repository and tooling | NOT STARTED | — | — | — |
+| T-00 | Bootstrap repository and tooling | IN REVIEW | Lead dev | `feat/T-00-bootstrap` (not pushed) | 2026-12-18 local: lint ✓, typecheck ✓, unit 1/1 ✓, build ✓, e2e 2/2 ✓ (phone + desktop). CI green still to confirm after push. |
 | T-01 | Design tokens and base UI components | NOT STARTED | — | — | — |
 | T-02 | Database schema, RLS policies and seed | NOT STARTED | — | — | — |
 | T-03 | Auth: signup, login, demo accounts, password reset | NOT STARTED | — | — | — |
@@ -56,11 +56,11 @@ Parallel-safe editing: each developer edits **only their own task rows** and add
 
 ## 4. Current task
 
-None. **Next:** T-00 (bootstrap). In parallel, the trip planner owner can start T-10 research (no code needed).
+T-00 Bootstrap (branch `feat/T-00-bootstrap`). Lead dev's lane after it: T-02 → T-03 (auth and seeded admin).
 
 ## 5. In progress
 
-None.
+T-00 (see task row and session handoff).
 
 ## 6. Upcoming (next 3)
 
@@ -72,7 +72,8 @@ None.
 
 | ID | Blocker | Affects | Needed from |
 |---|---|---|---|
-| B-1 | No repository exists yet | All tasks | Team creates the GitHub repo and pushes this package (authorised human action) |
+| B-1 | ~~No repository exists yet~~ | — | **Resolved 2026-12-18**: repository exists with the handoff package on `main` |
+| B-4 | Supabase project not created yet | T-02, T-03 | Lead dev creates the free project (SETUP_GUIDE §3) and shares keys privately |
 | B-2 | ~~Open questions marked High (Q-01, Q-03, Q-06b, Q-07, Q-08, Q-10, Q-11, Q-26)~~ | — | **Resolved 2026-12-17**: defaults approved (D-019) |
 | B-3 | Member assignment (Q-19) | Ownership columns | Team |
 
@@ -88,7 +89,7 @@ See [`docs/DECISIONS.md`](docs/DECISIONS.md). Latest: D-016 … D-018 (design sy
 
 | Check | Status |
 |---|---|
-| Lint / typecheck / tests / build | Not applicable yet (no code) |
+| Lint / typecheck / tests / build | Passing locally on `feat/T-00-bootstrap` (2026-12-18); CI not yet run (branch not pushed) |
 | Handoff package links and files | Audited on 2026-12-17 (see `CHANGELOG.md`) |
 | Screen exports | 166 PNGs rendered from approved prototypes on 2026-12-17 |
 
@@ -102,3 +103,12 @@ One sub-entry per developer (`### T-XX (name)`). Each developer overwrites only 
 **Unfinished:** Nothing in the package. Open questions await team answers.
 **Next step:** Create the GitHub repository (human), copy this package in, then start T-00 following `tasks/T-00-bootstrap-repository-and-tooling.md`.
 **Pending verification:** Group 5 screens (S17–S23) were never visually checked in the Claude viewer before approval; the exported PNGs were produced in headless Chrome and look correct, but a human should skim them once.
+
+### T-00 (lead dev)
+
+**Last session (2026-12-18):** Scaffolded Next.js 16.5.3 in a scratch folder (CLI refuses non-empty dirs), moved it into the repo, deleted the scratch folder. Replaced the starter page with a placeholder (`src/app/page.tsx`, `layout.tsx`, `globals.css`). Added Vitest 4 + RTL (`vitest.config.mts`, `src/app/page.test.tsx`), Playwright (`playwright.config.ts`, `tests/e2e/smoke.spec.ts`), `@axe-core/playwright`, scripts, `.nvmrc`, CI (`.github/workflows/ci.yml`). Docs: README Development section, CLAUDE.md Next.js 16 note, DECISIONS D-200…D-202, OPEN_QUESTIONS Q-16/17/20/23 approved, CHANGELOG.
+**Verification (local, Node 22.19, Windows):** `npm run lint` exit 0 · `npm run typecheck` exit 0 · `npm test` 1 passed · `npm run build` exit 0 (routes `/`, `/_not-found`) · `npm run test:e2e` 2 passed (phone 390, desktop 1280).
+**Errors and attempts:** npm 10.9.0 crashed (`Cannot read properties of null (reading 'edgesOut')` in arborist `#loadPeerSet`) when installing vitest; a plain package installed fine, so it is vitest's optional peer set. `npx npm@11 install` works; CI installs npm 11. Vitest 5 / jsdom 31 need Node ≥ 24.15, so pinned Vitest 4.1 + jsdom 27.
+**Unfinished:** Push the branch and open the PR (needs owner authorisation); confirm CI is green; then a reviewer merges.
+**Next step:** Owner creates the Supabase project (SETUP_GUIDE §3; blocker B-4). Then T-02 on `feat/T-02-database` from `main` after T-00 merges: read docs/DATABASE_REQUIREMENTS.md, write failing `toPublicUser` tests first. Teammates: T-01 (tokens and components) can start once T-00 is on `main`; T-10 research can start now.
+**Open questions raised:** None new. Q-19 (who owns which lane) still pending.

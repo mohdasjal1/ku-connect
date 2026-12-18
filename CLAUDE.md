@@ -40,6 +40,7 @@ KU Connect is a mobile-first web app for new University of Karachi students: bat
 - **Never hardcode secrets or credentials.** Use environment variables; keep `.env*` out of git (only `.env.example` with names). The Supabase service-role key and database URL are server-only.
 - Mock data must be clearly labelled (`MOCK` in names/comments, kept in `src/mocks/` or similar) and removed or replaced when the real API exists (see `development/INTEGRATION_GUIDE.md`).
 - Verify assumptions against the codebase (grep, read) before relying on them.
+- **Next.js 16 differs from older versions** (e.g. `proxy.ts` replaces `middleware.ts`). Before writing Next.js code, read the matching guide in `node_modules/next/dist/docs/`. [`AGENTS.md`](AGENTS.md) holds the same note; `next dev` regenerates it, so leave it in place.
 - Keep accessibility (WCAG 2.1 AA target), security and performance in every change.
 - Do not change scope. Anything outside the active task's scope needs the user's authorisation.
 - Ask the user only for **material** decisions (scope, new dependencies, data model changes, conflicts with approved docs). Decide small things yourself and state them.
