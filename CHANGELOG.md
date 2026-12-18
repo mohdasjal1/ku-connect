@@ -2,6 +2,12 @@
 
 All notable changes to this project and its documentation. Newest first. Format: date, area, change, reference (task / decision / PR).
 
+## 2026-12-19 — T-04 App shell and T-09 Messaging UI
+
+- T-04: app shell for students, admin and visitors (sidebar from 960 px, tab bar below, Messages badge with the real pending count, offline state), S01 landing, S18 More, S19 coming soon (6 modules), S23 404/500, S25 no-access (students on admin pages), labelled placeholders for pages owned by later tasks (D-213).
+- T-09: S11 inbox (Chats / Requests with count), S12 chat (live delivery via Realtime, optimistic send, retry, accept, decline, block dialog, waiting, blocked and closed states), `Dialog` component (D-214).
+- Fix (T-08 code): messaging transactions timed out (Prisma P2028) on slow links to the database; limit raised. Error logs include the error code.
+- Tests: unit/component 257; e2e 32 (phone + desktop; AC24, AC25, two-browser AC10–AC14 with AC12 timed). New Q-35, Q-36.
 ## 2026-12-19 — T-08 Messaging API
 
 - Message requests, mutual auto-accept, accept, silent decline with 7-day cooldown, block/unblock with silent failure to the blocker, 20 requests per Karachi day, messages in accepted chats only, inbox tabs, pending-request count (API_CONTRACTS §4 confirmed, D-212). Q-30 resolved.

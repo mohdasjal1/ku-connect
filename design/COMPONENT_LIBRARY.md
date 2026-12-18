@@ -54,6 +54,15 @@ Approach (D-210): tokens as CSS variables in `src/styles/tokens.css` (checked ag
 | `PublicShell` (Navigation, visitor) | `src/components/ui/PublicShell.tsx` | `kc-public*`, `kc-wordmark` | T-03 | header with one link, disclaimer footer |
 | `Icon` | `src/components/ui/Icon.tsx` | inline SVG from `assets/icons` | T-03 | decorative only; no icon package |
 | Auth-only pieces | `src/styles/components.css` "Additions (T-03)" | `kc-auth-card`, `kc-demo`, `kc-drop` states, `kc-file`, `kc-track`, `kc-spin`, `kc-tag-stamp` | T-03 | tokens only |
+| `AppShell`, `VisitorHeader` (Navigation) | `src/components/shell/AppShell.tsx` | `kc-sidebar`, `kc-topbar`, `kc-tabbar`, `kc-app*`, `kc-badge`, `kc-icon-btn`, `kc-avatar` | T-04 | student, admin and visitor variants; sidebar from 960 px, tab bar below; Messages badge = real count; offline state keeps the page mounted |
+| `StateBlock` | `src/components/shell/StateBlock.tsx` | `kc-state*` | T-04 | S19, S23, S25 and placeholders; optional decorative code ("404") drawn by CSS |
+| `NoAccess` | `src/components/shell/NoAccess.tsx` | `StateBlock` | T-04 | S25, reasons `department` and `admin` |
+| `Placeholder` | `src/components/shell/Placeholder.tsx` | `StateBlock` | T-04 | PLACEHOLDER for Phase-1 pages whose task has not landed; names the task |
+| `NotFoundState`, `ServerErrorState` | `src/components/shell/ErrorStates.tsx` | `StateBlock` | T-04 | S23 copy |
+| `LogOutButton` | `src/components/shell/LogOutButton.tsx` | `Button` | T-04 | |
+| `Dialog` | `src/components/ui/Dialog.tsx` | `kc-dialog` | T-09 | native `<dialog>` + `showModal()`: focus trap, Escape, backdrop click, focus return |
+| Messages pieces (MessageBubble, composer, menu) | `src/features/messaging/ui/` | `kc-bubble*`, `kc-thread`, `kc-composer`, `kc-menu*`, `kc-inbox*`, `kc-chat*` | T-09 | own bubble solid green (Q-02, approved screens); failed bubble "Not sent, tap to retry" (Q-04) |
+| Shell and messages CSS | `src/styles/components.css` "Additions (T-04)", "Additions (T-09)" | as above | T-04, T-09 | tokens only; approved screens over design-system CSS where they differ (D-213) |
 
 Not built yet (rest of T-01): PostCard, RouteLeg, MessageBubble, app navigation shells (top bar, tab bar, sidebars), Dialog, Toast, SegmentedSwitch, Tabs, Menu, the `/dev/components` gallery.
 
