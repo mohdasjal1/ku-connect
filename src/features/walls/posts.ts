@@ -3,7 +3,7 @@ import type { Prisma } from "@/generated/prisma/client";
 import type { SessionUser } from "@/server/auth-rules";
 import { getDb } from "@/server/db";
 import { ApiError } from "@/server/errors";
-import { assertAuthor, assertRead, assertWrite, loadLivePost, postWall, resolveWall, type ResolvedWall } from "./access";
+import { assertAuthor, assertRead, assertWrite, loadLivePost, postWall, resolveWall } from "./access";
 import { decodeCursor, encodeCursor } from "./cursor";
 import { applyPoints, lockPost } from "./points";
 import { acceptPointsDelta, acceptRule, deletePostRule, deletionPointsDelta, toParamScope, type WallRef } from "./rules";
