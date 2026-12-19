@@ -2,6 +2,12 @@
 
 All notable changes to this project and its documentation. Newest first. Format: date, area, change, reference (task / decision / PR).
 
+## 2026-12-19 — T-13 Home dashboard
+
+- S05 Home replaces the placeholder: greeting, countdown (Q-05), message requests banner, My batch posts, My trip to KU, department wall, First things first; default, new account, loading and error states, each card on its own (D-218).
+- Batch and department posts and the saved trip are labelled MOCK until T-05 and T-11.
+- Tests: 17 (format helpers, every state, real API wiring, Retry).
+
 ## 2026-12-19 — Layout: full-width pages, collapsible sidebar (D-217)
 
 - Signed-in pages fill the content area; the desktop sidebar collapses to icons with an arrow button (remembered per browser).

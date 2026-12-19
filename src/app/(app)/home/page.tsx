@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { Placeholder } from "@/components/shell/Placeholder";
+import { Home } from "@/features/home/ui/Home";
 
-// PLACEHOLDER until T-13 builds this screen (T-04 keeps every tab working, AC25).
+// S05 Home (T-13). Batch posts, department posts and the saved trip are MOCK until T-05 and T-11
+// (see src/features/home/api.ts).
 export const metadata: Metadata = { title: "Home · KU Connect" };
 
 export default function HomePage() {
-  return <Placeholder title="Home" icon="home" task="T-13" />;
+  return <Home />;
 }

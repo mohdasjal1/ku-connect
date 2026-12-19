@@ -45,7 +45,7 @@ Parallel-safe editing: each developer edits **only their own task rows** and add
 | T-10 | Trip planner data research and seed | NOT STARTED | — | — | — |
 | T-11 | Trip planner engine API | NOT STARTED | — | — | — |
 | T-12 | Trip planner UI, map and saved home | NOT STARTED | — | — | — |
-| T-13 | Home dashboard | NOT STARTED | — | — | — |
+| T-13 | Home dashboard | IN REVIEW | Claude (for Asjal) | `feat/T-13-home` (local, not pushed) | 2026-12-19 local: lint ✓, typecheck ✓, unit/component 291 ✓ incl. 17 new (7 AppShell tests fail the same way on `main`: `localStorage` undefined in jsdom), build ✓; desktop and 360 px phone checked in every state (D-218). Walls posts and saved trip are MOCK until T-05/T-11 |
 | T-14 | Profile and settings | NOT STARTED | — | — | — |
 | T-15 | Admin: users, voucher view, ban/unban | IN REVIEW | Lead dev | `feat/T-15-admin-users` | 2026-12-19 local: lint ✓, typecheck ✓, unit/component 280 ✓, build ✓, `test:api` admin 7 ✓ + messaging 17 ✓, e2e J6 ban 2/2 ✓ (AC22, AC24, axe); full e2e 34/36, messaging flaky under API latency (D-216) |
 | T-16 | Admin: reports queue | NOT STARTED | — | — | — |
@@ -163,6 +163,14 @@ One sub-entry per developer (`### T-XX (name)`). Each developer overwrites only 
 **Done:** At the lead dev's request, T-07 on the same branch: `GET /api/people`, `GET /api/batch/members`, `GET /api/people/{id}` (blocked never listed, public fields + `relation`, `conversationId`), S13 Discover with the message-request dialog and all states, S07 Batchmates with the batch header; `/batch` wall placeholder now has the header and tabs. Toast component. Avatar accessible-name fix (axe). `E2E_PORT` for e2e on a free port. D-215; contracts confirmed with additions.
 **Verification:** lint ✓, typecheck ✓, unit/component 268 ✓, build ✓, `test:api` 47 ✓ and e2e 34 ✓, both against a server on port 3100 (port 3000 held by the lead dev's `next start`, left running; restart it to see the new build). No t07/t09 test users left. Four `t05-` users ("Test Ayesha…Danish", created 2026-12-18 by a teammate's T-05 tests) are still in the database; not touched.
 **Next step:** Lead dev reviews; with go-ahead, push the branch and open one PR for T-08, T-04, T-09 and T-07.
+
+### T-13 (Claude for Asjal, 2026-12-19)
+
+**Done:** Branch `feat/T-13-home` from `main` (`d4bfeb2`). S05 Home: greeting (Karachi time), countdown from `NEXT_PUBLIC_CLASSES_START_DATE` (hidden when unset, Q-05), batchmates count, requests banner (real `/api/conversations?tab=requests`), My batch card (real `/api/batch/members`), trip card, department wall card, First things first teaser; default, new account, loading and error (Retry per card) states. Files: `src/features/home/*`, `src/mocks/home.ts`, `src/app/(app)/home/page.tsx`, CSS "Additions (T-13)". D-218.
+**MOCK:** batch and department posts (T-05) and the saved trip (T-11), switched in `src/features/home/api.ts` (`WALLS_API_READY`, `TRIP_API_READY`). Dev only: `/home?mock=empty|error|slow` shows the other states.
+**Not verified:** e2e and axe (Playwright's own browsers are not installed on this PC; screenshots were taken with Edge). `shell.spec.ts` AC25 expects one h1 on /home, which holds.
+**Known issue:** 7 `AppShell.test.tsx` tests fail on `main` too (`localStorage` is undefined in the test environment on Node 26).
+**Next step:** With the owner's go-ahead, push and open the PR. When T-05/T-11 are DONE, flip the flags, delete the mocks, recheck the states.
 
 ### T-15 (lead dev, 2026-12-19)
 
