@@ -2,6 +2,13 @@
 
 All notable changes to this project and its documentation. Newest first. Format: date, area, change, reference (task / decision / PR).
 
+## 2026-12-19 — T-05 Walls API
+
+- Walls API on `feat/T-05-walls-api` (not merged): `GET /api/walls/{scope}/{scopeId?}/posts` (newest/top, title or tag search with literal wildcards, tag filter, cursor paging, wall header with member count), `POST /api/posts`, `GET/PATCH/DELETE /api/posts/{id}`, `POST /api/posts/{id}/replies` (two levels), `PATCH/DELETE /api/replies/{id}`, `PUT /api/votes` (toggle), `PUT /api/posts/{id}/accepted-reply`, `POST /api/reports` (once ever). Contracts confirmed in API_CONTRACTS, with the additions listed there.
+- Points kept in `User.points`, changed in the same transaction as each vote, accept and delete; deleting content takes back what it earned (D-218). Every points write locks the post row, so concurrent taps and deletes cannot drift points.
+- Admin read-only on all walls (D-219, Q-37); no accepting or reporting your own content (D-220); Q-12 and Q-13 defaults applied.
+- Code in `src/features/walls/` (pure rules, schemas, cursor and serializers unit-tested) and thin route handlers; new error codes in `src/server/errors.ts`.
+- Tests: 53 new unit tests; `tests/api/walls.test.ts` live HTTP tests (39, including race tests found by the branch review) with throwaway students removed afterwards.
 ## 2026-12-19 — Layout: full-width pages, collapsible sidebar (D-217)
 
 - Signed-in pages fill the content area; the desktop sidebar collapses to icons with an arrow button (remembered per browser).
