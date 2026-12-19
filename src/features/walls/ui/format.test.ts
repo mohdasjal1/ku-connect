@@ -107,6 +107,7 @@ describe("wall links", () => {
   });
   test("back label", () => {
     expect(wallBackLabel({ scope: "department", id: "d1", name: "Computer Science" })).toBe("Computer Science wall");
+    expect(wallBackLabel({ scope: "department", id: "d1", name: "Computer Science (UBIT)" })).toBe("Computer Science wall");
     expect(wallBackLabel({ scope: "general", id: null, name: "General" })).toBe("General wall");
     expect(wallBackLabel({ scope: "batch", id: "b", name: "BSCS 2027" })).toBe("My batch wall");
   });

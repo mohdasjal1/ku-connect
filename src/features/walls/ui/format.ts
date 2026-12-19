@@ -1,3 +1,4 @@
+import { plainDepartment } from "@/features/people/ui/BatchHeader";
 import type { PostWall, Reply, WallAuthor, WallScope } from "../types";
 
 // Formatting and ordering for the wall screens (S06, S08, S10). Pure, so the rules are unit-tested.
@@ -70,7 +71,7 @@ export function wallHref(wall: { scope: WallScope; id: string | null }): string 
 
 /** S08 back link: "Computer Science wall", "General wall", "My batch wall". */
 export function wallBackLabel(wall: PostWall): string {
-  return wall.scope === "batch" ? "My batch wall" : `${wall.name} wall`;
+  return wall.scope === "batch" ? "My batch wall" : `${plainDepartment(wall.name)} wall`;
 }
 
 /** Route ids are UUIDs; anything else is a 404 before any request. */

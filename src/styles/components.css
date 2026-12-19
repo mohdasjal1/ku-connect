@@ -747,3 +747,5 @@ a { color: var(--green); }
 .kc-wall-state-icon { color: var(--ink-muted); }
 .kc-wall-state-icon-warn { color: var(--brick); }
 .kc-post-skel .kc-skel { display: block; }
+.kc-btn-muted { color: var(--ink-muted); }
+.kc-post-page .kc-state-title { font-size: 26px; line-height: 32px; }

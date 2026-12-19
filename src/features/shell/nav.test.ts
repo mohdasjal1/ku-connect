@@ -45,4 +45,10 @@ describe("pageTitle", () => {
     expect(pageTitle("/profile")).toBe("Profile");
     expect(pageTitle("/x")).toBe("");
   });
+  test("walls pages (T-06): new and edit post, post detail under Walls", () => {
+    expect(pageTitle("/walls/department/d1")).toBe("Walls");
+    expect(pageTitle("/posts/new")).toBe("Walls / New post");
+    expect(pageTitle("/posts/p1/edit")).toBe("Walls / Edit post");
+    expect(pageTitle("/posts/p1")).toBe("Walls");
+  });
 });
