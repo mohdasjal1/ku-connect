@@ -9,6 +9,9 @@ import type { ProgramChangeInput } from "./schemas";
 
 // Profile and settings (S17, FR-034). Every function acts on the signed-in student's own row only.
 
+// Several round trips to the Mumbai database: Prisma's default 5 s is too short from a laptop (P2028, D-214).
+const TX_OPTIONS = { maxWait: 10_000, timeout: 20_000 } as const;
+
 async function self(userId: string): Promise<SelfUser> {
   return toSelfUser(await getDb().user.findUniqueOrThrow({ where: { id: userId }, select: selfUserSelect }));
 }
@@ -69,7 +72,7 @@ export async function deleteAccount(userId: string): Promise<void> {
     const v = await db.voucherUpload.findUnique({ where: { userId }, select: { filePath: true } });
     if (v) await db.voucherUpload.delete({ where: { userId } });
     return v;
-  });
+  }, TX_OPTIONS);
 
   const admin = createSupabaseAdminClient();
   if (voucher) {

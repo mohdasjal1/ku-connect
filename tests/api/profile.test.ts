@@ -1,7 +1,7 @@
 import { randomBytes, randomUUID } from "node:crypto";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
 import { adminPrisma, serviceClient } from "../db/helpers";
-import { assertServerUp, Session } from "./client";
+import { assertServerUp, BASE_URL, Session } from "./client";
 
 // T-14 profile API over HTTP against the running app: name (FR-034), one program change (BR-002),
 // saved home read/remove (owner only), delete account (BR-023).
@@ -173,12 +173,14 @@ describe("DELETE /api/me (BR-023)", () => {
     const post = await db.post.create({ data: { scope: "BATCH", scopeId: bscs27.id, authorId: a.id, title: "t14 keep me", body: "body", tags: [] }, select: { id: true } });
     await db.savedHome.create({ data: { userId: a.id, lat: 24.9, lng: 67.1, label: "Home" } });
     await db.block.createMany({ data: [{ blockerId: a.id, blockedId: other.id }, { blockerId: other.id, blockedId: a.id }] });
-    const oldCookie = a.s;
+    const oldCookie = a.s.cookieHeader(); // the DELETE response clears the jar, so keep a copy
+    expect(oldCookie).toContain("auth-token");
 
     const res = await a.s.json("/api/me", { confirm: true }, "DELETE");
     expect(res.status).toBe(204);
 
-    expect((await oldCookie.fetch("/api/me")).status).toBe(401);
+    expect((await fetch(`${BASE_URL}/api/me`, { headers: { cookie: oldCookie } })).status).toBe(401);
+    expect(a.s.hasSession()).toBe(false);
     expect((await new Session().json("/api/auth/login", { email: a.email, password: a.password })).status).toBe(401);
 
     const seen = await (await mate.s.fetch(`/api/posts/${post.id}`)).json();

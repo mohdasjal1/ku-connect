@@ -59,11 +59,12 @@ export function SavedHomeSection({ onToast }: { onToast: (m: string) => void }) 
     if (!r.ok) return setError("Couldn't remove your saved home. Try again.");
     setState({ status: "ready", data: { home: null, departmentId: null } });
     onToast("Saved home removed");
+    document.getElementById("kc-prof-home")?.focus(); // the focused button is gone
   };
 
   return (
     <section className="kc-card kc-prof-section" aria-labelledby="kc-prof-home">
-      <h2 id="kc-prof-home" className="kc-h2">
+      <h2 id="kc-prof-home" className="kc-h2" tabIndex={-1}>
         Saved home
       </h2>
       <p className="kc-prof-lead">Only you can see this. It&apos;s never shown to other students.</p>
@@ -112,11 +113,12 @@ export function BlockedSection({ onToast }: { onToast: (m: string) => void }) {
     if (!r.ok) return setError(`Couldn't unblock ${p.name}. Try again.`);
     setState((s) => (s.status === "ready" ? { status: "ready", data: { items: s.data.items.filter((x) => x.id !== p.id) } } : s));
     onToast(`${p.name} unblocked`);
+    document.getElementById("kc-prof-blocked")?.focus(); // the focused button is gone
   };
 
   return (
     <section className="kc-card kc-prof-section" aria-labelledby="kc-prof-blocked">
-      <h2 id="kc-prof-blocked" className="kc-h2">
+      <h2 id="kc-prof-blocked" className="kc-h2" tabIndex={-1}>
         Blocked people
       </h2>
       <p className="kc-prof-lead">They can&apos;t message you or see you in lists. Their wall posts stay visible.</p>

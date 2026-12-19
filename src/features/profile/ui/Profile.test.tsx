@@ -200,6 +200,7 @@ describe("saved home", () => {
     fireEvent.click(screen.getByRole("button", { name: "Remove saved home" }));
     expect(await screen.findByText("No saved home yet. Save one from the trip planner.")).toBeTruthy();
     expect(screen.getByRole("link", { name: "Plan a trip" }).getAttribute("href")).toBe("/trip");
+    expect(document.activeElement).toBe(screen.getByRole("heading", { name: "Saved home" }));
   });
 
   test("load error shows a retry", async () => {
@@ -216,6 +217,7 @@ describe("blocked people", () => {
     fireEvent.click(await screen.findByRole("button", { name: "Unblock Faraz Ahmed" }));
     expect(await screen.findByText("Faraz Ahmed unblocked")).toBeTruthy();
     expect(await screen.findByText("You haven't blocked anyone.")).toBeTruthy();
+    expect(document.activeElement).toBe(screen.getByRole("heading", { name: "Blocked people" }));
   });
 
   test("Unblock fails: row stays, error shown, no toast", async () => {
