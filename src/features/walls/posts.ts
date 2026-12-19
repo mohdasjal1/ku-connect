@@ -18,21 +18,11 @@ import {
   type PostSummary,
   type Reply,
 } from "./serialize";
+import type { WallListResponse } from "./types";
 
 // Posts: list (sort, search, tag, cursor), create, read with replies, edit, delete (API_CONTRACTS §2).
 
-export type WallListResponse = {
-  wall: {
-    scope: string;
-    id: string | null;
-    name: string;
-    memberCount: number | null;
-    department: ResolvedWall["department"];
-    program: ResolvedWall["program"];
-  };
-  items: PostSummary[];
-  nextCursor: string | null;
-};
+export type { WallListResponse };
 
 const badCursor = () => new ApiError(400, "VALIDATION", "This page link has expired. Reload the wall.", { cursor: "Invalid cursor." });
 

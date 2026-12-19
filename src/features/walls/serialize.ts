@@ -1,53 +1,15 @@
 import "server-only";
 import type { Prisma } from "@/generated/prisma/client";
-import { publicUserSelect, toPublicUser, type PublicUser, type PublicUserSource } from "@/server/serializers";
+import { publicUserSelect, toPublicUser, type PublicUserSource } from "@/server/serializers";
 import type { DbWallScope } from "./rules";
-import type { WallScopeParam } from "./schemas";
 
 // Response shapes for the walls API (API_CONTRACTS §2). Built from explicit allow-lists:
 // authors only as PublicUser + points (BR-003, BR-020). Never spread a database row into a response.
 
-export type WallAuthor = PublicUser & { points: number };
+import type { PostWall, PostSummary, Post, Reply, WallAuthor } from "./types";
+
+export type { PostWall, PostSummary, Post, Reply, WallAuthor };
 export type WallAuthorSource = PublicUserSource & { points: number };
-
-export type PostSummary = {
-  id: string;
-  title: string;
-  bodyPreview: string;
-  tags: string[];
-  isQuestion: boolean;
-  answered: boolean;
-  author: WallAuthor;
-  voteCount: number;
-  viewerVoted: boolean;
-  isOwn: boolean;
-  replyCount: number;
-  createdAt: string;
-  reportedByViewer: boolean;
-};
-
-export type PostWall = { scope: WallScopeParam; id: string | null; name: string };
-
-export type Post = Omit<PostSummary, "bodyPreview"> & {
-  body: string;
-  wall: PostWall;
-  acceptedReplyId: string | null;
-  updatedAt: string;
-};
-
-export type Reply = {
-  id: string;
-  body: string;
-  author: WallAuthor;
-  voteCount: number;
-  viewerVoted: boolean;
-  isOwn: boolean;
-  isAccepted: boolean;
-  reportedByViewer: boolean;
-  parentReplyId: string | null;
-  children: Reply[];
-  createdAt: string;
-};
 
 export const authorSelect = { ...publicUserSelect, points: true } as const;
 
