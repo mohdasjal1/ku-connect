@@ -1,0 +1,782 @@
+[
+  {
+    "id": "point-1",
+    "number": "Point 1",
+    "mode": "POINT",
+    "operator": "University of Karachi",
+    "source": "KU Point Bus Guide (team doc) citing Hamariweb, 2 June 2025",
+    "lastChecked": "2025-06-02",
+    "fare": "to be confirmed (reported PKR 10 per ride, June 2025)",
+    "pickupWindow": "Pickup 7:15-7:45 AM to KU; return from 1:30 PM. Mon-Fri.",
+    "minutesBasis": "ESTIMATE: straight-line x1.3 at 18 km/h; replace with observed minutes",
+    "note": "Guide lists all 9 routes ending at Silver Jubilee Gate via NIPA.",
+    "stops": [
+      {
+        "stopId": "korangi-crossing",
+        "order": 1,
+        "minutesFromPrevious": 0
+      },
+      {
+        "stopId": "korangi-5",
+        "order": 2,
+        "minutesFromPrevious": 17
+      },
+      {
+        "stopId": "shahrah-e-faisal",
+        "order": 3,
+        "minutesFromPrevious": null
+      },
+      {
+        "stopId": "nipa",
+        "order": 4,
+        "minutesFromPrevious": null
+      },
+      {
+        "stopId": "ku-silver-jubilee-gate",
+        "order": 5,
+        "minutesFromPrevious": 7
+      }
+    ]
+  },
+  {
+    "id": "point-2",
+    "number": "Point 2",
+    "mode": "POINT",
+    "operator": "University of Karachi",
+    "source": "KU Point Bus Guide (team doc) citing Hamariweb, 2 June 2025",
+    "lastChecked": "2025-06-02",
+    "fare": "to be confirmed (reported PKR 10 per ride, June 2025)",
+    "pickupWindow": "Pickup 7:15-7:45 AM to KU; return from 1:30 PM. Mon-Fri.",
+    "minutesBasis": "ESTIMATE: straight-line x1.3 at 18 km/h; replace with observed minutes",
+    "note": "Guide lists all 9 routes ending at Silver Jubilee Gate via NIPA.",
+    "stops": [
+      {
+        "stopId": "korangi-5",
+        "order": 1,
+        "minutesFromPrevious": 0
+      },
+      {
+        "stopId": "shah-faisal-colony",
+        "order": 2,
+        "minutesFromPrevious": null
+      },
+      {
+        "stopId": "drigh-road",
+        "order": 3,
+        "minutesFromPrevious": null
+      },
+      {
+        "stopId": "nipa",
+        "order": 4,
+        "minutesFromPrevious": null
+      },
+      {
+        "stopId": "ku-silver-jubilee-gate",
+        "order": 5,
+        "minutesFromPrevious": 7
+      }
+    ]
+  },
+  {
+    "id": "point-3",
+    "number": "Point 3",
+    "mode": "POINT",
+    "operator": "University of Karachi",
+    "source": "KU Point Bus Guide (team doc) citing Hamariweb, 2 June 2025",
+    "lastChecked": "2025-06-02",
+    "fare": "to be confirmed (reported PKR 10 per ride, June 2025)",
+    "pickupWindow": "Pickup 7:15-7:45 AM to KU; return from 1:30 PM. Mon-Fri.",
+    "minutesBasis": "ESTIMATE: straight-line x1.3 at 18 km/h; replace with observed minutes",
+    "note": "Guide lists all 9 routes ending at Silver Jubilee Gate via NIPA.",
+    "stops": [
+      {
+        "stopId": "landhi-babar-market",
+        "order": 1,
+        "minutesFromPrevious": 0
+      },
+      {
+        "stopId": "quaidabad",
+        "order": 2,
+        "minutesFromPrevious": null
+      },
+      {
+        "stopId": "shahrah-e-faisal",
+        "order": 3,
+        "minutesFromPrevious": null
+      },
+      {
+        "stopId": "rashid-minhas-road",
+        "order": 4,
+        "minutesFromPrevious": null
+      },
+      {
+        "stopId": "nipa",
+        "order": 5,
+        "minutesFromPrevious": 11
+      },
+      {
+        "stopId": "ku-silver-jubilee-gate",
+        "order": 6,
+        "minutesFromPrevious": 7
+      }
+    ]
+  },
+  {
+    "id": "point-4",
+    "number": "Point 4",
+    "mode": "POINT",
+    "operator": "University of Karachi",
+    "source": "KU Point Bus Guide (team doc) citing Hamariweb, 2 June 2025",
+    "lastChecked": "2025-06-02",
+    "fare": "to be confirmed (reported PKR 10 per ride, June 2025)",
+    "pickupWindow": "Pickup 7:15-7:45 AM to KU; return from 1:30 PM. Mon-Fri.",
+    "minutesBasis": "ESTIMATE: straight-line x1.3 at 18 km/h; replace with observed minutes",
+    "note": "Guide lists all 9 routes ending at Silver Jubilee Gate via NIPA.",
+    "stops": [
+      {
+        "stopId": "malir-jinnah-square",
+        "order": 1,
+        "minutesFromPrevious": 0
+      },
+      {
+        "stopId": "saudabad",
+        "order": 2,
+        "minutesFromPrevious": null
+      },
+      {
+        "stopId": "malir-halt",
+        "order": 3,
+        "minutesFromPrevious": null
+      },
+      {
+        "stopId": "malir-tunki",
+        "order": 4,
+        "minutesFromPrevious": null
+      },
+      {
+        "stopId": "nipa",
+        "order": 5,
+        "minutesFromPrevious": null
+      },
+      {
+        "stopId": "ku-silver-jubilee-gate",
+        "order": 6,
+        "minutesFromPrevious": 7
+      }
+    ]
+  },
+  {
+    "id": "point-5",
+    "number": "Point 5",
+    "mode": "POINT",
+    "operator": "University of Karachi",
+    "source": "KU Point Bus Guide (team doc) citing Hamariweb, 2 June 2025",
+    "lastChecked": "2025-06-02",
+    "fare": "to be confirmed (reported PKR 10 per ride, June 2025)",
+    "pickupWindow": "Pickup 7:15-7:45 AM to KU; return from 1:30 PM. Mon-Fri.",
+    "minutesBasis": "ESTIMATE: straight-line x1.3 at 18 km/h; replace with observed minutes",
+    "note": "Guide lists all 9 routes ending at Silver Jubilee Gate via NIPA.",
+    "stops": [
+      {
+        "stopId": "shah-faisal-mcb",
+        "order": 1,
+        "minutesFromPrevious": 0
+      },
+      {
+        "stopId": "shama-centre",
+        "order": 2,
+        "minutesFromPrevious": null
+      },
+      {
+        "stopId": "drigh-road-station",
+        "order": 3,
+        "minutesFromPrevious": null
+      },
+      {
+        "stopId": "rashid-minhas-road",
+        "order": 4,
+        "minutesFromPrevious": null
+      },
+      {
+        "stopId": "jauhar-mor",
+        "order": 5,
+        "minutesFromPrevious": 19
+      },
+      {
+        "stopId": "nipa",
+        "order": 6,
+        "minutesFromPrevious": 8
+      },
+      {
+        "stopId": "ku-silver-jubilee-gate",
+        "order": 7,
+        "minutesFromPrevious": 7
+      }
+    ]
+  },
+  {
+    "id": "point-6",
+    "number": "Point 6",
+    "mode": "POINT",
+    "operator": "University of Karachi",
+    "source": "KU Point Bus Guide (team doc) citing Hamariweb, 2 June 2025",
+    "lastChecked": "2025-06-02",
+    "fare": "to be confirmed (reported PKR 10 per ride, June 2025)",
+    "pickupWindow": "Pickup 7:15-7:45 AM to KU; return from 1:30 PM. Mon-Fri.",
+    "minutesBasis": "ESTIMATE: straight-line x1.3 at 18 km/h; replace with observed minutes",
+    "note": "Guide lists all 9 routes ending at Silver Jubilee Gate via NIPA.",
+    "stops": [
+      {
+        "stopId": "new-karachi-kala-school",
+        "order": 1,
+        "minutesFromPrevious": 0
+      },
+      {
+        "stopId": "2-minute-chowrangi",
+        "order": 2,
+        "minutesFromPrevious": null
+      },
+      {
+        "stopId": "nagan-chowrangi",
+        "order": 3,
+        "minutesFromPrevious": null
+      },
+      {
+        "stopId": "sohrab-goth",
+        "order": 4,
+        "minutesFromPrevious": null
+      },
+      {
+        "stopId": "gulshan-chowrangi",
+        "order": 5,
+        "minutesFromPrevious": 10
+      },
+      {
+        "stopId": "nipa",
+        "order": 6,
+        "minutesFromPrevious": 4
+      },
+      {
+        "stopId": "ku-silver-jubilee-gate",
+        "order": 7,
+        "minutesFromPrevious": 7
+      }
+    ]
+  },
+  {
+    "id": "point-7",
+    "number": "Point 7",
+    "mode": "POINT",
+    "operator": "University of Karachi",
+    "source": "KU Point Bus Guide (team doc) citing Hamariweb, 2 June 2025",
+    "lastChecked": "2025-06-02",
+    "fare": "to be confirmed (reported PKR 10 per ride, June 2025)",
+    "pickupWindow": "Pickup 7:15-7:45 AM to KU; return from 1:30 PM. Mon-Fri.",
+    "minutesBasis": "ESTIMATE: straight-line x1.3 at 18 km/h; replace with observed minutes",
+    "note": "Guide lists all 9 routes ending at Silver Jubilee Gate via NIPA.",
+    "stops": [
+      {
+        "stopId": "orangi-10",
+        "order": 1,
+        "minutesFromPrevious": 0
+      },
+      {
+        "stopId": "banaras",
+        "order": 2,
+        "minutesFromPrevious": null
+      },
+      {
+        "stopId": "abdullah-college",
+        "order": 3,
+        "minutesFromPrevious": null
+      },
+      {
+        "stopId": "board-office",
+        "order": 4,
+        "minutesFromPrevious": null
+      },
+      {
+        "stopId": "karimabad",
+        "order": 5,
+        "minutesFromPrevious": null
+      },
+      {
+        "stopId": "ayesha-manzil",
+        "order": 6,
+        "minutesFromPrevious": null
+      },
+      {
+        "stopId": "nipa",
+        "order": 7,
+        "minutesFromPrevious": null
+      },
+      {
+        "stopId": "ku-silver-jubilee-gate",
+        "order": 8,
+        "minutesFromPrevious": 7
+      }
+    ]
+  },
+  {
+    "id": "point-8",
+    "number": "Point 8",
+    "mode": "POINT",
+    "operator": "University of Karachi",
+    "source": "KU Point Bus Guide (team doc) citing Hamariweb, 2 June 2025",
+    "lastChecked": "2025-06-02",
+    "fare": "to be confirmed (reported PKR 10 per ride, June 2025)",
+    "pickupWindow": "Pickup 7:15-7:45 AM to KU; return from 1:30 PM. Mon-Fri.",
+    "minutesBasis": "ESTIMATE: straight-line x1.3 at 18 km/h; replace with observed minutes",
+    "note": "Guide lists all 9 routes ending at Silver Jubilee Gate via NIPA.",
+    "stops": [
+      {
+        "stopId": "bismillah-hotel-nazimabad",
+        "order": 1,
+        "minutesFromPrevious": 0
+      },
+      {
+        "stopId": "golimar-chowrangi",
+        "order": 2,
+        "minutesFromPrevious": null
+      },
+      {
+        "stopId": "liaquatabad-10",
+        "order": 3,
+        "minutesFromPrevious": null
+      },
+      {
+        "stopId": "hassan-square",
+        "order": 4,
+        "minutesFromPrevious": null
+      },
+      {
+        "stopId": "nipa",
+        "order": 5,
+        "minutesFromPrevious": 13
+      },
+      {
+        "stopId": "ku-silver-jubilee-gate",
+        "order": 6,
+        "minutesFromPrevious": 7
+      }
+    ]
+  },
+  {
+    "id": "point-9",
+    "number": "Point 9",
+    "mode": "POINT",
+    "operator": "University of Karachi",
+    "source": "KU Point Bus Guide (team doc) citing Hamariweb, 2 June 2025",
+    "lastChecked": "2025-06-02",
+    "fare": "to be confirmed (reported PKR 10 per ride, June 2025)",
+    "pickupWindow": "Pickup 7:15-7:45 AM to KU; return from 1:30 PM. Mon-Fri.",
+    "minutesBasis": "ESTIMATE: straight-line x1.3 at 18 km/h; replace with observed minutes",
+    "note": "Guide lists all 9 routes ending at Silver Jubilee Gate via NIPA.",
+    "stops": [
+      {
+        "stopId": "liaquatabad-dak-khana",
+        "order": 1,
+        "minutesFromPrevious": 0
+      },
+      {
+        "stopId": "gharibabad",
+        "order": 2,
+        "minutesFromPrevious": null
+      },
+      {
+        "stopId": "hassan-square",
+        "order": 3,
+        "minutesFromPrevious": null
+      },
+      {
+        "stopId": "gulshan-chowrangi",
+        "order": 4,
+        "minutesFromPrevious": 13
+      },
+      {
+        "stopId": "nipa",
+        "order": 5,
+        "minutesFromPrevious": 4
+      },
+      {
+        "stopId": "ku-silver-jubilee-gate",
+        "order": 6,
+        "minutesFromPrevious": 7
+      }
+    ]
+  },
+  {
+    "id": "ku-nipa-shuttle",
+    "number": "NIPA shuttle",
+    "mode": "POINT",
+    "operator": "University of Karachi",
+    "source": "KU Point Bus Guide (team doc) citing Hamariweb, 2 June 2025",
+    "lastChecked": "2025-06-02",
+    "fare": "to be confirmed (reported PKR 5, June 2025)",
+    "pickupWindow": "Departure times unverified",
+    "minutesBasis": "ESTIMATE: straight-line x1.3 at 18 km/h; replace with observed minutes",
+    "note": "NIPA-to-campus shuttle reported in June 2025; times unverified.",
+    "stops": [
+      {
+        "stopId": "nipa",
+        "order": 1,
+        "minutesFromPrevious": 0
+      },
+      {
+        "stopId": "ku-silver-jubilee-gate",
+        "order": 2,
+        "minutesFromPrevious": 7
+      }
+    ]
+  },
+  {
+    "id": "bus-d-10",
+    "number": "D-10",
+    "mode": "BUS",
+    "operator": null,
+    "source": "DAR Lab Karachi bus network (CC BY 4.0), Zenodo 10.5281/zenodo.13951512",
+    "lastChecked": "2024-10-18",
+    "fare": "about Rs 50-80 (team to confirm)",
+    "pickupWindow": null,
+    "minutesBasis": "ESTIMATE: straight-line x1.3 at 15 km/h; replace with observed minutes",
+    "note": null,
+    "stops": [
+      {
+        "stopId": "drive-in-cinema",
+        "order": 1,
+        "minutesFromPrevious": 0
+      },
+      {
+        "stopId": "jauhar-mor",
+        "order": 2,
+        "minutesFromPrevious": 5
+      },
+      {
+        "stopId": "nipa",
+        "order": 3,
+        "minutesFromPrevious": 10
+      },
+      {
+        "stopId": "gulshan-chowrangi",
+        "order": 4,
+        "minutesFromPrevious": 5
+      },
+      {
+        "stopId": "sohrab-goth",
+        "order": 5,
+        "minutesFromPrevious": 12
+      }
+    ]
+  },
+  {
+    "id": "bus-7-k",
+    "number": "7-K",
+    "mode": "BUS",
+    "operator": null,
+    "source": "DAR Lab Karachi bus network (CC BY 4.0), Zenodo 10.5281/zenodo.13951512",
+    "lastChecked": "2024-10-18",
+    "fare": "about Rs 50-80 (team to confirm)",
+    "pickupWindow": null,
+    "minutesBasis": "ESTIMATE: straight-line x1.3 at 15 km/h; replace with observed minutes",
+    "note": null,
+    "stops": [
+      {
+        "stopId": "pahalwan-goth",
+        "order": 1,
+        "minutesFromPrevious": 0
+      },
+      {
+        "stopId": "jauhar-chowrangi",
+        "order": 2,
+        "minutesFromPrevious": 16
+      },
+      {
+        "stopId": "nipa",
+        "order": 3,
+        "minutesFromPrevious": 9
+      },
+      {
+        "stopId": "gulshan-chowrangi",
+        "order": 4,
+        "minutesFromPrevious": 5
+      },
+      {
+        "stopId": "sohrab-goth",
+        "order": 5,
+        "minutesFromPrevious": 12
+      }
+    ]
+  },
+  {
+    "id": "bus-11-c",
+    "number": "11-C",
+    "mode": "BUS",
+    "operator": null,
+    "source": "DAR Lab Karachi bus network (CC BY 4.0), Zenodo 10.5281/zenodo.13951512",
+    "lastChecked": "2024-10-18",
+    "fare": "about Rs 50-80 (team to confirm)",
+    "pickupWindow": null,
+    "minutesBasis": "ESTIMATE: straight-line x1.3 at 15 km/h; replace with observed minutes",
+    "note": "DAR Lab stop 'university_road'/'Karachi_university' mapped to Silver Jubilee Gate; DAR Lab KU node coords are wrong (24.879, 67.048). Verify on a ride.",
+    "stops": [
+      {
+        "stopId": "urdu-college",
+        "order": 1,
+        "minutesFromPrevious": 0
+      },
+      {
+        "stopId": "nipa",
+        "order": 2,
+        "minutesFromPrevious": 4
+      },
+      {
+        "stopId": "safari-park",
+        "order": 3,
+        "minutesFromPrevious": 8
+      },
+      {
+        "stopId": "ku-silver-jubilee-gate",
+        "order": 4,
+        "minutesFromPrevious": 4
+      }
+    ]
+  },
+  {
+    "id": "bus-g-21",
+    "number": "G-21",
+    "mode": "BUS",
+    "operator": null,
+    "source": "DAR Lab Karachi bus network (CC BY 4.0), Zenodo 10.5281/zenodo.13951512",
+    "lastChecked": "2024-10-18",
+    "fare": "about Rs 50-80 (team to confirm)",
+    "pickupWindow": null,
+    "minutesBasis": "ESTIMATE: straight-line x1.3 at 15 km/h; replace with observed minutes",
+    "note": "DAR Lab stop 'university_road'/'Karachi_university' mapped to Silver Jubilee Gate; DAR Lab KU node coords are wrong (24.879, 67.048). Verify on a ride.",
+    "stops": [
+      {
+        "stopId": "pahalwan-goth",
+        "order": 1,
+        "minutesFromPrevious": 0
+      },
+      {
+        "stopId": "safari-park",
+        "order": 2,
+        "minutesFromPrevious": 16
+      },
+      {
+        "stopId": "ku-silver-jubilee-gate",
+        "order": 3,
+        "minutesFromPrevious": 4
+      },
+      {
+        "stopId": "nipa",
+        "order": 4,
+        "minutesFromPrevious": 9
+      },
+      {
+        "stopId": "hassan-square",
+        "order": 5,
+        "minutesFromPrevious": 15
+      }
+    ]
+  },
+  {
+    "id": "bus-g-25",
+    "number": "G-25",
+    "mode": "BUS",
+    "operator": null,
+    "source": "DAR Lab Karachi bus network (CC BY 4.0), Zenodo 10.5281/zenodo.13951512",
+    "lastChecked": "2024-10-18",
+    "fare": "about Rs 50-80 (team to confirm)",
+    "pickupWindow": null,
+    "minutesBasis": "ESTIMATE: straight-line x1.3 at 15 km/h; replace with observed minutes",
+    "note": null,
+    "stops": [
+      {
+        "stopId": "gulistan-e-jauhar",
+        "order": 1,
+        "minutesFromPrevious": 0
+      },
+      {
+        "stopId": "jauhar-square",
+        "order": 2,
+        "minutesFromPrevious": 21
+      },
+      {
+        "stopId": "drive-in-cinema",
+        "order": 3,
+        "minutesFromPrevious": 9
+      },
+      {
+        "stopId": "nipa",
+        "order": 4,
+        "minutesFromPrevious": 12
+      }
+    ]
+  },
+  {
+    "id": "bus-safari-coach",
+    "number": "Safari Coach",
+    "mode": "BUS",
+    "operator": null,
+    "source": "DAR Lab Karachi bus network (CC BY 4.0), Zenodo 10.5281/zenodo.13951512",
+    "lastChecked": "2024-10-18",
+    "fare": "about Rs 50-80 (team to confirm)",
+    "pickupWindow": null,
+    "minutesBasis": "ESTIMATE: straight-line x1.3 at 15 km/h; replace with observed minutes",
+    "note": "DAR Lab stop 'university_road'/'Karachi_university' mapped to Silver Jubilee Gate; DAR Lab KU node coords are wrong (24.879, 67.048). Verify on a ride.",
+    "stops": [
+      {
+        "stopId": "gulistan-e-jauhar",
+        "order": 1,
+        "minutesFromPrevious": 0
+      },
+      {
+        "stopId": "ku-silver-jubilee-gate",
+        "order": 2,
+        "minutesFromPrevious": 25
+      },
+      {
+        "stopId": "nipa",
+        "order": 3,
+        "minutesFromPrevious": 9
+      },
+      {
+        "stopId": "hassan-square",
+        "order": 4,
+        "minutesFromPrevious": 15
+      }
+    ]
+  },
+  {
+    "id": "bus-gulistan-coach",
+    "number": "Gulistan Coach",
+    "mode": "BUS",
+    "operator": null,
+    "source": "DAR Lab Karachi bus network (CC BY 4.0), Zenodo 10.5281/zenodo.13951512",
+    "lastChecked": "2024-10-18",
+    "fare": "about Rs 50-80 (team to confirm)",
+    "pickupWindow": null,
+    "minutesBasis": "ESTIMATE: straight-line x1.3 at 15 km/h; replace with observed minutes",
+    "note": null,
+    "stops": [
+      {
+        "stopId": "gulistan-e-jauhar",
+        "order": 1,
+        "minutesFromPrevious": 0
+      },
+      {
+        "stopId": "jauhar-square",
+        "order": 2,
+        "minutesFromPrevious": 21
+      },
+      {
+        "stopId": "rashid-minhas-road",
+        "order": 3,
+        "minutesFromPrevious": 26
+      },
+      {
+        "stopId": "nipa",
+        "order": 4,
+        "minutesFromPrevious": 13
+      },
+      {
+        "stopId": "hassan-square",
+        "order": 5,
+        "minutesFromPrevious": 15
+      }
+    ]
+  },
+  {
+    "id": "bus-45-a",
+    "number": "45-A",
+    "mode": "BUS",
+    "operator": null,
+    "source": "DAR Lab Karachi bus network (CC BY 4.0), Zenodo 10.5281/zenodo.13951512",
+    "lastChecked": "2024-10-18",
+    "fare": "about Rs 50-80 (team to confirm)",
+    "pickupWindow": null,
+    "minutesBasis": "ESTIMATE: straight-line x1.3 at 15 km/h; replace with observed minutes",
+    "note": null,
+    "stops": [
+      {
+        "stopId": "drive-in-cinema",
+        "order": 1,
+        "minutesFromPrevious": 0
+      },
+      {
+        "stopId": "nipa",
+        "order": 2,
+        "minutesFromPrevious": 12
+      },
+      {
+        "stopId": "hassan-square",
+        "order": 3,
+        "minutesFromPrevious": 15
+      },
+      {
+        "stopId": "nazimabad",
+        "order": 4,
+        "minutesFromPrevious": 23
+      },
+      {
+        "stopId": "nazimabad-petrol-pump",
+        "order": 5,
+        "minutesFromPrevious": 3
+      }
+    ]
+  },
+  {
+    "id": "bus-g-10",
+    "number": "G-10",
+    "mode": "BUS",
+    "operator": null,
+    "source": "DAR Lab Karachi bus network (CC BY 4.0), Zenodo 10.5281/zenodo.13951512",
+    "lastChecked": "2024-10-18",
+    "fare": "about Rs 50-80 (team to confirm)",
+    "pickupWindow": null,
+    "minutesBasis": "ESTIMATE: straight-line x1.3 at 15 km/h; replace with observed minutes",
+    "note": null,
+    "stops": [
+      {
+        "stopId": "nazimabad-petrol-pump",
+        "order": 1,
+        "minutesFromPrevious": 0
+      },
+      {
+        "stopId": "nazimabad",
+        "order": 2,
+        "minutesFromPrevious": 3
+      }
+    ]
+  },
+  {
+    "id": "bus-7-h",
+    "number": "7-H",
+    "mode": "BUS",
+    "operator": null,
+    "source": "DAR Lab Karachi bus network (CC BY 4.0), Zenodo 10.5281/zenodo.13951512",
+    "lastChecked": "2024-10-18",
+    "fare": "about Rs 50-80 (team to confirm)",
+    "pickupWindow": null,
+    "minutesBasis": "ESTIMATE: straight-line x1.3 at 15 km/h; replace with observed minutes",
+    "note": "DAR Lab stop 'university_road'/'Karachi_university' mapped to Silver Jubilee Gate; DAR Lab KU node coords are wrong (24.879, 67.048). Verify on a ride.",
+    "stops": [
+      {
+        "stopId": "civic-centre",
+        "order": 1,
+        "minutesFromPrevious": 0
+      },
+      {
+        "stopId": "nipa",
+        "order": 2,
+        "minutesFromPrevious": 16
+      },
+      {
+        "stopId": "ku-silver-jubilee-gate",
+        "order": 3,
+        "minutesFromPrevious": 9
+      }
+    ]
+  }
+]

@@ -1,0 +1,522 @@
+[
+  {
+    "id": "ku-silver-jubilee-gate",
+    "name": "KU Silver Jubilee Gate",
+    "lat": 24.927,
+    "lng": 67.1101,
+    "type": "GATE",
+    "department": false,
+    "coordSource": "approx: DAR Lab node university_road; verify on campus",
+    "verified": false
+  },
+  {
+    "id": "ku-maskan-gate",
+    "name": "KU Maskan Gate",
+    "lat": null,
+    "lng": null,
+    "type": "GATE",
+    "department": false,
+    "coordSource": "PENDING team survey",
+    "verified": false
+  },
+  {
+    "id": "ku-point-terminal",
+    "name": "KU Point Terminal",
+    "lat": null,
+    "lng": null,
+    "type": "POINT_STOP",
+    "department": false,
+    "coordSource": "PENDING team survey (OSM 'Point Terminal')",
+    "verified": false
+  },
+  {
+    "id": "dept-ubit",
+    "name": "UBIT (Computer Science)",
+    "lat": null,
+    "lng": null,
+    "type": "DEPARTMENT",
+    "department": true,
+    "coordSource": "PENDING team survey",
+    "verified": false
+  },
+  {
+    "id": "dept-pharmacy",
+    "name": "Faculty of Pharmacy",
+    "lat": null,
+    "lng": null,
+    "type": "DEPARTMENT",
+    "department": true,
+    "coordSource": "PENDING team survey",
+    "verified": false
+  },
+  {
+    "id": "dept-mass-comm",
+    "name": "Department of Mass Communication",
+    "lat": null,
+    "lng": null,
+    "type": "DEPARTMENT",
+    "department": true,
+    "coordSource": "PENDING team survey",
+    "verified": false
+  },
+  {
+    "id": "dept-business-admin",
+    "name": "Department of Business Administration",
+    "lat": null,
+    "lng": null,
+    "type": "DEPARTMENT",
+    "department": true,
+    "coordSource": "PENDING team survey",
+    "verified": false
+  },
+  {
+    "id": "dept-applied-physics",
+    "name": "Department of Applied Physics",
+    "lat": null,
+    "lng": null,
+    "type": "DEPARTMENT",
+    "department": true,
+    "coordSource": "PENDING team survey",
+    "verified": false
+  },
+  {
+    "id": "nipa",
+    "name": "NIPA Chowrangi",
+    "lat": 24.917822,
+    "lng": 67.0971368,
+    "type": "BUS_STOP",
+    "department": false,
+    "coordSource": "DAR Lab Karachi bus network (CC BY 4.0), Zenodo 10.5281/zenodo.13951512",
+    "verified": true
+  },
+  {
+    "id": "gulshan-chowrangi",
+    "name": "Gulshan Chowrangi",
+    "lat": 24.9246131,
+    "lng": 67.0912849,
+    "type": "BUS_STOP",
+    "department": false,
+    "coordSource": "DAR Lab Karachi bus network (CC BY 4.0), Zenodo 10.5281/zenodo.13951512",
+    "verified": true
+  },
+  {
+    "id": "hassan-square",
+    "name": "Hassan Square",
+    "lat": 24.9015402,
+    "lng": 67.0738387,
+    "type": "BUS_STOP",
+    "department": false,
+    "coordSource": "DAR Lab Karachi bus network (CC BY 4.0), Zenodo 10.5281/zenodo.13951512",
+    "verified": true
+  },
+  {
+    "id": "sohrab-goth",
+    "name": "Sohrab Goth",
+    "lat": 24.9436845,
+    "lng": 67.0843456,
+    "type": "BUS_STOP",
+    "department": false,
+    "coordSource": "DAR Lab Karachi bus network (CC BY 4.0), Zenodo 10.5281/zenodo.13951512",
+    "verified": true
+  },
+  {
+    "id": "urdu-college",
+    "name": "Urdu College",
+    "lat": 24.9130813,
+    "lng": 67.0912676,
+    "type": "BUS_STOP",
+    "department": false,
+    "coordSource": "DAR Lab Karachi bus network (CC BY 4.0), Zenodo 10.5281/zenodo.13951512",
+    "verified": true
+  },
+  {
+    "id": "safari-park",
+    "name": "Safari Park",
+    "lat": 24.92050075,
+    "lng": 67.11144638,
+    "type": "BUS_STOP",
+    "department": false,
+    "coordSource": "DAR Lab Karachi bus network (CC BY 4.0), Zenodo 10.5281/zenodo.13951512",
+    "verified": true
+  },
+  {
+    "id": "jauhar-mor",
+    "name": "Jauhar Mor",
+    "lat": 24.9100772,
+    "lng": 67.1144009,
+    "type": "BUS_STOP",
+    "department": false,
+    "coordSource": "DAR Lab Karachi bus network (CC BY 4.0), Zenodo 10.5281/zenodo.13951512",
+    "verified": true
+  },
+  {
+    "id": "jauhar-chowrangi",
+    "name": "Jauhar Chowrangi",
+    "lat": 24.9240802,
+    "lng": 67.1138217,
+    "type": "BUS_STOP",
+    "department": false,
+    "coordSource": "DAR Lab Karachi bus network (CC BY 4.0), Zenodo 10.5281/zenodo.13951512",
+    "verified": true
+  },
+  {
+    "id": "jauhar-square",
+    "name": "Jauhar Square",
+    "lat": 24.91012264,
+    "lng": 67.12504037,
+    "type": "BUS_STOP",
+    "department": false,
+    "coordSource": "DAR Lab Karachi bus network (CC BY 4.0), Zenodo 10.5281/zenodo.13951512",
+    "verified": true
+  },
+  {
+    "id": "drive-in-cinema",
+    "name": "Drive-in Cinema",
+    "lat": 24.90125318,
+    "lng": 67.11141068,
+    "type": "BUS_STOP",
+    "department": false,
+    "coordSource": "DAR Lab Karachi bus network (CC BY 4.0), Zenodo 10.5281/zenodo.13951512",
+    "verified": true
+  },
+  {
+    "id": "gulistan-e-jauhar",
+    "name": "Gulistan-e-Jauhar (bus stop)",
+    "lat": 24.9311811,
+    "lng": 67.1570819,
+    "type": "BUS_STOP",
+    "department": false,
+    "coordSource": "DAR Lab Karachi bus network (CC BY 4.0), Zenodo 10.5281/zenodo.13951512",
+    "verified": true
+  },
+  {
+    "id": "pahalwan-goth",
+    "name": "Pahalwan Goth",
+    "lat": 24.9076695,
+    "lng": 67.13925488,
+    "type": "BUS_STOP",
+    "department": false,
+    "coordSource": "DAR Lab Karachi bus network (CC BY 4.0), Zenodo 10.5281/zenodo.13951512",
+    "verified": true
+  },
+  {
+    "id": "nazimabad",
+    "name": "Nazimabad",
+    "lat": 24.905865,
+    "lng": 67.0307183,
+    "type": "BUS_STOP",
+    "department": false,
+    "coordSource": "DAR Lab Karachi bus network (CC BY 4.0), Zenodo 10.5281/zenodo.13951512",
+    "verified": true
+  },
+  {
+    "id": "nazimabad-petrol-pump",
+    "name": "Nazimabad Petrol Pump",
+    "lat": 24.91049797,
+    "lng": 67.0317775,
+    "type": "BUS_STOP",
+    "department": false,
+    "coordSource": "DAR Lab Karachi bus network (CC BY 4.0), Zenodo 10.5281/zenodo.13951512",
+    "verified": true
+  },
+  {
+    "id": "civic-centre",
+    "name": "Civic Centre",
+    "lat": 24.90068052,
+    "lng": 67.07315729,
+    "type": "BUS_STOP",
+    "department": false,
+    "coordSource": "DAR Lab Karachi bus network (CC BY 4.0), Zenodo 10.5281/zenodo.13951512",
+    "verified": true
+  },
+  {
+    "id": "rashid-minhas-road",
+    "name": "Rashid Minhas Road",
+    "lat": 24.9380391,
+    "lng": 67.085045,
+    "type": "BUS_STOP",
+    "department": false,
+    "coordSource": "DAR Lab Karachi bus network (CC BY 4.0), Zenodo 10.5281/zenodo.13951512",
+    "verified": true
+  },
+  {
+    "id": "korangi-crossing",
+    "name": "Korangi Crossing",
+    "lat": 24.81718886,
+    "lng": 67.10777973,
+    "type": "POINT_STOP",
+    "department": false,
+    "coordSource": "DAR Lab Karachi bus network (CC BY 4.0), Zenodo 10.5281/zenodo.13951512",
+    "verified": true
+  },
+  {
+    "id": "korangi-5",
+    "name": "Korangi No. 5",
+    "lat": 24.8344317,
+    "lng": 67.0726736,
+    "type": "POINT_STOP",
+    "department": false,
+    "coordSource": "DAR Lab Karachi bus network (CC BY 4.0), Zenodo 10.5281/zenodo.13951512 (node shares coords with other Korangi nodes; verify)",
+    "verified": false
+  },
+  {
+    "id": "shah-faisal-colony",
+    "name": "Shah Faisal Colony",
+    "lat": null,
+    "lng": null,
+    "type": "POINT_STOP",
+    "department": false,
+    "coordSource": "PENDING team survey (not in DAR Lab nodes)",
+    "verified": false
+  },
+  {
+    "id": "drigh-road",
+    "name": "Drigh Road",
+    "lat": null,
+    "lng": null,
+    "type": "POINT_STOP",
+    "department": false,
+    "coordSource": "PENDING team survey (not in DAR Lab nodes)",
+    "verified": false
+  },
+  {
+    "id": "shahrah-e-faisal",
+    "name": "Shahrah-e-Faisal",
+    "lat": null,
+    "lng": null,
+    "type": "POINT_STOP",
+    "department": false,
+    "coordSource": "PENDING team survey (not in DAR Lab nodes)",
+    "verified": false
+  },
+  {
+    "id": "landhi-babar-market",
+    "name": "Landhi Babar Market",
+    "lat": null,
+    "lng": null,
+    "type": "POINT_STOP",
+    "department": false,
+    "coordSource": "PENDING team survey (not in DAR Lab nodes)",
+    "verified": false
+  },
+  {
+    "id": "quaidabad",
+    "name": "Quaidabad",
+    "lat": null,
+    "lng": null,
+    "type": "POINT_STOP",
+    "department": false,
+    "coordSource": "PENDING team survey (not in DAR Lab nodes)",
+    "verified": false
+  },
+  {
+    "id": "malir-jinnah-square",
+    "name": "Malir Jinnah Square",
+    "lat": null,
+    "lng": null,
+    "type": "POINT_STOP",
+    "department": false,
+    "coordSource": "PENDING team survey (not in DAR Lab nodes)",
+    "verified": false
+  },
+  {
+    "id": "saudabad",
+    "name": "Saudabad",
+    "lat": null,
+    "lng": null,
+    "type": "POINT_STOP",
+    "department": false,
+    "coordSource": "PENDING team survey (not in DAR Lab nodes)",
+    "verified": false
+  },
+  {
+    "id": "malir-halt",
+    "name": "Malir Halt",
+    "lat": null,
+    "lng": null,
+    "type": "POINT_STOP",
+    "department": false,
+    "coordSource": "PENDING team survey (not in DAR Lab nodes)",
+    "verified": false
+  },
+  {
+    "id": "malir-tunki",
+    "name": "Malir Tunki",
+    "lat": null,
+    "lng": null,
+    "type": "POINT_STOP",
+    "department": false,
+    "coordSource": "PENDING team survey (not in DAR Lab nodes)",
+    "verified": false
+  },
+  {
+    "id": "shah-faisal-mcb",
+    "name": "Shah Faisal Colony (MCB)",
+    "lat": null,
+    "lng": null,
+    "type": "POINT_STOP",
+    "department": false,
+    "coordSource": "PENDING team survey (not in DAR Lab nodes)",
+    "verified": false
+  },
+  {
+    "id": "shama-centre",
+    "name": "Shama Centre",
+    "lat": null,
+    "lng": null,
+    "type": "POINT_STOP",
+    "department": false,
+    "coordSource": "PENDING team survey (not in DAR Lab nodes)",
+    "verified": false
+  },
+  {
+    "id": "drigh-road-station",
+    "name": "Drigh Road Station",
+    "lat": null,
+    "lng": null,
+    "type": "POINT_STOP",
+    "department": false,
+    "coordSource": "PENDING team survey (not in DAR Lab nodes)",
+    "verified": false
+  },
+  {
+    "id": "new-karachi-kala-school",
+    "name": "New Karachi Kala School",
+    "lat": null,
+    "lng": null,
+    "type": "POINT_STOP",
+    "department": false,
+    "coordSource": "PENDING team survey (not in DAR Lab nodes)",
+    "verified": false
+  },
+  {
+    "id": "2-minute-chowrangi",
+    "name": "2-Minute Chowrangi",
+    "lat": null,
+    "lng": null,
+    "type": "POINT_STOP",
+    "department": false,
+    "coordSource": "PENDING team survey (not in DAR Lab nodes)",
+    "verified": false
+  },
+  {
+    "id": "nagan-chowrangi",
+    "name": "Nagan Chowrangi",
+    "lat": null,
+    "lng": null,
+    "type": "POINT_STOP",
+    "department": false,
+    "coordSource": "PENDING team survey (not in DAR Lab nodes)",
+    "verified": false
+  },
+  {
+    "id": "orangi-10",
+    "name": "Orangi Town No. 10",
+    "lat": null,
+    "lng": null,
+    "type": "POINT_STOP",
+    "department": false,
+    "coordSource": "PENDING team survey (not in DAR Lab nodes)",
+    "verified": false
+  },
+  {
+    "id": "banaras",
+    "name": "Banaras",
+    "lat": null,
+    "lng": null,
+    "type": "POINT_STOP",
+    "department": false,
+    "coordSource": "PENDING team survey (not in DAR Lab nodes)",
+    "verified": false
+  },
+  {
+    "id": "abdullah-college",
+    "name": "Abdullah College",
+    "lat": null,
+    "lng": null,
+    "type": "POINT_STOP",
+    "department": false,
+    "coordSource": "PENDING team survey (not in DAR Lab nodes)",
+    "verified": false
+  },
+  {
+    "id": "board-office",
+    "name": "Board Office",
+    "lat": null,
+    "lng": null,
+    "type": "POINT_STOP",
+    "department": false,
+    "coordSource": "PENDING team survey (not in DAR Lab nodes)",
+    "verified": false
+  },
+  {
+    "id": "karimabad",
+    "name": "Karimabad",
+    "lat": null,
+    "lng": null,
+    "type": "POINT_STOP",
+    "department": false,
+    "coordSource": "PENDING team survey (not in DAR Lab nodes)",
+    "verified": false
+  },
+  {
+    "id": "ayesha-manzil",
+    "name": "Ayesha Manzil",
+    "lat": null,
+    "lng": null,
+    "type": "POINT_STOP",
+    "department": false,
+    "coordSource": "PENDING team survey (not in DAR Lab nodes)",
+    "verified": false
+  },
+  {
+    "id": "bismillah-hotel-nazimabad",
+    "name": "Bismillah Hotel, Nazimabad",
+    "lat": null,
+    "lng": null,
+    "type": "POINT_STOP",
+    "department": false,
+    "coordSource": "PENDING team survey (not in DAR Lab nodes)",
+    "verified": false
+  },
+  {
+    "id": "golimar-chowrangi",
+    "name": "Golimar Chowrangi",
+    "lat": null,
+    "lng": null,
+    "type": "POINT_STOP",
+    "department": false,
+    "coordSource": "PENDING team survey (not in DAR Lab nodes)",
+    "verified": false
+  },
+  {
+    "id": "liaquatabad-10",
+    "name": "Liaquatabad No. 10",
+    "lat": null,
+    "lng": null,
+    "type": "POINT_STOP",
+    "department": false,
+    "coordSource": "PENDING team survey (not in DAR Lab nodes)",
+    "verified": false
+  },
+  {
+    "id": "liaquatabad-dak-khana",
+    "name": "Liaquatabad Dak Khana",
+    "lat": null,
+    "lng": null,
+    "type": "POINT_STOP",
+    "department": false,
+    "coordSource": "PENDING team survey (not in DAR Lab nodes)",
+    "verified": false
+  },
+  {
+    "id": "gharibabad",
+    "name": "Gharibabad",
+    "lat": null,
+    "lng": null,
+    "type": "POINT_STOP",
+    "department": false,
+    "coordSource": "PENDING team survey (not in DAR Lab nodes)",
+    "verified": false
+  }
+]

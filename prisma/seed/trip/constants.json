@@ -1,0 +1,9 @@
+{
+  "vehicleChangePenaltyMin": 5,
+  "walkingMetresPerMin": 80,
+  "maxWalkEdgeM": 500,
+  "maxAccessWalkM": 1500,
+  "maxOptions": 3,
+  "staleIfLastCheckedOnOrBefore": "2024-12",
+  "source": "Q-09 defaults; maxAccessWalkM is new (Recommendation); trip owner to confirm"
+}

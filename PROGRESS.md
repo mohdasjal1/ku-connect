@@ -42,7 +42,7 @@ Parallel-safe editing: each developer edits **only their own task rows** and add
 | T-07 | People: batchmates and Discover | IN REVIEW | Lead dev | `feat/T-08-messaging-api` (with T-08, T-04, T-09) | 2026-12-19 local: lint ✓, typecheck ✓, unit/component 268 ✓, build ✓, `test:api` 47 ✓ (9 people: AC14 both ways, AC16 fields), e2e 34 ✓ (request sent from Discover, axe on S07/S13) (D-215) |
 | T-08 | Messaging API | IN REVIEW | Lead dev | `feat/T-08-messaging-api` | 2026-12-19 local: lint ✓, typecheck ✓, unit 222 ✓ (34 messaging rules), build ✓, `test:api` 38 ✓ (17 messaging: AC10, AC11, AC13, AC14, AC15, BR-005, BR-007, Realtime < 3 s), `test:db` 17 ✓, e2e 18 ✓; no test users left |
 | T-09 | Messaging UI and Realtime chat | IN REVIEW | Lead dev | `feat/T-08-messaging-api` (with T-08, T-09) | 2026-12-19 local: lint ✓, typecheck ✓, unit/component 257 ✓, build ✓, e2e 32 ✓ (phone + desktop, axe on landing/404/More/chat), `test:api` 38 ✓, `test:db` 17 ✓; two-browser e2e AC10–AC14, AC12 5–920 ms after the message is stored (D-214) |
-| T-10 | Trip planner data research and seed | NOT STARTED | — | — | — |
+| T-10 | Trip planner data research and seed | IN PROGRESS (campus survey pending) | Trip owner | `feat/T-10-trip-data` (local) | 2026-12-19 local: seed data, `prisma/seed/trip.ts`, validation test (`tests/unit/trip-seed-data.test.ts`); campus coordinates and gate walks pending survey (D-216) |
 | T-11 | Trip planner engine API | NOT STARTED | — | — | — |
 | T-12 | Trip planner UI, map and saved home | NOT STARTED | — | — | — |
 | T-13 | Home dashboard | NOT STARTED | — | — | — |

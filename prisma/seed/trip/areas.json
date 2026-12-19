@@ -1,0 +1,44 @@
+[
+  {
+    "id": "area-gulshan-iqbal",
+    "name": "Gulshan-e-Iqbal",
+    "aliases": [
+      "Gulshan",
+      "Gulshan Block 13",
+      "Gulshan Blk 13",
+      "Gulshan Chowrangi"
+    ],
+    "centreLat": 24.9246131,
+    "centreLng": 67.0912849,
+    "radiusM": 2500,
+    "centreSource": "DAR Lab node gulshan_chowrangi"
+  },
+  {
+    "id": "area-gulistan-e-jauhar",
+    "name": "Gulistan-e-Jauhar",
+    "aliases": [
+      "Jauhar",
+      "Johar",
+      "Gulistan-e-Johar",
+      "Jauhar Chowrangi",
+      "Jauhar Mor"
+    ],
+    "centreLat": 24.9175,
+    "centreLng": 67.13,
+    "radiusM": 3000,
+    "centreSource": "midpoint of DAR Lab Jauhar nodes; verify"
+  },
+  {
+    "id": "area-nazimabad",
+    "name": "Nazimabad",
+    "aliases": [
+      "Nazimabad No. 2",
+      "Nazimabad Chowrangi",
+      "Petrol Pump"
+    ],
+    "centreLat": 24.905865,
+    "centreLng": 67.0307183,
+    "radiusM": 2500,
+    "centreSource": "DAR Lab node nazimabad"
+  }
+]

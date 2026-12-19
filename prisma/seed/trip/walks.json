@@ -1,0 +1,79 @@
+[
+  {
+    "fromStopId": "ku-silver-jubilee-gate",
+    "toStopId": "dept-ubit",
+    "minutes": 18,
+    "source": "KU Connect spec example (about 18 min, 2026-12-17); team to time on foot",
+    "lastChecked": "2026-12-17"
+  },
+  {
+    "fromStopId": "ku-silver-jubilee-gate",
+    "toStopId": "dept-pharmacy",
+    "minutes": null,
+    "source": "PENDING team survey",
+    "lastChecked": null
+  },
+  {
+    "fromStopId": "ku-silver-jubilee-gate",
+    "toStopId": "dept-mass-comm",
+    "minutes": null,
+    "source": "PENDING team survey",
+    "lastChecked": null
+  },
+  {
+    "fromStopId": "ku-silver-jubilee-gate",
+    "toStopId": "dept-business-admin",
+    "minutes": null,
+    "source": "PENDING team survey",
+    "lastChecked": null
+  },
+  {
+    "fromStopId": "ku-silver-jubilee-gate",
+    "toStopId": "dept-applied-physics",
+    "minutes": null,
+    "source": "PENDING team survey",
+    "lastChecked": null
+  },
+  {
+    "fromStopId": "ku-maskan-gate",
+    "toStopId": "dept-ubit",
+    "minutes": null,
+    "source": "PENDING team survey",
+    "lastChecked": null
+  },
+  {
+    "fromStopId": "ku-maskan-gate",
+    "toStopId": "dept-pharmacy",
+    "minutes": null,
+    "source": "PENDING team survey",
+    "lastChecked": null
+  },
+  {
+    "fromStopId": "ku-maskan-gate",
+    "toStopId": "dept-mass-comm",
+    "minutes": null,
+    "source": "PENDING team survey",
+    "lastChecked": null
+  },
+  {
+    "fromStopId": "ku-maskan-gate",
+    "toStopId": "dept-business-admin",
+    "minutes": null,
+    "source": "PENDING team survey",
+    "lastChecked": null
+  },
+  {
+    "fromStopId": "ku-maskan-gate",
+    "toStopId": "dept-applied-physics",
+    "minutes": null,
+    "source": "PENDING team survey",
+    "lastChecked": null
+  },
+  {
+    "fromStopId": "ku-point-terminal",
+    "toStopId": "ku-silver-jubilee-gate",
+    "minutes": null,
+    "source": "PENDING team survey",
+    "lastChecked": null
+  }
+]
