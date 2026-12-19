@@ -240,34 +240,35 @@ export function AppShell({ children, variant = "student" }: { children: ReactNod
         Skip to content
       </a>
 
-      <aside className="kc-sidebar kc-app-side">
-        <div className="kc-side-top">
+      <div className="kc-side-wrap">
+        <aside className="kc-sidebar kc-app-side">
           <Link href={admin ? "/admin/users" : "/home"} className="kc-wordmark kc-side-mark">
             KU<span>Connect</span>
           </Link>
-          <button
-            type="button"
-            className="kc-side-toggle"
-            onClick={toggleCollapsed}
-            aria-expanded={!collapsed}
-            aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-            title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-          >
-            <Icon name={collapsed ? "chevron" : "back"} size={18} />
-          </button>
-        </div>
-        <WithPath>{(p) => <SideNav pathname={p} admin={admin} />}</WithPath>
-        {admin ? (
-          <div className="kc-side-foot">
-            <p className="kc-meta">Signed in as Admin</p>
-            <button type="button" className="kc-btn kc-btn-sm" onClick={logOut}>
-              Log out
-            </button>
-          </div>
-        ) : (
-          <p className="kc-side-foot kc-meta">Not an official University of Karachi service.</p>
-        )}
-      </aside>
+          <WithPath>{(p) => <SideNav pathname={p} admin={admin} />}</WithPath>
+          {admin ? (
+            <div className="kc-side-foot">
+              <p className="kc-meta">Signed in as Admin</p>
+              <button type="button" className="kc-btn kc-btn-sm" onClick={logOut}>
+                Log out
+              </button>
+            </div>
+          ) : (
+            <p className="kc-side-foot kc-meta">Not an official University of Karachi service.</p>
+          )}
+        </aside>
+        {/* On the sidebar's edge line, outside the scrolling aside so it is never clipped (D-217). */}
+        <button
+          type="button"
+          className="kc-side-toggle"
+          onClick={toggleCollapsed}
+          aria-expanded={!collapsed}
+          aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+          title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+        >
+          <Icon name={collapsed ? "chevron" : "back"} size={16} strokeWidth={2.25} />
+        </button>
+      </div>
 
       <div className="kc-app-body">
         <header className="kc-topbar kc-app-top">
