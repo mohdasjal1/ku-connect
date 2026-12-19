@@ -23,7 +23,9 @@ export type ErrorCode =
   | "ALREADY_CHAT"
   | "NOT_ACCEPTED"
   | "BLOCKED"
-  | "CLOSED";
+  | "CLOSED"
+  // Trip planner (T-11, API_CONTRACTS §5): an areaId that is not a seeded area; the UI asks for a pin.
+  | "AREA_NOT_RECOGNIZED";
 
 export class ApiError extends Error {
   constructor(
