@@ -2,6 +2,12 @@
 
 All notable changes to this project and its documentation. Newest first. Format: date, area, change, reference (task / decision / PR).
 
+## 2026-12-20 — T-11 Trip planner engine API (in progress, local)
+
+- Engine (`src/features/trip/engine.ts`): Dijkstra over stops and rides with a 5 min change penalty, up to 3 options ranked by total time then fewer changes, same-ride options merged, fares, stale flag, pickup window per direction, not covered + gate walk, "Walking directions coming soon" (D-218, Proposed).
+- API: `GET /api/trip/areas`, `GET /api/trip/destinations`, `POST /api/trip/plan` (visitors allowed), `GET/PUT/DELETE /api/trip/saved` (owner only, BR-018). Graph cached per server instance.
+- Tests: 19 engine tests on a fixture graph, 6 on the T-10 seed data (under 500 ms per plan). API tests for AC18–AC21 written, not run yet.
+
 ## 2026-12-19 — T-10 Trip planner data (in review, not field-verified)
 
 - Trip seed data for Gulshan-e-Iqbal, Gulistan-e-Jauhar and Nazimabad: 9 KU point routes, the NIPA shuttle and 10 DAR Lab buses (`prisma/seed/trip/*.json`, generator `generate_seed.py`). Loader `prisma/seed/trip.ts`, run from `prisma/seed.ts`; it invents no values and lists what it skips (D-216).

@@ -37,6 +37,10 @@ Template when confirming: `| Method Path | Confirmed in commit/PR | Tests | Note
 | `GET /api/people` | T-07, branch `feat/T-08-messaging-api` (PR pending) | `tests/api/people.test.ts`, `src/features/people/schemas.test.ts` | Filters `q`, `departmentId`, **`year`** (intake year, instead of `batchId`: the Batch filter offers years, and `/api/structure` has no batch ids, D-215). Response `{ items: Person[], total, nextCursor }` (**added** `total`, for "86 students in Pharmacy"). Never includes the viewer. A to Z. `400` for a bad filter. |
 | `GET /api/batch/members` | T-07 (PR pending) | same | Response adds `total`, `nextCursor` and **`batch`** `{ id, label, code, intakeYear, programName, departmentName, departmentShortName, memberCount }` for the S07 header. Includes the viewer (`relation: "self"`). `?q` searches within the batch. |
 | `GET /api/people/{id}` | T-07 (PR pending) | same | As proposed; yourself returns `relation: "self"`. |
+| `GET /api/trip/areas?q=` | T-11, branch `feat/T-11-trip-engine` (not pushed) | `tests/api/trip.test.ts` (written, not run) | As proposed. `q` matches name or alias, case ignored; empty `q` lists all. |
+| `GET /api/trip/destinations` | T-11 (not pushed) | same | As proposed. `hasWalkingData` = the department has a stop with a `Walk` row. |
+| `POST /api/trip/plan` | T-11 (not pushed) | same, `src/features/trip/engine.test.ts`, `tests/unit/trip-engine-seed.test.ts` | **Proposed additions:** response `hasWalkingData: boolean` and `notice?: "We don't cover this area yet" | "Walking directions coming soon"`; `Leg.note?` (e.g. "Direction assumed, not verified (Q-37)"). `routeNumber` can name two routes ("Point 6 or Point 9"). `pickupWindow` is per direction ("Pickup 7:15-7:45 AM to KU, Mon-Fri" / "Return from 1:30 PM, Mon-Fri"). Errors: `422 AREA_NOT_RECOGNIZED` (unknown `areaId`), `400 VALIDATION` (also unknown `departmentId`). Rules: D-218. |
+| `GET/PUT/DELETE /api/trip/saved` | T-11 (not pushed) | same | Student only (`401` for visitors, `403` banned). `PUT` returns `200` with the same body as `GET`; `label` and `departmentId` optional. Always the session user's row (BR-018). |
 | `Person` shape | T-07 (PR pending) | same | `PublicUser & { relation, conversationId }`. **Added** `conversationId` (the viewer's own conversation with that person, or `null`) so "Open chat" / "Reply" link straight to it. |
 
 ## Conventions (Proposed)
@@ -128,7 +132,7 @@ Template when confirming: `| Method Path | Confirmed in commit/PR | Tests | Note
 | `GET /api/trip/saved` | Student | Saved home + trip (owner only) | — | `{ home: { lat, lng, label } | null, departmentId }` | — | FR-031 |
 | `PUT /api/trip/saved` / `DELETE /api/trip/saved` | Student | Save / remove | `{ lat, lng, label, departmentId }` | `200` / `204` | `401` (visitor → UI prompts signup) | FR-030/031, AC21 |
 
-T-10 note (2026-12-19): seed data for these endpoints now exists (`prisma/seed/trip/*.json`, seeded: 27 stops, 20 routes, 73 route stops, 1 walk, 3 areas; all minutes estimates). The endpoints stay **Proposed**; T-11 builds and confirms them. No contract changed in T-10.
+T-10 note (2026-12-19): seed data for these endpoints now exists (`prisma/seed/trip/*.json`, seeded: 27 stops, 20 routes, 73 route stops, 1 walk, 3 areas; all minutes estimates). The endpoints stay **Proposed**; T-11 builds and confirms them. No contract changed in T-10. T-11 note (2026-12-20): implemented on `feat/T-11-trip-engine`, pending review and API tests; additions listed under Confirmed contracts.
 
 `TripOption`: `{ rank, label: "Fastest"|…, totalMinutes, fare: { minRs, maxRs, note }, changes, legs: Leg[], path: [lat,lng][] }`.
 `Leg`: `{ mode: "walk"|"chingchi"|"bus"|"point", routeNumber?, from, to, minutes, fare?, pickupWindow?, source, lastChecked: "YYYY-MM", stale: boolean }` (stale = lastChecked ≤ 2024-12, BR-017).
