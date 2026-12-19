@@ -2,7 +2,7 @@
 
 ## Status: ALL CONTRACTS BELOW ARE **PROPOSED**
 
-- **Confirmed contracts:** the auth routes of §1 implemented in T-03 (see "Confirmed contracts" below). Everything else is still Proposed.
+- **Confirmed contracts:** the auth routes of §1 implemented in T-03 and the walls routes of §2 implemented in T-05 (see "Confirmed contracts" below). Everything else is still Proposed.
 - **Proposed contracts:** everything below. They are a Recommendation derived from the approved spec (features, rules, AC) and the approved screens. The backend owner confirms or changes each one when implementing, then moves it to the "Confirmed" section with a link to the code and its tests.
 - The only **approved** facts are architectural: all writes and almost all reads go through Next.js API routes (Hybrid C), auth is Supabase Auth, and the browser reads `Message` rows directly only for Realtime on its own conversations.
 - AI agents must **not** invent endpoints beyond this list without recording the addition here (as Proposed) and in [`DECISIONS.md`](DECISIONS.md).
@@ -43,6 +43,16 @@ Template when confirming: `| Method Path | Confirmed in commit/PR | Tests | Note
 | `POST /api/admin/users/{id}/ban`, `…/unban` | T-15 (PR pending) | same, `tests/e2e/admin.spec.ts` | `{ status: "banned" \| "active" }`. Idempotent: a repeat changes and records nothing. Records `ModerationAction` (`BAN`/`UNBAN`, target `USER`). Admin or unknown user → `404`. |
 | Admin `403` code | T-15 (PR pending) | `tests/api/admin.test.ts` | Non-admins get `403 FORBIDDEN` (the existing guard's code), not `NO_ACCESS` as written in §7; no session → `401`. |
 | `GET /api/me` (change) | T-15 (PR pending) | `tests/e2e/admin.spec.ts` | A user banned while signed in gets `403 BANNED` and their session cookie is cleared; the app then opens `/login?banned=1` with the S02 suspended message. |
+| `GET /api/walls/{scope}/{scopeId?}/posts` | T-05, branch `feat/T-05-walls-api` (PR pending) | `tests/api/walls.test.ts` ("posts"), `src/features/walls/{schemas,cursor,rules,serialize}.test.ts` | Student (own batch / own department / general) or admin (read-all). **`wall` extended** to `{ scope, id, name, memberCount, department: { id, name, shortName } \| null, program: { name } \| null }` for the S06 header. `q` matches title (case-insensitive, `%`/`_` literal) or an exact tag; `tag` exact; tags are stored lower-case without `#`. Paging: `newest` keyset cursor, `top` offset cursor; a cursor from another sort or a bad one → `400 VALIDATION`. Unknown scope, missing/extra/non-UUID id or unknown wall → `404`. Removed posts are left out. Code: `src/app/api/walls/[scope]/posts/route.ts`, `src/app/api/walls/[scope]/[scopeId]/posts/route.ts`, `src/features/walls/posts.ts` |
+| `POST /api/posts` | T-05 (PR pending) | same | As proposed; returns `201 Post` (shape below). Admin → `403 FORBIDDEN` (D-219); another student's wall → `403 NO_ACCESS`; unknown wall → `404`. Body required (Q-12). |
+| `GET /api/posts/{id}` | T-05 (PR pending) | same | `Post & { replies: Reply[] }`, replies oldest first at both levels (the UI lists the accepted one first). Removed post → `404 NOT_FOUND` "This post was removed."; unknown or malformed id → `404` "Post not found.". Admin reads all. |
+| `PATCH /api/posts/{id}` | T-05 (PR pending) | same | Author only. The wall cannot change (Q-06e). `isQuestion: false` on an answered question → `422 HAS_ACCEPTED_ANSWER`. Empty body → `400`. |
+| `DELETE /api/posts/{id}` | T-05 (PR pending) | same | `204`. `422 HAS_ACCEPTED_ANSWER` (BR-012). Replies, votes and reports cascade (BR-013); points the post and its replies earned are taken back (D-218). |
+| `POST /api/posts/{id}/replies` | T-05 (PR pending) | `tests/api/walls.test.ts` ("replies") | `201 Reply`. Parent must be a live reply of the same post (`404` otherwise); reply to a reply to a reply → `422 MAX_DEPTH`. |
+| `PATCH /api/replies/{id}`, `DELETE /api/replies/{id}` | T-05 (PR pending) | same | Author only. Delete removes the replies to it and takes back their upvote points and the accepted bonus; the post becomes unanswered if it was the accepted reply (D-218). |
+| `PUT /api/votes` | T-05 (PR pending) | `tests/api/walls.test.ts` ("votes and accept", "races") | As proposed. Also `400` (bad target), `403 FORBIDDEN` (admin) / `NO_ACCESS`, `404` (unknown or removed). +2/−2 points in the same transaction under the post lock; concurrent taps keep points = 2 × votes. |
+| `PUT /api/posts/{id}/accepted-reply` | T-05 (PR pending) | same | As proposed. Not the asker or admin → `403 FORBIDDEN`; own reply → `422 OWN_CONTENT` (D-220); reply of another post → `404`. Re-accepting the same reply changes nothing; changing moves the +10. |
+| `POST /api/reports` | T-05 (PR pending) | `tests/api/walls.test.ts` ("reports") | Returns `201 { reported: true }`. Once per item ever, also after a dismissal (Q-13) → `409 ALREADY_REPORTED`. Own content → `422 OWN_CONTENT`. Admin → `403 FORBIDDEN`. |
 
 ## Conventions (Proposed)
 
@@ -94,8 +104,10 @@ Template when confirming: `| Method Path | Confirmed in commit/PR | Tests | Note
 | `PUT /api/posts/{id}/accepted-reply` | Asker on a question | Accept / change accepted reply | `{ replyId }` | `Post` | `403`, `422 NOT_A_QUESTION` | FR-023, AC8 |
 | `POST /api/reports` | Student | Report post or reply once | `{ targetType, targetId }` | `201` | `409 ALREADY_REPORTED` | FR-025, BR-014 |
 
-`PostSummary`: `{ id, title, bodyPreview, tags, isQuestion, answered, author: PublicUser & { points }, voteCount, viewerVoted, isOwn, replyCount, createdAt, reportedByViewer }`.
-`Reply`: `{ id, body, author, voteCount, viewerVoted, isOwn, isAccepted, parentReplyId, children: Reply[], createdAt }`.
+`PostSummary`: `{ id, title, bodyPreview, tags, isQuestion, answered, author: PublicUser & { points }, voteCount, viewerVoted, isOwn, replyCount, createdAt, reportedByViewer }`. `bodyPreview` = first 200 characters (+ "…"). A removed user is `REMOVED_USER` with `points: 0`.
+`Post` (_confirmed in T-05_): `PostSummary` without `bodyPreview`, plus `{ body, wall: { scope, id, name }, acceptedReplyId, updatedAt }`.
+`Reply`: `{ id, body, author, voteCount, viewerVoted, isOwn, isAccepted, reportedByViewer, parentReplyId, children: Reply[], createdAt }` (_T-05 added `reportedByViewer` for the S08 "Reported" state_). Removed replies are left out together with their replies.
+Error codes added in T-05: `422 HAS_ACCEPTED_ANSWER | MAX_DEPTH | OWN_CONTENT | NOT_A_QUESTION`, `409 ALREADY_REPORTED`.
 
 ## 3. People and Discover
 
