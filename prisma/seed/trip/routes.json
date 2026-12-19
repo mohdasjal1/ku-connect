@@ -8,7 +8,7 @@
     "lastChecked": "2025-06-02",
     "fare": "to be confirmed (reported PKR 10 per ride, June 2025)",
     "pickupWindow": "Pickup 7:15-7:45 AM to KU; return from 1:30 PM. Mon-Fri.",
-    "minutesBasis": "ESTIMATE: straight-line x1.3 at 18 km/h; replace with observed minutes",
+    "minutesBasis": "ESTIMATE: straight-line x1.3 at 18 km/h; replace with observed minutes; recalculated 2026-12-19 with OpenStreetMap stop coordinates (Silver Jubilee Gate provisional); not field-verified",
     "note": "Guide lists all 9 routes ending at Silver Jubilee Gate via NIPA.",
     "stops": [
       {
@@ -34,7 +34,7 @@
       {
         "stopId": "ku-silver-jubilee-gate",
         "order": 5,
-        "minutesFromPrevious": 7
+        "minutesFromPrevious": 11
       }
     ]
   },
@@ -47,7 +47,7 @@
     "lastChecked": "2025-06-02",
     "fare": "to be confirmed (reported PKR 10 per ride, June 2025)",
     "pickupWindow": "Pickup 7:15-7:45 AM to KU; return from 1:30 PM. Mon-Fri.",
-    "minutesBasis": "ESTIMATE: straight-line x1.3 at 18 km/h; replace with observed minutes",
+    "minutesBasis": "ESTIMATE: straight-line x1.3 at 18 km/h; replace with observed minutes; recalculated 2026-12-19 with OpenStreetMap stop coordinates (Silver Jubilee Gate provisional); not field-verified",
     "note": "Guide lists all 9 routes ending at Silver Jubilee Gate via NIPA.",
     "stops": [
       {
@@ -73,7 +73,7 @@
       {
         "stopId": "ku-silver-jubilee-gate",
         "order": 5,
-        "minutesFromPrevious": 7
+        "minutesFromPrevious": 11
       }
     ]
   },
@@ -86,7 +86,7 @@
     "lastChecked": "2025-06-02",
     "fare": "to be confirmed (reported PKR 10 per ride, June 2025)",
     "pickupWindow": "Pickup 7:15-7:45 AM to KU; return from 1:30 PM. Mon-Fri.",
-    "minutesBasis": "ESTIMATE: straight-line x1.3 at 18 km/h; replace with observed minutes",
+    "minutesBasis": "ESTIMATE: straight-line x1.3 at 18 km/h; replace with observed minutes; recalculated 2026-12-19 with OpenStreetMap stop coordinates (Silver Jubilee Gate provisional); not field-verified",
     "note": "Guide lists all 9 routes ending at Silver Jubilee Gate via NIPA.",
     "stops": [
       {
@@ -117,7 +117,7 @@
       {
         "stopId": "ku-silver-jubilee-gate",
         "order": 6,
-        "minutesFromPrevious": 7
+        "minutesFromPrevious": 11
       }
     ]
   },
@@ -130,7 +130,7 @@
     "lastChecked": "2025-06-02",
     "fare": "to be confirmed (reported PKR 10 per ride, June 2025)",
     "pickupWindow": "Pickup 7:15-7:45 AM to KU; return from 1:30 PM. Mon-Fri.",
-    "minutesBasis": "ESTIMATE: straight-line x1.3 at 18 km/h; replace with observed minutes",
+    "minutesBasis": "ESTIMATE: straight-line x1.3 at 18 km/h; replace with observed minutes; recalculated 2026-12-19 with OpenStreetMap stop coordinates (Silver Jubilee Gate provisional); not field-verified",
     "note": "Guide lists all 9 routes ending at Silver Jubilee Gate via NIPA.",
     "stops": [
       {
@@ -161,7 +161,7 @@
       {
         "stopId": "ku-silver-jubilee-gate",
         "order": 6,
-        "minutesFromPrevious": 7
+        "minutesFromPrevious": 11
       }
     ]
   },
@@ -174,7 +174,7 @@
     "lastChecked": "2025-06-02",
     "fare": "to be confirmed (reported PKR 10 per ride, June 2025)",
     "pickupWindow": "Pickup 7:15-7:45 AM to KU; return from 1:30 PM. Mon-Fri.",
-    "minutesBasis": "ESTIMATE: straight-line x1.3 at 18 km/h; replace with observed minutes",
+    "minutesBasis": "ESTIMATE: straight-line x1.3 at 18 km/h; replace with observed minutes; recalculated 2026-12-19 with OpenStreetMap stop coordinates (Silver Jubilee Gate provisional); not field-verified",
     "note": "Guide lists all 9 routes ending at Silver Jubilee Gate via NIPA.",
     "stops": [
       {
@@ -210,7 +210,7 @@
       {
         "stopId": "ku-silver-jubilee-gate",
         "order": 7,
-        "minutesFromPrevious": 7
+        "minutesFromPrevious": 11
       }
     ]
   },
@@ -223,7 +223,7 @@
     "lastChecked": "2025-06-02",
     "fare": "to be confirmed (reported PKR 10 per ride, June 2025)",
     "pickupWindow": "Pickup 7:15-7:45 AM to KU; return from 1:30 PM. Mon-Fri.",
-    "minutesBasis": "ESTIMATE: straight-line x1.3 at 18 km/h; replace with observed minutes",
+    "minutesBasis": "ESTIMATE: straight-line x1.3 at 18 km/h; replace with observed minutes; recalculated 2026-12-19 with OpenStreetMap stop coordinates (Silver Jubilee Gate provisional); not field-verified",
     "note": "Guide lists all 9 routes ending at Silver Jubilee Gate via NIPA.",
     "stops": [
       {
@@ -239,12 +239,12 @@
       {
         "stopId": "nagan-chowrangi",
         "order": 3,
-        "minutesFromPrevious": null
+        "minutesFromPrevious": 17
       },
       {
         "stopId": "sohrab-goth",
         "order": 4,
-        "minutesFromPrevious": null
+        "minutesFromPrevious": 13
       },
       {
         "stopId": "gulshan-chowrangi",
@@ -259,7 +259,7 @@
       {
         "stopId": "ku-silver-jubilee-gate",
         "order": 7,
-        "minutesFromPrevious": 7
+        "minutesFromPrevious": 11
       }
     ]
   },
@@ -272,7 +272,7 @@
     "lastChecked": "2025-06-02",
     "fare": "to be confirmed (reported PKR 10 per ride, June 2025)",
     "pickupWindow": "Pickup 7:15-7:45 AM to KU; return from 1:30 PM. Mon-Fri.",
-    "minutesBasis": "ESTIMATE: straight-line x1.3 at 18 km/h; replace with observed minutes",
+    "minutesBasis": "ESTIMATE: straight-line x1.3 at 18 km/h; replace with observed minutes; recalculated 2026-12-19 with OpenStreetMap stop coordinates (Silver Jubilee Gate provisional); not field-verified",
     "note": "Guide lists all 9 routes ending at Silver Jubilee Gate via NIPA.",
     "stops": [
       {
@@ -313,7 +313,7 @@
       {
         "stopId": "ku-silver-jubilee-gate",
         "order": 8,
-        "minutesFromPrevious": 7
+        "minutesFromPrevious": 11
       }
     ]
   },
@@ -326,7 +326,7 @@
     "lastChecked": "2025-06-02",
     "fare": "to be confirmed (reported PKR 10 per ride, June 2025)",
     "pickupWindow": "Pickup 7:15-7:45 AM to KU; return from 1:30 PM. Mon-Fri.",
-    "minutesBasis": "ESTIMATE: straight-line x1.3 at 18 km/h; replace with observed minutes",
+    "minutesBasis": "ESTIMATE: straight-line x1.3 at 18 km/h; replace with observed minutes; recalculated 2026-12-19 with OpenStreetMap stop coordinates (Silver Jubilee Gate provisional); not field-verified",
     "note": "Guide lists all 9 routes ending at Silver Jubilee Gate via NIPA.",
     "stops": [
       {
@@ -357,7 +357,7 @@
       {
         "stopId": "ku-silver-jubilee-gate",
         "order": 6,
-        "minutesFromPrevious": 7
+        "minutesFromPrevious": 11
       }
     ]
   },
@@ -370,7 +370,7 @@
     "lastChecked": "2025-06-02",
     "fare": "to be confirmed (reported PKR 10 per ride, June 2025)",
     "pickupWindow": "Pickup 7:15-7:45 AM to KU; return from 1:30 PM. Mon-Fri.",
-    "minutesBasis": "ESTIMATE: straight-line x1.3 at 18 km/h; replace with observed minutes",
+    "minutesBasis": "ESTIMATE: straight-line x1.3 at 18 km/h; replace with observed minutes; recalculated 2026-12-19 with OpenStreetMap stop coordinates (Silver Jubilee Gate provisional); not field-verified",
     "note": "Guide lists all 9 routes ending at Silver Jubilee Gate via NIPA.",
     "stops": [
       {
@@ -386,7 +386,7 @@
       {
         "stopId": "hassan-square",
         "order": 3,
-        "minutesFromPrevious": null
+        "minutesFromPrevious": 8
       },
       {
         "stopId": "gulshan-chowrangi",
@@ -401,7 +401,7 @@
       {
         "stopId": "ku-silver-jubilee-gate",
         "order": 6,
-        "minutesFromPrevious": 7
+        "minutesFromPrevious": 11
       }
     ]
   },
@@ -414,7 +414,7 @@
     "lastChecked": "2025-06-02",
     "fare": "to be confirmed (reported PKR 5, June 2025)",
     "pickupWindow": "Departure times unverified",
-    "minutesBasis": "ESTIMATE: straight-line x1.3 at 18 km/h; replace with observed minutes",
+    "minutesBasis": "ESTIMATE: straight-line x1.3 at 18 km/h; replace with observed minutes; recalculated 2026-12-19 with OpenStreetMap stop coordinates (Silver Jubilee Gate provisional); not field-verified",
     "note": "NIPA-to-campus shuttle reported in June 2025; times unverified.",
     "stops": [
       {
@@ -425,7 +425,7 @@
       {
         "stopId": "ku-silver-jubilee-gate",
         "order": 2,
-        "minutesFromPrevious": 7
+        "minutesFromPrevious": 11
       }
     ]
   },
@@ -438,7 +438,7 @@
     "lastChecked": "2024-10-18",
     "fare": "about Rs 50-80 (team to confirm)",
     "pickupWindow": null,
-    "minutesBasis": "ESTIMATE: straight-line x1.3 at 15 km/h; replace with observed minutes",
+    "minutesBasis": "ESTIMATE: straight-line x1.3 at 15 km/h; replace with observed minutes; recalculated 2026-12-19 with OpenStreetMap stop coordinates (Silver Jubilee Gate provisional); not field-verified",
     "note": null,
     "stops": [
       {
@@ -477,7 +477,7 @@
     "lastChecked": "2024-10-18",
     "fare": "about Rs 50-80 (team to confirm)",
     "pickupWindow": null,
-    "minutesBasis": "ESTIMATE: straight-line x1.3 at 15 km/h; replace with observed minutes",
+    "minutesBasis": "ESTIMATE: straight-line x1.3 at 15 km/h; replace with observed minutes; recalculated 2026-12-19 with OpenStreetMap stop coordinates (Silver Jubilee Gate provisional); not field-verified",
     "note": null,
     "stops": [
       {
@@ -516,7 +516,7 @@
     "lastChecked": "2024-10-18",
     "fare": "about Rs 50-80 (team to confirm)",
     "pickupWindow": null,
-    "minutesBasis": "ESTIMATE: straight-line x1.3 at 15 km/h; replace with observed minutes",
+    "minutesBasis": "ESTIMATE: straight-line x1.3 at 15 km/h; replace with observed minutes; recalculated 2026-12-19 with OpenStreetMap stop coordinates (Silver Jubilee Gate provisional); not field-verified",
     "note": "DAR Lab stop 'university_road'/'Karachi_university' mapped to Silver Jubilee Gate; DAR Lab KU node coords are wrong (24.879, 67.048). Verify on a ride.",
     "stops": [
       {
@@ -537,7 +537,7 @@
       {
         "stopId": "ku-silver-jubilee-gate",
         "order": 4,
-        "minutesFromPrevious": 4
+        "minutesFromPrevious": 7
       }
     ]
   },
@@ -550,7 +550,7 @@
     "lastChecked": "2024-10-18",
     "fare": "about Rs 50-80 (team to confirm)",
     "pickupWindow": null,
-    "minutesBasis": "ESTIMATE: straight-line x1.3 at 15 km/h; replace with observed minutes",
+    "minutesBasis": "ESTIMATE: straight-line x1.3 at 15 km/h; replace with observed minutes; recalculated 2026-12-19 with OpenStreetMap stop coordinates (Silver Jubilee Gate provisional); not field-verified",
     "note": "DAR Lab stop 'university_road'/'Karachi_university' mapped to Silver Jubilee Gate; DAR Lab KU node coords are wrong (24.879, 67.048). Verify on a ride.",
     "stops": [
       {
@@ -566,12 +566,12 @@
       {
         "stopId": "ku-silver-jubilee-gate",
         "order": 3,
-        "minutesFromPrevious": 4
+        "minutesFromPrevious": 7
       },
       {
         "stopId": "nipa",
         "order": 4,
-        "minutesFromPrevious": 9
+        "minutesFromPrevious": 14
       },
       {
         "stopId": "hassan-square",
@@ -589,7 +589,7 @@
     "lastChecked": "2024-10-18",
     "fare": "about Rs 50-80 (team to confirm)",
     "pickupWindow": null,
-    "minutesBasis": "ESTIMATE: straight-line x1.3 at 15 km/h; replace with observed minutes",
+    "minutesBasis": "ESTIMATE: straight-line x1.3 at 15 km/h; replace with observed minutes; recalculated 2026-12-19 with OpenStreetMap stop coordinates (Silver Jubilee Gate provisional); not field-verified",
     "note": null,
     "stops": [
       {
@@ -623,7 +623,7 @@
     "lastChecked": "2024-10-18",
     "fare": "about Rs 50-80 (team to confirm)",
     "pickupWindow": null,
-    "minutesBasis": "ESTIMATE: straight-line x1.3 at 15 km/h; replace with observed minutes",
+    "minutesBasis": "ESTIMATE: straight-line x1.3 at 15 km/h; replace with observed minutes; recalculated 2026-12-19 with OpenStreetMap stop coordinates (Silver Jubilee Gate provisional); not field-verified",
     "note": "DAR Lab stop 'university_road'/'Karachi_university' mapped to Silver Jubilee Gate; DAR Lab KU node coords are wrong (24.879, 67.048). Verify on a ride.",
     "stops": [
       {
@@ -634,12 +634,12 @@
       {
         "stopId": "ku-silver-jubilee-gate",
         "order": 2,
-        "minutesFromPrevious": 25
+        "minutesFromPrevious": 20
       },
       {
         "stopId": "nipa",
         "order": 3,
-        "minutesFromPrevious": 9
+        "minutesFromPrevious": 14
       },
       {
         "stopId": "hassan-square",
@@ -657,7 +657,7 @@
     "lastChecked": "2024-10-18",
     "fare": "about Rs 50-80 (team to confirm)",
     "pickupWindow": null,
-    "minutesBasis": "ESTIMATE: straight-line x1.3 at 15 km/h; replace with observed minutes",
+    "minutesBasis": "ESTIMATE: straight-line x1.3 at 15 km/h; replace with observed minutes; recalculated 2026-12-19 with OpenStreetMap stop coordinates (Silver Jubilee Gate provisional); not field-verified",
     "note": null,
     "stops": [
       {
@@ -696,7 +696,7 @@
     "lastChecked": "2024-10-18",
     "fare": "about Rs 50-80 (team to confirm)",
     "pickupWindow": null,
-    "minutesBasis": "ESTIMATE: straight-line x1.3 at 15 km/h; replace with observed minutes",
+    "minutesBasis": "ESTIMATE: straight-line x1.3 at 15 km/h; replace with observed minutes; recalculated 2026-12-19 with OpenStreetMap stop coordinates (Silver Jubilee Gate provisional); not field-verified",
     "note": null,
     "stops": [
       {
@@ -735,7 +735,7 @@
     "lastChecked": "2024-10-18",
     "fare": "about Rs 50-80 (team to confirm)",
     "pickupWindow": null,
-    "minutesBasis": "ESTIMATE: straight-line x1.3 at 15 km/h; replace with observed minutes",
+    "minutesBasis": "ESTIMATE: straight-line x1.3 at 15 km/h; replace with observed minutes; recalculated 2026-12-19 with OpenStreetMap stop coordinates (Silver Jubilee Gate provisional); not field-verified",
     "note": null,
     "stops": [
       {
@@ -759,7 +759,7 @@
     "lastChecked": "2024-10-18",
     "fare": "about Rs 50-80 (team to confirm)",
     "pickupWindow": null,
-    "minutesBasis": "ESTIMATE: straight-line x1.3 at 15 km/h; replace with observed minutes",
+    "minutesBasis": "ESTIMATE: straight-line x1.3 at 15 km/h; replace with observed minutes; recalculated 2026-12-19 with OpenStreetMap stop coordinates (Silver Jubilee Gate provisional); not field-verified",
     "note": "DAR Lab stop 'university_road'/'Karachi_university' mapped to Silver Jubilee Gate; DAR Lab KU node coords are wrong (24.879, 67.048). Verify on a ride.",
     "stops": [
       {
@@ -775,7 +775,7 @@
       {
         "stopId": "ku-silver-jubilee-gate",
         "order": 3,
-        "minutesFromPrevious": 9
+        "minutesFromPrevious": 14
       }
     ]
   }

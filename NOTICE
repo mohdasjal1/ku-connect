@@ -9,3 +9,7 @@ Bus routes: DAR Lab Pakistan, Karachi bus network (2024), CC BY 4.0, doi 10.5281
   Used in prisma/seed/trip/ (bus routes and stop coordinates). Adapted: routes cut to the
   segments near the seeded areas, and the dataset's University of Karachi stop mapped to
   Silver Jubilee Gate. See docs/TRIP_DATA_SOURCES.md.
+
+Stop coordinates: © OpenStreetMap contributors, available under the Open Database Licence (ODbL) 1.0,
+  https://www.openstreetmap.org/copyright
+  Used in prisma/seed/trip/stops.json (coordinates marked OpenStreetMap, retrieved 19 Dec 2026).

@@ -48,6 +48,22 @@ stops = {
    ("liaquatabad-10","Liaquatabad No. 10"),("liaquatabad-dak-khana","Liaquatabad Dak Khana"),("gharibabad","Gharibabad")]},
 }
 
+# OpenStreetMap coordinates (ODbL), approved 2026-12-19. All unverified until checked on site.
+OSM = {
+ "ku-silver-jubilee-gate": (24.93075, 67.11879, "PROVISIONAL reference: OpenStreetMap node/4773096321 'KU Stop' bus stop on University Road, not a confirmed gate entrance; verify on site, retrieved 2026-12-19 (ODbL). Replaces the earlier guess 24.9270, 67.1101 (about 970 m away, outside campus)"),
+ "ku-maskan-gate": (24.93471, 67.10564, "OpenStreetMap node/5241219258 'University Maskan Gate' (barrier=gate), retrieved 2026-12-19 (ODbL)"),
+ "ku-point-terminal": (24.94346, 67.12156, "OpenStreetMap way/545273421 'Point Terminal' (place=square), centre of the area, retrieved 2026-12-19 (ODbL)"),
+ "dept-ubit": (24.94554, 67.11545, "OpenStreetMap way/545273418 'DCS-UBIT' building, centre of the building (not the entrance), retrieved 2026-12-19 (ODbL)"),
+ "dept-pharmacy": (24.94078, 67.11776, "OpenStreetMap node/5330851456 'Faculty of Pharmacy', retrieved 2026-12-19 (ODbL)"),
+ "dept-mass-comm": (24.94407, 67.11468, "OpenStreetMap way/545273420 'Department of Mass Communication' building, centre of the building (not the entrance), retrieved 2026-12-19 (ODbL)"),
+ "gharibabad": (24.90887, 67.05728, "OpenStreetMap node/5157033890 'Gharibabad' bus stop, Sir Shah Muhammad Suleman Road, retrieved 2026-12-19 (ODbL). Opposite-direction stop node/3281613774 about 110 m away; confirm which side Point 9 uses"),
+ "nagan-chowrangi": (24.96504, 67.06687, "OpenStreetMap node/3655863352 'Nagan Chowrangi' junction, retrieved 2026-12-19 (ODbL). Bus station node about 95 m away; confirm boarding spot"),
+ "2-minute-chowrangi": (24.99995, 67.06471, "OpenStreetMap node/7823179148 'Two Minute Chowrangi' junction, retrieved 2026-12-19 (ODbL). Bus station node about 165 m away; confirm boarding spot"),
+}
+for k, (la, lo, src) in OSM.items():
+    name, _, _, typ, _, _ = stops[k]
+    stops[k] = (name, la, lo, typ, src, False)
+
 POINT_FARE = "to be confirmed (reported PKR 10 per ride, June 2025)"
 POINT_WINDOW = "Pickup 7:15-7:45 AM to KU; return from 1:30 PM. Mon-Fri."
 points = [
@@ -95,7 +111,7 @@ def add(rid, number, mode, operator, src, date, fare, window, seq, kmh, note=Non
         rs.append({"stopId": s, "order": i+1, "minutesFromPrevious": m})
     routes.append({"id": rid, "number": number, "mode": mode, "operator": operator, "source": src,
                    "lastChecked": date, "fare": fare, "pickupWindow": window,
-                   "minutesBasis": f"ESTIMATE: straight-line x1.3 at {kmh} km/h; replace with observed minutes",
+                   "minutesBasis": f"ESTIMATE: straight-line x1.3 at {kmh} km/h; replace with observed minutes; recalculated 2026-12-19 with OpenStreetMap stop coordinates (Silver Jubilee Gate provisional); not field-verified",
                    "note": note, "stops": rs})
 
 for n, seq in points:
@@ -114,7 +130,7 @@ walks = []
 for g in ["ku-silver-jubilee-gate", "ku-maskan-gate"]:
     for d in [k for k in stops if k.startswith("dept-")]:
         walks.append({"fromStopId": g, "toStopId": d, "minutes": 18 if (g, d) == ("ku-silver-jubilee-gate","dept-ubit") else None,
-                      "source": SURVEY if (g, d) != ("ku-silver-jubilee-gate","dept-ubit") else "KU Connect spec example (about 18 min, 2026-12-17); team to time on foot",
+                      "source": SURVEY if (g, d) != ("ku-silver-jubilee-gate","dept-ubit") else "ESTIMATE from the project specification (docs/SPEC.md example: 'walk 18 min to UBIT'), not a field survey; team to time on foot",
                       "lastChecked": "2026-12-17" if (g, d) == ("ku-silver-jubilee-gate","dept-ubit") else None})
 walks.append({"fromStopId": "ku-point-terminal", "toStopId": "ku-silver-jubilee-gate", "minutes": None, "source": SURVEY, "lastChecked": "2026-12-17" if (g, d) == ("ku-silver-jubilee-gate","dept-ubit") else None})
 

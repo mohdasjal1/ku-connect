@@ -102,9 +102,13 @@ describe("planTripSeed", () => {
     }
   });
 
-  test("keeps the complete KU end of a point route (Point 6 from Sohrab Goth)", () => {
+  test("keeps the complete KU end of a point route (Point 6 from 2-Minute Chowrangi)", () => {
     const p6 = plan.routes.find((r) => r.key === "point-6")!;
-    expect(p6.stops.map((rs) => rs.stopId)).toEqual(["sohrab-goth", "gulshan-chowrangi", "nipa", "ku-silver-jubilee-gate"].map((k) => tripUuid(`stop:${k}`)));
+    // New Karachi Kala School has no coordinates yet, so the run starts at the next stop.
+    expect(p6.stops.map((rs) => rs.stopId)).toEqual(
+      ["2-minute-chowrangi", "nagan-chowrangi", "sohrab-goth", "gulshan-chowrangi", "nipa", "ku-silver-jubilee-gate"].map((k) => tripUuid(`stop:${k}`)),
+    );
+    expect(plan.skipped).toContain("route point-6: stops left out new-karachi-kala-school");
   });
 
   test("walks need both stops seeded plus minutes and a date", () => {

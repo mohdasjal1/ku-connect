@@ -7,12 +7,12 @@ Get coordinates by long-pressing the spot in Google Maps or OpenStreetMap and co
 
 | Stop id | Place | Lat, lng | Checked by / date |
 |---|---|---|---|
-| ku-silver-jubilee-gate | Silver Jubilee Gate (where buses drop) | draft 24.9270, 67.1101 | |
-| ku-maskan-gate | Maskan Gate | | |
-| ku-point-terminal | Point Terminal (near Shuttle Depot) | | |
-| dept-ubit | UBIT main entrance | | |
-| dept-pharmacy | Faculty of Pharmacy entrance | | |
-| dept-mass-comm | Mass Communication entrance | | |
+| ku-silver-jubilee-gate | Silver Jubilee Gate (where buses drop) | OSM, to verify: 24.93075, 67.11879 (KU Stop, provisional) | |
+| ku-maskan-gate | Maskan Gate | OSM, to verify: 24.93471, 67.10564 | |
+| ku-point-terminal | Point Terminal (near Shuttle Depot) | OSM, to verify: 24.94346, 67.12156 | |
+| dept-ubit | UBIT main entrance | OSM, to verify: 24.94554, 67.11545 (building centre) | |
+| dept-pharmacy | Faculty of Pharmacy entrance | OSM, to verify: 24.94078, 67.11776 | |
+| dept-mass-comm | Mass Communication entrance | OSM, to verify: 24.94407, 67.11468 (building centre) | |
 | dept-business-admin | Business Administration entrance | | |
 | dept-applied-physics | Applied Physics entrance | | |
 

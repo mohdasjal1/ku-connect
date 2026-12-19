@@ -3,7 +3,7 @@
     "fromStopId": "ku-silver-jubilee-gate",
     "toStopId": "dept-ubit",
     "minutes": 18,
-    "source": "KU Connect spec example (about 18 min, 2026-12-17); team to time on foot",
+    "source": "ESTIMATE from the project specification (docs/SPEC.md example: 'walk 18 min to UBIT'), not a field survey; team to time on foot",
     "lastChecked": "2026-12-17"
   },
   {
