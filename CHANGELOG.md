@@ -2,6 +2,15 @@
 
 All notable changes to this project and its documentation. Newest first. Format: date, area, change, reference (task / decision / PR).
 
+## 2026-12-20 — T-14 Profile and settings
+
+- API on `feat/T-14-profile` (not merged): `PATCH /api/me` (name), `POST /api/me/program-change` (once, `422 PROGRAM_LOCKED` after; race-safe), `DELETE /api/me` (soft delete, content stays as "Removed user", private data removed, Auth user deleted), `GET`/`DELETE /api/trip/saved`. `GET /api/me` adds department name, program and intake year (D-222).
+- S17 `/profile` replaces the placeholder: header with points, Account (name edit, email, password reset link), Your program (picker, confirm, locked state), Saved home (remove, empty state, Edit → trip planner), Blocked people (Unblock), Log out, Delete account (type DELETE). Loading, empty and error states per section.
+- Shared `Dialog` is now centred (the CSS reset had moved it to the top-left corner).
+- Fixed `Chat.test.tsx`, which compared a fixed 19 Dec date with "Today" and failed from 20 Dec.
+- Q-38 logged (S17 delete copy vs spec); Q-14 default applied.
+- Tests: 27 unit/component tests, `tests/api/profile.test.ts` (12 live), `tests/e2e/profile.spec.ts` (phone + desktop, axe).
+
 ## 2026-12-19 — T-06 Walls UI
 
 - Screens on `feat/T-06-walls-ui` (not merged): S06 batch wall, S10 General and department walls (search with highlight, sort, Show more, no-results, loading, error, empty "Day zero"), S08 post detail (two-level replies, Top/Newest, accept / change accepted, vote, reply, edit, delete with confirm, report with toast, removed and no-access states), S09 new and edit post (radio cards, counters, inline errors, tags, question toggle, Posting…). Replaces the T-04/T-07 placeholders.

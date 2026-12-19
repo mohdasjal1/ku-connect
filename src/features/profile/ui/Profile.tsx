@@ -419,7 +419,7 @@ function DeleteAccount() {
             <Button onClick={() => setOpen(false)} disabled={busy}>
               Cancel
             </Button>
-            <Button className="kc-btn-solid-danger" disabled={typed !== "DELETE"} loading={busy} loadingLabel="Deleting…" onClick={() => void remove()}>
+            <Button className="kc-btn-danger-solid" disabled={typed !== "DELETE"} loading={busy} loadingLabel="Deleting…" onClick={() => void remove()}>
               Delete account
             </Button>
           </>

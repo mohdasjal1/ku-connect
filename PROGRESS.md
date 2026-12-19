@@ -46,7 +46,7 @@ Parallel-safe editing: each developer edits **only their own task rows** and add
 | T-11 | Trip planner engine API | NOT STARTED | — | — | — |
 | T-12 | Trip planner UI, map and saved home | NOT STARTED | — | — | — |
 | T-13 | Home dashboard | NOT STARTED | — | — | — |
-| T-14 | Profile and settings | NOT STARTED | — | — | — |
+| T-14 | Profile and settings | IN REVIEW | Claude for the lead dev | `feat/T-14-profile` | 2026-12-20 local: lint ✓, typecheck ✓, unit/component 432/432 ✓ (27 new), build ✓, `test:api` 105/105 ✓ (profile 12: name, program once then `422 PROGRAM_LOCKED`, parallel race, mismatch, saved home owner-only, delete → login 401, Removed user), e2e 40/40 ✓ against the production build (profile phone + desktop: rename, change once, locked after reload, unblock, axe on S17 + both dialogs); no t14 users left. BR-002, BR-023 enforced server-side |
 | T-15 | Admin: users, voucher view, ban/unban | IN REVIEW | Lead dev | `feat/T-15-admin-users` | 2026-12-19 local: lint ✓, typecheck ✓, unit/component 280 ✓, build ✓, `test:api` admin 7 ✓ + messaging 17 ✓, e2e J6 ban 2/2 ✓ (AC22, AC24, axe); full e2e 34/36, messaging flaky under API latency (D-216) |
 | T-16 | Admin: reports queue | NOT STARTED | — | — | — |
 | T-17 | First things first (if time allows) | NOT STARTED | — | — | — |
@@ -66,7 +66,7 @@ T-08, T-04, T-09, T-07 in review (one branch). T-01 partly done (tokens, styling
 
 1. Push and PR for `feat/T-15-admin-users` with the lead dev's go-ahead; lead dev merges after CI.
 2. T-05/T-06 Walls (replace the `/batch` wall and `/walls` placeholders; keep `BatchHeader`).
-3. T-13 Home and T-14 Profile (replace their placeholders; Log out moves to Profile).
+3. T-13 Home (replace its placeholder). T-14 Profile in review (`feat/T-14-profile`).
 
 ## 7. Blockers
 
@@ -81,6 +81,7 @@ T-08, T-04, T-09, T-07 in review (one branch). T-01 partly done (tokens, styling
 
 - API calls take 1–4 s from a laptop (Auth check + several round trips to the Mumbai database). Deploy functions in Mumbai (Q-36).
 - `tests/db/seed.test.ts` counts every `@example.com` user, so it fails if someone runs the auth/API tests (temporary `t03-`/`t08-` users) against the shared project at the same time. Rerun alone; better: count only the demo emails.
+- Fixed in T-14: `src/features/messaging/ui/Chat.test.tsx` hard-coded 19 Dec as "Today" and failed on every later day (also in CI).
 - `/login` axe check (`tests/e2e/auth.spec.ts`) fails intermittently with `label-content-name-mismatch` on the demo account buttons (3 of 6 runs on 2026-12-19, both viewports). Not touched by T-06; seen while verifying T-06. The button `aria-label` ("Sign in as …, …") does not always contain the visible text.
 - Design-level issues are listed in `docs/OPEN_QUESTIONS.md` §A.
 
@@ -199,3 +200,16 @@ One sub-entry per developer (`### T-XX (name)`). Each developer overwrites only 
 **Next step:** lead dev reviews and merges the PR; then a `docs/T-06-done` PR. T-13 Home can reuse `PostCard` and `WallFeed` for its previews.
 **Open questions raised:** none new. Q-06e applied as drawn in its default.
 
+### T-14 (Claude, for the lead dev)
+
+**Session (2026-12-20):** Branch `feat/T-14-profile` from `main` `0807724`. Design `docs/superpowers/specs/2026-12-20-t14-profile-design.md`, plan `docs/superpowers/plans/2026-12-20-t14-profile.md` (the user asked the agent to decide the open questions; calls in D-222). Built test-first:
+- API: `src/features/profile/` (`schemas.ts`, `rules.ts` `decideProgramChange`, `service.ts`), `PATCH`/`DELETE /api/me`, `POST /api/me/program-change`, `GET`/`DELETE /api/trip/saved`; `SelfUser` + `departmentName`, `program`, `intakeYear`; error code `PROGRAM_LOCKED`.
+- UI: S17 `src/features/profile/ui/Profile.tsx` + `ProfileLists.tsx`, page `/profile` (placeholder gone), CSS block "Profile (T-14)", `SessionProvider.updateMe()`, shared `Dialog` centred (`margin: auto`).
+- Tests: unit/component (27 new), `tests/api/profile.test.ts` (12 live, throwaway `t14-` students), `tests/e2e/profile.spec.ts` (phone + desktop, `t14e-` students).
+- Also fixed `Chat.test.tsx` (date-bound fixture; failed from 20 Dec).
+**Verification:** see the T-14 row in section 3. Visual pass at 390/1280 against `design/screens/S17-profile/*`: matches except the documented differences below.
+**Differences from the references (D-222):** full-width cards (D-217) instead of 720 px; breadcrumb "Profile" (T-04) instead of "More / Profile"; password row says "Change it with a link sent to your email." (no "Last changed" data); delete dialog copy keeps messages (Q-38).
+**Errors and attempts:** (1) The lead dev's `next dev` on port 3000 exited mid-session (not stopped by the agent); later runs used the agent's own server on 3100 (`API_BASE_URL`, `E2E_PORT`). (2) E2E first hit the 30 s default test timeout (about a dozen calls to Mumbai) → `test.setTimeout(120_000)`. (3) On phone the Unblock click was sometimes lost: closing the delete dialog returns focus to its opener and scrolls the page while Playwright clicks; the test now waits for that focus and for the DELETE response.
+**Not done / deferred:** saving or editing the home itself (T-11/T-12, `PUT /api/trip/saved`); "Edit" opens `/trip`. Removed users in the blocked list cannot be unblocked (T-08 limit).
+**Next step:** lead dev reviews and merges the PR; then a `docs/T-14-done` PR.
+**Open questions raised:** Q-38 (S17 delete copy vs spec). Q-14 default applied.

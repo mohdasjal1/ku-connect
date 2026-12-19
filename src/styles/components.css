@@ -785,8 +785,6 @@ a { color: var(--green); }
 .kc-prof-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-5); }
 .kc-btn-text-danger { color: var(--brick); }
 .kc-btn-text-danger:hover { background: var(--brick-soft); }
-.kc-btn-solid-danger { background: var(--brick); border-color: var(--brick); color: var(--on-brick); }
-.kc-btn-solid-danger:hover { background: var(--brick); filter: brightness(0.92); }
 .kc-prof-dialog-lead { margin: 0 0 var(--space-2); font-size: 17px; line-height: 26px; }
 .kc-dialog-body .kc-field { margin-top: var(--space-4); }
 .kc-dialog-body .kc-notice { margin-top: var(--space-3); }
