@@ -2,6 +2,11 @@
 
 All notable changes to this project and its documentation. Newest first. Format: date, area, change, reference (task / decision / PR).
 
+## 2026-12-19 — Layout: full-width pages, collapsible sidebar (D-217)
+
+- Signed-in pages fill the content area; the desktop sidebar collapses to icons with an arrow button (remembered per browser).
+- Fixes: signup upload icon centred; admin table stays visible beside the user detail on desktop; emails wrap at the @.
+
 ## 2026-12-19 — T-15 Admin: users, voucher view, ban/unban
 
 - `GET /api/admin/users`, `GET /api/admin/users/{id}` (60 s signed voucher URL), `POST …/ban` and `…/unban` (ModerationAction recorded). Admin only: students get 403, no session 401 (AC24).

@@ -260,6 +260,19 @@ export function AdminUsers() {
   );
 }
 
+/** Lets a long email wrap at the @ rather than mid-word. */
+function splitEmail(email: string) {
+  const at = email.indexOf("@");
+  if (at <= 0) return email;
+  return (
+    <>
+      {email.slice(0, at)}
+      <wbr />
+      {email.slice(at)}
+    </>
+  );
+}
+
 function UserRow({ row, selected, onOpen }: { row: AdminUserRow; selected: boolean; onOpen: (id: string) => void }) {
   const pill = statusPill(row);
   return (
@@ -282,7 +295,7 @@ function UserRow({ row, selected, onOpen }: { row: AdminUserRow; selected: boole
           </button>
         </span>
       </td>
-      <td className="kc-col-wide kc-admin-email">{row.email}</td>
+      <td className="kc-col-wide kc-admin-email">{splitEmail(row.email)}</td>
       <td>{departmentBatch(row)}</td>
       <td className="kc-col-wide">{shortDate(row.createdAt)}</td>
       <td>

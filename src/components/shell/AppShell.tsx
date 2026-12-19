@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Suspense, useEffect, useState, type ReactNode } from "react";
+import { Suspense, useCallback, useEffect, useState, type ReactNode } from "react";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { initials } from "@/components/ui/Identity";
 import { hardNavigate } from "@/features/auth/ui/navigate";
@@ -43,6 +43,24 @@ function useOnline(): boolean {
 }
 
 const isUnder = (path: string, prefix: string) => path === prefix || path.startsWith(prefix + "/");
+
+const COLLAPSE_KEY = "kc-sidebar-collapsed";
+
+/** Desktop sidebar collapsed to icons (D-217). Remembered in this browser; starts expanded until read. */
+function useCollapsed(): [boolean, () => void] {
+  const [collapsed, setCollapsed] = useState(false);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- read the saved choice after hydration
+    setCollapsed(window.localStorage.getItem(COLLAPSE_KEY) === "1");
+  }, []);
+  const toggle = useCallback(() => {
+    setCollapsed((c) => {
+      window.localStorage.setItem(COLLAPSE_KEY, c ? "0" : "1");
+      return !c;
+    });
+  }, []);
+  return [collapsed, toggle];
+}
 
 function MessagesButton({ count }: { count: number }) {
   const label = count > 0 ? `Messages, ${count} new ${count === 1 ? "request" : "requests"}` : "Messages";
@@ -145,9 +163,9 @@ function SideNav({ pathname, admin }: { pathname: string | null; admin: boolean 
     return (
       <nav aria-label="Admin">
         {ADMIN_NAV.map((item) => (
-          <Link key={item.href} href={item.href} className="kc-side-link" {...current(isUnder(p, item.href))}>
+          <Link key={item.href} href={item.href} className="kc-side-link" title={item.label} {...current(isUnder(p, item.href))}>
             <Icon name={item.icon} size={22} />
-            {item.label}
+            <span className="kc-side-label">{item.label}</span>
           </Link>
         ))}
       </nav>
@@ -157,18 +175,18 @@ function SideNav({ pathname, admin }: { pathname: string | null; admin: boolean 
     <>
       <nav aria-label="Main">
         {PRIMARY_NAV.map((item) => (
-          <Link key={item.href} href={item.href} className="kc-side-link" {...current(tab === item.href)}>
+          <Link key={item.href} href={item.href} className="kc-side-link" title={item.label} {...current(tab === item.href)}>
             <Icon name={item.icon} size={22} />
-            {item.label}
+            <span className="kc-side-label">{item.label}</span>
           </Link>
         ))}
       </nav>
       <nav aria-label="More" className="kc-side-more">
         <h2 className="kc-side-heading">More</h2>
         {MORE_LINKS.filter((l) => l.inSidebar).map((l) => (
-          <Link key={l.href} href={l.href} className="kc-side-link kc-side-link-sub" {...current(isUnder(p, l.href))}>
+          <Link key={l.href} href={l.href} className="kc-side-link kc-side-link-sub" title={l.sidebarLabel} {...current(isUnder(p, l.href))}>
             <Icon name={l.icon} size={20} />
-            {l.sidebarLabel}
+            <span className="kc-side-label">{l.sidebarLabel}</span>
           </Link>
         ))}
         {SOON_FEATURES.filter((f) => f.inSidebar).map((f) => {
@@ -208,22 +226,36 @@ function topTitle(pathname: string | null, admin: boolean): string {
 export function AppShell({ children, variant = "student" }: { children: ReactNode; variant?: "student" | "admin" }) {
   const { session, pendingRequests } = useSession();
   const online = useOnline();
+  const [collapsed, toggleCollapsed] = useCollapsed();
 
   if (session.status === "visitor") return <VisitorShell>{children}</VisitorShell>;
 
   const me = session.me;
   const admin = variant === "admin";
+  const appClass = ["kc-app", admin && "kc-app-admin", collapsed && "is-collapsed"].filter(Boolean).join(" ");
 
   return (
-    <div className={admin ? "kc-app kc-app-admin" : "kc-app"}>
+    <div className={appClass}>
       <a href="#main" className="kc-skip">
         Skip to content
       </a>
 
       <aside className="kc-sidebar kc-app-side">
-        <Link href={admin ? "/admin/users" : "/home"} className="kc-wordmark kc-side-mark">
-          KU<span>Connect</span>
-        </Link>
+        <div className="kc-side-top">
+          <Link href={admin ? "/admin/users" : "/home"} className="kc-wordmark kc-side-mark">
+            KU<span>Connect</span>
+          </Link>
+          <button
+            type="button"
+            className="kc-side-toggle"
+            onClick={toggleCollapsed}
+            aria-expanded={!collapsed}
+            aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+            title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+          >
+            <Icon name={collapsed ? "chevron" : "back"} size={18} />
+          </button>
+        </div>
         <WithPath>{(p) => <SideNav pathname={p} admin={admin} />}</WithPath>
         {admin ? (
           <div className="kc-side-foot">
