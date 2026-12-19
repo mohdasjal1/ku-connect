@@ -1,8 +1,8 @@
 import type { InboxResponse } from "@/features/messaging/types";
-import type { BatchInfo, BatchMembersResponse } from "@/features/people/types";
+import type { BatchMembersResponse } from "@/features/people/types";
 import { api, type ApiResult } from "@/lib/api-client";
 import { MOCK_BATCH_POSTS, MOCK_DEPARTMENT_POSTS, MOCK_SAVED_TRIP, mockScenario } from "@/mocks/home";
-import type { HomePost, HomeRequests, HomeTrip } from "./types";
+import type { HomeBatch, HomePost, HomeRequests, HomeTrip } from "./types";
 
 // Home (S05) data, one function per card (INTEGRATION_GUIDE §3: mock at this one boundary; the
 // components never know). Batch and requests are real APIs. Walls (T-05) and the trip engine (T-11)
@@ -20,9 +20,11 @@ async function must<T>(p: Promise<ApiResult<T>>): Promise<T> {
   return r.data;
 }
 
-/** The viewer's batch (header, stamp, member count). Null for an account without a batch. */
-export async function loadBatch(): Promise<BatchInfo | null> {
-  return (await must(api<BatchMembersResponse>("/api/batch/members?limit=1"))).batch;
+/** The viewer's batch (title, stamp, member count) and up to 6 batchmates' names. Null without a batch. */
+export async function loadBatch(): Promise<HomeBatch | null> {
+  const data = await must(api<BatchMembersResponse>("/api/batch/members?limit=7"));
+  if (!data.batch) return null;
+  return { info: data.batch, mates: data.items.filter((p) => p.relation !== "self").slice(0, 6).map((p) => p.name) };
 }
 
 /** Pending incoming requests (S11 Requests tab), first two people named. */

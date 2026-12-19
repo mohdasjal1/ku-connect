@@ -71,3 +71,21 @@ export function postMeta(p: HomePost, now: Date = new Date()): string {
   const replies = p.replyCount === 0 ? "No replies yet" : `${p.replyCount} ${p.replyCount === 1 ? "reply" : "replies"}`;
   return [p.authorName, p.answered ? "Answered" : null, replies, ago(p.createdAt, now)].filter(Boolean).join(" · ");
 }
+
+const DATE_LINE = new Intl.DateTimeFormat("en-GB", { timeZone: KARACHI, weekday: "long", day: "numeric", month: "long" });
+
+/** "Saturday, 19 December" in Karachi. */
+export function dateLine(now: Date = new Date()): string {
+  const parts = DATE_LINE.formatToParts(now);
+  const get = (t: string) => parts.find((p) => p.type === t)?.value ?? "";
+  return `${get("weekday")}, ${get("day")} ${get("month")}`;
+}
+
+/** "Ayesha, Usman and 40 others" from the first names shown and the total of other members. */
+export function matesLine(names: string[], others: number): string {
+  const first = names.slice(0, 2).map((n) => n.trim().split(/\s+/)[0]);
+  if (first.length === 0) return others === 1 ? "1 batchmate" : `${others} batchmates`;
+  const rest = others - first.length;
+  if (rest <= 0) return first.join(" and ");
+  return `${first.join(", ")} and ${rest} ${rest === 1 ? "other" : "others"}`;
+}

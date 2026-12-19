@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { firstName } from "@/features/messaging/ui/format";
 import { useSession } from "@/features/shell/session";
 import { loadBatch, loadBatchPosts, loadDepartmentPosts, loadRequests, loadSavedTrip } from "../api";
-import { batchmatesSentence, countdownSentence, daysUntil, greeting } from "../format";
+import { dateLine, daysUntil, greeting } from "../format";
 import type { Section } from "../types";
 import { HomeView, type SectionKey } from "./HomeView";
 
@@ -43,7 +43,7 @@ export function Home({ now }: { now?: Date } = {}) {
   const [batch, retryBatch] = useSection("batch", loadBatch);
   const [requests, retryRequests] = useSection("requests", loadRequests);
   const [trip, retryTrip] = useSection("trip", loadSavedTrip);
-  const batchId = batch.status === "ready" ? (batch.data?.id ?? null) : null;
+  const batchId = batch.status === "ready" ? (batch.data?.info.id ?? null) : null;
   const deptId = me?.department?.id ?? null;
   const [batchPosts, retryBatchPosts] = useSection(batchId, () => loadBatchPosts(batchId!));
   const [deptPosts, retryDeptPosts] = useSection(deptId, () => loadDepartmentPosts(deptId!));
@@ -57,17 +57,13 @@ export function Home({ now }: { now?: Date } = {}) {
 
   // Read the clock only once signed in: that render happens in the browser, never while Next prerenders.
   const clock = me ? (now ?? new Date()) : null;
-  const lede = [
-    clock && countdownSentence(daysUntil(process.env.NEXT_PUBLIC_CLASSES_START_DATE, clock)),
-    batchmatesSentence(batch.status === "ready" ? batch.data?.memberCount : undefined),
-  ]
-    .filter(Boolean)
-    .join(" ");
+  const days = clock ? daysUntil(process.env.NEXT_PUBLIC_CLASSES_START_DATE, clock) : null;
 
   return (
     <HomeView
       heading={me && clock ? `${greeting(clock)}, ${firstName(me.name)}` : null}
-      lede={lede || null}
+      dateLine={clock ? dateLine(clock) : null}
+      daysToClasses={days}
       batch={batch}
       requests={requests}
       batchPosts={batchPosts}

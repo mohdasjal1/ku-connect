@@ -2,7 +2,7 @@ import { fireEvent, render, screen, waitFor, within } from "@testing-library/rea
 import { afterEach, describe, expect, test, vi } from "vitest";
 import type { BatchInfo } from "@/features/people/types";
 import { SessionProvider } from "@/features/shell/session";
-import type { HomePost, HomeTrip, Section } from "../types";
+import type { HomeBatch, HomePost, HomeTrip, Section } from "../types";
 import { Home } from "./Home";
 import { HomeView, type HomeViewProps } from "./HomeView";
 
@@ -16,7 +16,7 @@ const ready = <T,>(data: T): Section<T> => ({ status: "ready", data });
 const LOADING = { status: "loading" } as const;
 const ERROR = { status: "error" } as const;
 
-const BATCH: BatchInfo = {
+const INFO: BatchInfo = {
   id: "b1",
   label: "BSCS 2027",
   code: "BSCS",
@@ -26,6 +26,7 @@ const BATCH: BatchInfo = {
   departmentShortName: "UBIT",
   memberCount: 43,
 };
+const BATCH: HomeBatch = { info: INFO, mates: ["Ayesha Siddiqui", "Usman Raza", "Zainab Farooq"] };
 const post = (id: string, title: string, extra: Partial<HomePost> = {}): HomePost => ({
   id,
   title,
@@ -48,7 +49,8 @@ const TRIP: HomeTrip = {
 
 const DEFAULT: HomeViewProps = {
   heading: "Good evening, Hira",
-  lede: "Classes start in 21 days. 42 batchmates are already here.",
+  dateLine: "Saturday, 19 December",
+  daysToClasses: 21,
   batch: ready(BATCH),
   requests: ready({ count: 2, people: [{ name: "Sana Qureshi", department: "Mass Comm" }, { name: "Usman Raza", department: "BBA" }] }),
   batchPosts: ready([post("p1", "Who's coming from Gulshan on the 7th?"), post("p2", "Is 8 GB RAM enough for first semester?")]),
@@ -58,11 +60,20 @@ const DEFAULT: HomeViewProps = {
   now: NOW,
 };
 
+const stat = (label: string) => screen.getByText(label).parentElement?.querySelector("dd")?.textContent;
+
 describe("HomeView (S05)", () => {
-  test("default: greeting, requests banner, batch posts, trip, department wall", () => {
+  test("default: hero, stats, quick actions, requests, batch feed, trip, batchmates, department wall", () => {
     render(<HomeView {...DEFAULT} />);
     expect(screen.getByRole("heading", { level: 1, name: "Good evening, Hira" })).toBeTruthy();
-    expect(screen.getByText("Classes start in 21 days. 42 batchmates are already here.")).toBeTruthy();
+    expect(screen.getByText("Saturday, 19 December")).toBeTruthy();
+    expect(stat("days to classes")).toBe("21");
+    expect(stat("batchmates here")).toBe("42");
+    expect(stat("requests waiting")).toBe("2");
+
+    const quick = screen.getByRole("navigation", { name: "Quick actions" });
+    expect(within(quick).getByRole("link", { name: "Plan my trip" }).getAttribute("href")).toBe("/trip");
+    expect(within(quick).getAllByRole("link")).toHaveLength(4);
 
     const requests = screen.getByRole("region", { name: "Message requests" });
     expect(within(requests).getByRole("heading", { name: "2 message requests" })).toBeTruthy();
@@ -73,32 +84,50 @@ describe("HomeView (S05)", () => {
     expect(within(batch).getByText("2027").className).toContain("kc-stamp");
     expect(within(batch).getByRole("link", { name: "Open wall" }).getAttribute("href")).toBe("/batch");
     expect(within(batch).getByRole("link", { name: /Who's coming from Gulshan/ }).getAttribute("href")).toBe("/posts/p1");
-    expect(within(batch).getAllByText("Ayesha Siddiqui · 14 replies · 2h")).toHaveLength(2);
+    expect(within(batch).getAllByLabelText("14 replies")).toHaveLength(2);
+    expect(within(batch).getAllByText("Ayesha Siddiqui · 2h")).toHaveLength(2);
 
     const trip = screen.getByRole("region", { name: "Gulshan Block 13 to UBIT" });
-    expect(within(trip).getByText("About 64 min · about Rs 100 · 2 legs")).toBeTruthy();
+    expect(within(trip).getByText("64")).toBeTruthy();
     expect(within(trip).getByRole("link", { name: "Change my trip" }).getAttribute("href")).toBe("/trip");
     expect(within(trip).getByText("Blk 13").className).toContain("kc-plate-chingchi");
+    expect(within(trip).getByText("10 min")).toBeTruthy();
+
+    const mates = screen.getByRole("region", { name: "42 are already here" });
+    expect(within(mates).getByText("Ayesha, Usman and 40 others")).toBeTruthy();
+    expect(within(mates).getByRole("link", { name: "Say hi to your batch" }).getAttribute("href")).toBe("/batch/members");
 
     const dept = screen.getByRole("region", { name: "Computer Science" });
-    expect(within(dept).getByText("Ayesha Siddiqui · Answered · 3 replies · 2h")).toBeTruthy();
+    expect(within(dept).getByText("Answered")).toBeTruthy();
 
-    expect(screen.getByRole("link", { name: /First things first/ }).getAttribute("href")).toBe("/guide");
-    expect(screen.queryByRole("region", { name: "Message requests", hidden: false })).toBeTruthy();
+    expect(screen.getAllByRole("link", { name: /First things first/ }).some((a) => a.getAttribute("href") === "/guide")).toBe(true);
     expect(screen.queryByText(/No requests yet/)).toBeNull();
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
   });
 
   test("new account (empty): first-post prompt, trip prompt, no-requests card, no department card", () => {
     render(<HomeView {...DEFAULT} requests={ready({ count: 0, people: [] })} batchPosts={ready([])} deptPosts={ready([])} trip={ready(null)} />);
-    expect(screen.queryByRole("heading", { name: /message requests?$/ })).toBeNull();
+    expect(screen.queryByRole("region", { name: "Message requests" })).toBeNull();
     expect(screen.getByRole("heading", { name: "Nobody has posted yet." })).toBeTruthy();
-    expect(screen.getByText("You're one of the first 43. Say hi and tell people where you're from.")).toBeTruthy();
+    expect(screen.getByText(/You're one of the first 43\./)).toBeTruthy();
     expect(screen.getByRole("link", { name: "Write the first post" }).getAttribute("href")).toBe("/batch");
     expect(screen.getByRole("heading", { name: "Where are you coming from?" })).toBeTruthy();
-    expect(screen.getByRole("link", { name: "Plan my trip" }).getAttribute("href")).toBe("/trip");
     expect(screen.getByRole("link", { name: "Discover students" }).getAttribute("href")).toBe("/discover");
     expect(screen.queryByText("Department wall")).toBeNull();
+    expect(stat("requests waiting")).toBe("0");
+  });
+
+  test("only member of the batch: no batchmates card, first-one-here copy", () => {
+    const alone: HomeBatch = { info: { ...INFO, memberCount: 1 }, mates: [] };
+    render(<HomeView {...DEFAULT} batch={ready(alone)} batchPosts={ready([])} />);
+    expect(screen.getByText(/You're the first one here\./)).toBeTruthy();
+    expect(screen.queryByText("Your batchmates")).toBeNull();
+    expect(stat("batchmates here")).toBe("0");
+  });
+
+  test("Q-05: no start date hides the countdown stat", () => {
+    render(<HomeView {...DEFAULT} daysToClasses={null} />);
+    expect(screen.queryByText(/to classes/)).toBeNull();
   });
 
   test("requests card is not drawn when the count is 0 on an active account", () => {
@@ -108,11 +137,12 @@ describe("HomeView (S05)", () => {
   });
 
   test("loading: skeleton cards announced, no content", () => {
-    render(<HomeView {...DEFAULT} heading={null} lede={null} batch={LOADING} requests={LOADING} batchPosts={LOADING} deptPosts={LOADING} trip={LOADING} />);
+    render(<HomeView {...DEFAULT} heading={null} dateLine={null} batch={LOADING} requests={LOADING} batchPosts={LOADING} deptPosts={LOADING} trip={LOADING} />);
     expect(screen.getByRole("heading", { level: 1, name: "Home" })).toBeTruthy();
     expect(screen.getByRole("status", { name: "Loading your batch" })).toBeTruthy();
     expect(screen.getByRole("status", { name: "Loading your trip" })).toBeTruthy();
-    expect(screen.getAllByRole("status", { name: "Loading department wall" })).toHaveLength(1);
+    expect(screen.getByRole("status", { name: "Loading department wall" })).toBeTruthy();
+    expect(screen.getByRole("status", { name: "Loading batchmates" })).toBeTruthy();
     expect(screen.queryByRole("link", { name: "Open wall" })).toBeNull();
   });
 
@@ -126,6 +156,7 @@ describe("HomeView (S05)", () => {
     expect(buttons).toHaveLength(3);
     buttons.forEach((b) => fireEvent.click(b));
     expect(onRetry.mock.calls.map((c) => c[0]).sort()).toEqual(["batchPosts", "requests", "trip"]);
+    expect(screen.queryByText("requests waiting")).toBeNull();
     // The rest of the page still works.
     expect(screen.getByRole("region", { name: "Computer Science" })).toBeTruthy();
   });
@@ -133,11 +164,12 @@ describe("HomeView (S05)", () => {
 
 describe("Home (data)", () => {
   const ME = { id: "me", name: "Hira Khan", role: "STUDENT" as const, department: { id: "dep-1", shortName: "UBIT" }, batch: { id: "b1", label: "BSCS 2027" } };
+  const person = (id: string, name: string, relation: string) => ({ id, name, relation, conversationId: null, department: null, batch: null });
 
   function routeFetch(requests: { status: number; body?: unknown }) {
     const fn = vi.fn(async (url: string) => {
       const r = url.startsWith("/api/batch/members")
-        ? { status: 200, body: { items: [], total: 0, nextCursor: null, batch: BATCH } }
+        ? { status: 200, body: { items: [person("me", "Hira Khan", "self"), person("u1", "Ayesha Siddiqui", "none")], total: 2, nextCursor: null, batch: INFO } }
         : url.startsWith("/api/conversations?tab=requests")
           ? requests
           : url.includes("unread-count")
@@ -149,7 +181,7 @@ describe("Home (data)", () => {
     return fn;
   }
 
-  test("reads the real batch and requests APIs; countdown from config", async () => {
+  test("reads the real batch and requests APIs; countdown from config; the viewer is not a batchmate", async () => {
     vi.stubEnv("NEXT_PUBLIC_CLASSES_START_DATE", "2027-01-09");
     const other = { id: "u2", name: "Sana Qureshi", department: { id: "d", shortName: "Mass Comm" }, batch: null };
     routeFetch({ status: 200, body: { items: [{ id: "c1", status: "REQUESTED", iAmRequester: false, other, lastMessage: null, updatedAt: "", acceptedAt: null }], nextCursor: null, requestCount: 1 } });
@@ -159,21 +191,10 @@ describe("Home (data)", () => {
       </SessionProvider>,
     );
     expect(screen.getByRole("heading", { level: 1, name: "Good evening, Hira" })).toBeTruthy();
+    expect(stat("days to classes")).toBe("21");
     expect(await screen.findByText("Sana Qureshi (Mass Comm) wants to chat.")).toBeTruthy();
-    expect(screen.getByText("Classes start in 21 days. 42 batchmates are already here.")).toBeTruthy();
-    expect(await screen.findByRole("region", { name: /UBIT · BSCS/ })).toBeTruthy();
-  });
-
-  test("Q-05: no start date configured hides the countdown", async () => {
-    vi.stubEnv("NEXT_PUBLIC_CLASSES_START_DATE", "");
-    routeFetch({ status: 200, body: { items: [], nextCursor: null, requestCount: 0 } });
-    render(
-      <SessionProvider initial={{ status: "signed-in", me: ME }}>
-        <Home now={NOW} />
-      </SessionProvider>,
-    );
-    expect(await screen.findByText("42 batchmates are already here.")).toBeTruthy();
-    expect(screen.queryByText(/Classes start/)).toBeNull();
+    expect(await screen.findByText(/^Ayesha and 41 others$/)).toBeTruthy();
+    expect(screen.queryByText(/Hira and/)).toBeNull();
   });
 
   test("a failing source shows Retry, and Retry reads it again", async () => {

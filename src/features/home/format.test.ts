@@ -73,3 +73,18 @@ describe("ago and post meta", () => {
     expect(postMeta({ ...base, replyCount: 0, answered: false }, now)).toBe("Ayesha Siddiqui · No replies yet · 2h");
   });
 });
+
+describe("date line and mates line", () => {
+  test("Karachi weekday, day, month", async () => {
+    const { dateLine } = await import("./format");
+    expect(dateLine(new Date("2026-12-19T20:00:00+05:00"))).toBe("Saturday, 19 December");
+    expect(dateLine(new Date("2026-12-19T20:00:00Z"))).toBe("Sunday, 20 December");
+  });
+  test("first names and the rest", async () => {
+    const { matesLine } = await import("./format");
+    expect(matesLine(["Ayesha Siddiqui", "Usman Raza", "Ali"], 42)).toBe("Ayesha, Usman and 40 others");
+    expect(matesLine(["Ayesha Siddiqui", "Usman Raza"], 3)).toBe("Ayesha, Usman and 1 other");
+    expect(matesLine(["Ayesha Siddiqui"], 1)).toBe("Ayesha");
+    expect(matesLine([], 5)).toBe("5 batchmates");
+  });
+});

@@ -45,7 +45,7 @@ Parallel-safe editing: each developer edits **only their own task rows** and add
 | T-10 | Trip planner data research and seed | NOT STARTED | — | — | — |
 | T-11 | Trip planner engine API | NOT STARTED | — | — | — |
 | T-12 | Trip planner UI, map and saved home | NOT STARTED | — | — | — |
-| T-13 | Home dashboard | IN REVIEW | Claude (for Asjal) | `feat/T-13-home` (local, not pushed) | 2026-12-19 local: lint ✓, typecheck ✓, unit/component 291 ✓ incl. 17 new (7 AppShell tests fail the same way on `main`: `localStorage` undefined in jsdom), build ✓; desktop and 360 px phone checked in every state (D-218). Walls posts and saved trip are MOCK until T-05/T-11 |
+| T-13 | Home dashboard | IN REVIEW | Claude (for Asjal) | `feat/T-13-home` (local, not pushed) | 2026-12-19 local: lint ✓, typecheck ✓, unit/component 291 ✓ incl. 17 new (7 AppShell tests fail the same way on `main`: `localStorage` undefined in jsdom), build ✓; desktop and 360 px phone checked in every state (D-218); redesigned at the owner's request (D-219), 20 Home tests. Walls posts and saved trip are MOCK until T-05/T-11 |
 | T-14 | Profile and settings | NOT STARTED | — | — | — |
 | T-15 | Admin: users, voucher view, ban/unban | IN REVIEW | Lead dev | `feat/T-15-admin-users` | 2026-12-19 local: lint ✓, typecheck ✓, unit/component 280 ✓, build ✓, `test:api` admin 7 ✓ + messaging 17 ✓, e2e J6 ban 2/2 ✓ (AC22, AC24, axe); full e2e 34/36, messaging flaky under API latency (D-216) |
 | T-16 | Admin: reports queue | NOT STARTED | — | — | — |

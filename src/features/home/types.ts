@@ -29,3 +29,10 @@ export type HomeTrip = {
   fareRs: number | null;
   legs: { mode: TripLegMode; label: string; minutes: number }[];
 };
+
+/** The viewer's batch and a few batchmates (names only, BR-003) for the "already here" card. */
+export type HomeBatch = {
+  info: import("@/features/people/types").BatchInfo;
+  /** Up to 6 other members, newest first as the API lists them. */
+  mates: string[];
+};

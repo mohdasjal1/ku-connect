@@ -2,6 +2,10 @@
 
 All notable changes to this project and its documentation. Newest first. Format: date, area, change, reference (task / decision / PR).
 
+## 2026-12-19 — T-13 Home redesign (D-219)
+
+- Home gets a hero with the date, greeting, live numbers and quick actions; a bento grid with the batch feed, trip, batchmates (real data), department wall and First things first; richer post rows. Tests: 20.
+
 ## 2026-12-19 — T-13 Home dashboard
 
 - S05 Home replaces the placeholder: greeting, countdown (Q-05), message requests banner, My batch posts, My trip to KU, department wall, First things first; default, new account, loading and error states, each card on its own (D-218).
