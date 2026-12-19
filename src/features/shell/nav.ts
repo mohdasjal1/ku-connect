@@ -65,6 +65,9 @@ export function pageTitle(pathname: string): string {
     return f ? `More / ${f.title}` : "More";
   }
   if (isUnder(pathname, "/messages")) return "Messages";
+  if (pathname === "/posts/new") return "Walls / New post";
+  if (/^\/posts\/[^/]+\/edit$/.test(pathname)) return "Walls / Edit post";
+  if (isUnder(pathname, "/posts")) return "Walls";
   const more = MORE_LINKS.find((l) => isUnder(pathname, l.href));
   if (more) return more.sidebarLabel;
   const primary = PRIMARY_NAV.find((i) => isUnder(pathname, i.href));

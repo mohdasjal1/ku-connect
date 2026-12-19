@@ -1,6 +1,6 @@
 import type { HomeTrip, TripLegMode } from "../types";
 
-// Mini route map for the Home trip card (T-13, D-220). A schematic, not a street map: the route runs
+// Mini route map for the Home trip card (T-13, D-224). A schematic, not a street map: the route runs
 // from the home pin (bottom left) to the department (top right), one coloured segment per leg, its
 // length shared by minutes, with a stop dot where the vehicle changes. Inline SVG and tokens only, so
 // no map library or tile requests (the real map with Leaflet is S14, T-12).

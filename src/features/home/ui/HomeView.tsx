@@ -8,7 +8,7 @@ import { ago, matesLine, requestsLine } from "../format";
 import { RouteMap } from "./RouteMap";
 import type { HomeBatch, HomePost, HomeRequests, HomeTrip, Section } from "../types";
 
-// S05 Home, presentational (T-13, redesigned at the owner's request, D-219).
+// S05 Home, presentational (T-13, redesigned at the owner's request, D-223).
 // Layout: a hero (date, greeting, three live numbers, quick actions), the requests banner, then a
 // bento grid: batch feed (tall) | trip, batchmates · department wall | First things first.
 // Phone: one column in DOM order. Every card has loading, empty, error (notice + Retry) and success.

@@ -2,20 +2,33 @@
 
 All notable changes to this project and its documentation. Newest first. Format: date, area, change, reference (task / decision / PR).
 
-## 2026-12-20 — T-13 Home polish (D-220)
+## 2026-12-20 — T-13 Home polish (D-224)
 
 - Mini route map on the trip card; two balanced columns; dev badge hidden; phone tab bar respects the safe area. Tests: 22.
 
-## 2026-12-19 — T-13 Home redesign (D-219)
+## 2026-12-19 — T-13 Home redesign (D-223)
 
 - Home gets a hero with the date, greeting, live numbers and quick actions; a bento grid with the batch feed, trip, batchmates (real data), department wall and First things first; richer post rows. Tests: 20.
 
 ## 2026-12-19 — T-13 Home dashboard
 
-- S05 Home replaces the placeholder: greeting, countdown (Q-05), message requests banner, My batch posts, My trip to KU, department wall, First things first; default, new account, loading and error states, each card on its own (D-218).
+- S05 Home replaces the placeholder: greeting, countdown (Q-05), message requests banner, My batch posts, My trip to KU, department wall, First things first; default, new account, loading and error states, each card on its own (D-222).
 - Batch and department posts and the saved trip are labelled MOCK until T-05 and T-11.
 - Tests: 17 (format helpers, every state, real API wiring, Retry).
 
+## 2026-12-19 — T-06 Walls UI
+
+- Screens on `feat/T-06-walls-ui` (not merged): S06 batch wall, S10 General and department walls (search with highlight, sort, Show more, no-results, loading, error, empty "Day zero"), S08 post detail (two-level replies, Top/Newest, accept / change accepted, vote, reply, edit, delete with confirm, report with toast, removed and no-access states), S09 new and edit post (radio cards, counters, inline errors, tags, question toggle, Posting…). Replaces the T-04/T-07 placeholders.
+- Optimistic votes with rollback; admin read-only; another department's wall shows "You don't have access" (AC4). Decisions in D-221; Q-06e applied.
+- Tests: 62 unit/component tests; `tests/e2e/walls.spec.ts` J3 with two live students (AC4–AC9, axe).
+
+## 2026-12-19 — T-05 Walls API
+
+- Walls API on `feat/T-05-walls-api` (not merged): `GET /api/walls/{scope}/{scopeId?}/posts` (newest/top, title or tag search with literal wildcards, tag filter, cursor paging, wall header with member count), `POST /api/posts`, `GET/PATCH/DELETE /api/posts/{id}`, `POST /api/posts/{id}/replies` (two levels), `PATCH/DELETE /api/replies/{id}`, `PUT /api/votes` (toggle), `PUT /api/posts/{id}/accepted-reply`, `POST /api/reports` (once ever). Contracts confirmed in API_CONTRACTS, with the additions listed there.
+- Points kept in `User.points`, changed in the same transaction as each vote, accept and delete; deleting content takes back what it earned (D-218). Every points write locks the post row, so concurrent taps and deletes cannot drift points.
+- Admin read-only on all walls (D-219, Q-37); no accepting or reporting your own content (D-220); Q-12 and Q-13 defaults applied.
+- Code in `src/features/walls/` (pure rules, schemas, cursor and serializers unit-tested) and thin route handlers; new error codes in `src/server/errors.ts`.
+- Tests: 53 new unit tests; `tests/api/walls.test.ts` live HTTP tests (39, including race tests found by the branch review) with throwaway students removed afterwards.
 ## 2026-12-19 — Layout: full-width pages, collapsible sidebar (D-217)
 
 - Signed-in pages fill the content area; the desktop sidebar collapses to icons with an arrow button (remembered per browser).
