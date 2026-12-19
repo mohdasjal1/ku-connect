@@ -86,6 +86,17 @@ describe("S20 Admin · Users", () => {
     expect(screen.getByRole("button", { name: "Faraz Ahmed" }).getAttribute("aria-current")).toBe("true");
   });
 
+  test("?user={id} (S21 View author) opens that user's details on load", async () => {
+    routeFetch(standard);
+    window.history.pushState({}, "", "/admin/users?user=u2");
+    try {
+      render(<AdminUsers />);
+      expect(await screen.findByRole("region", { name: "Details: Faraz Ahmed" })).toBeTruthy();
+    } finally {
+      window.history.pushState({}, "", "/");
+    }
+  });
+
   test("Ban user → confirm → banned state, list pill and toast; Unban reverts", async () => {
     const fetchFn = routeFetch(standard);
     render(<AdminUsers />);

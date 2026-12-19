@@ -753,3 +753,19 @@ a { color: var(--green); }
 .kc-post-skel .kc-skel { display: block; }
 .kc-btn-muted { color: var(--ink-muted); }
 .kc-post-page .kc-state-title { font-size: 26px; line-height: 32px; }
+
+/* Admin reports (T-16, S21) */
+.kc-reports-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-5); }
+.kc-reports-head .kc-page-h1 { margin: 0; }
+.kc-report-list { display: grid; gap: var(--space-4); }
+.kc-report-card { display: grid; gap: var(--space-3); padding: var(--space-4); }
+@media (min-width: 960px) { .kc-report-card { padding: var(--space-5) var(--space-5) var(--space-4); } }
+.kc-report-top { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; }
+.kc-report-type { display: inline-flex; align-items: center; min-height: 28px; padding: 0 var(--space-2); border-radius: var(--radius-pill); background: var(--paper-sunk); color: var(--ink-muted); font-size: 14px; font-weight: 600; }
+.kc-report-where { margin: 0; }
+.kc-report-count { margin-left: auto; }
+.kc-report-author .kc-initials { width: 32px; height: 32px; font-size: 12px; }
+.kc-report-excerpt { margin: 0; padding: var(--space-3) var(--space-4); border-left: 4px solid var(--brick); border-radius: var(--radius-sm); background: var(--paper-sunk); overflow-wrap: anywhere; }
+.kc-report-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
+.kc-report-author-link { margin-left: auto; min-height: 44px; display: inline-flex; align-items: center; padding: 0 var(--space-2); font-weight: 600; }
+.kc-report-skel .kc-skel { display: block; }

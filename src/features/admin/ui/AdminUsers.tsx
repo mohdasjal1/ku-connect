@@ -23,6 +23,8 @@ const STATUS_OPTIONS = [
   { value: "banned", label: "Banned" },
   { value: "reported", label: "Reported" },
 ] as const;
+/** Ids are UUIDs; anything else in `?user=` is ignored (the API would answer 404 anyway). */
+const USER_ID = /^[\w-]{1,64}$/;
 export const BAN_HELP = 'Banned users can\'t log in. Their content stays, shown as "Removed user".';
 
 type ListState = { status: "loading" | "error" | "ready"; data: AdminUsersResponse | null };
@@ -86,6 +88,15 @@ export function AdminUsers() {
     setActionError(null);
     void loadDetail(id);
   };
+
+  // `/admin/users?user={id}` (S21 "View author", T-16): open that user's details on load.
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get("user");
+    if (!id || !USER_ID.test(id)) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time deep link read on mount
+    setSelected(id);
+    void loadDetail(id);
+  }, [loadDetail]);
 
   const showMore = async () => {
     if (!list.data?.nextCursor) return;
