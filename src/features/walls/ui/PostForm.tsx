@@ -57,7 +57,7 @@ function NewPost({ initialWall }: { initialWall: WallScope | null }) {
   choices.push({ scope: "general", scopeId: null, title: "General", line: "Every KU student" });
   const [scope, setScope] = useState<WallScope>(initialWall ?? "batch");
   const chosen = choices.find((c) => c.scope === scope) ?? choices[0];
-  return <PostFields heading="New post" choices={choices} chosen={chosen} onChoose={setScope} initial={EMPTY} />;
+  return <PostFields heading="New post" choices={choices} chosen={chosen} onChoose={setScope} initial={EMPTY} waiting={!me} />;
 }
 
 function EditPost({ postId }: { postId: string }) {
@@ -110,6 +110,7 @@ function PostFields({
   locked = false,
   initial,
   postId,
+  waiting = false,
 }: {
   heading: string;
   choices: Choice[];
@@ -119,6 +120,8 @@ function PostFields({
   initial: Draft;
   /** Set when editing. */
   postId?: string;
+  /** The session hasn't said which walls are yours yet: never post to a fallback wall. */
+  waiting?: boolean;
 }) {
   const router = useRouter();
   const [draft, setDraft] = useState<Draft>(initial);
@@ -132,7 +135,7 @@ function PostFields({
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
-    if (busy) return;
+    if (busy || waiting) return;
     const added = draft.tagDraft.trim() ? addTag(draft.tags, draft.tagDraft) : { tags: draft.tags, error: null };
     const title = draft.title.trim();
     const body = draft.body.trim();
@@ -278,7 +281,7 @@ function PostFields({
           <button type="button" className="kc-btn" onClick={() => router.back()}>
             Cancel
           </button>
-          <button type="submit" className="kc-btn kc-btn-primary" disabled={busy}>
+          <button type="submit" className="kc-btn kc-btn-primary" disabled={busy || waiting}>
             {busy ? (editing ? "Saving…" : "Posting…") : editing ? "Save changes" : `Post to ${chosen.title}`}
           </button>
         </div>

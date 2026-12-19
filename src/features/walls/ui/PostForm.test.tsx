@@ -116,6 +116,17 @@ describe("S09 new post", () => {
     expect(sent(fn, "POST", "/api/posts")[0]).toMatchObject({ scope: "batch", scopeId: BATCH });
   });
 
+  test("no posting until the session says which walls are yours (review: wrong wall)", () => {
+    stub();
+    render(
+      <SessionProvider initial={{ status: "loading", me: null }}>
+        <PostForm mode="new" initialWall="batch" />
+      </SessionProvider>,
+    );
+    const submit = screen.getByRole("button", { name: /^Post to/ });
+    expect(submit.hasAttribute("disabled")).toBe(true);
+  });
+
   test("Cancel goes back", () => {
     stub();
     renderForm(<PostForm mode="new" initialWall="general" />);

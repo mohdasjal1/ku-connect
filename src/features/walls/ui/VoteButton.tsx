@@ -1,5 +1,6 @@
 "use client";
 
+import { useId } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { useVote } from "./useVote";
 
@@ -26,16 +27,21 @@ export function VoteButton({
   variant?: "column" | "pill";
 }) {
   const vote = useVote({ type, id, voted, count }, onError);
+  const descId = useId();
   const label = vote.count === 1 ? "1 upvote" : `${vote.count} upvotes`;
   const interactive = canVote && !own;
 
   if (variant === "pill") {
     return interactive ? (
-      <button type="button" className="kc-vote-pill" aria-pressed={vote.voted} aria-label="Upvote" onClick={() => void vote.toggle()}>
-        <Icon name="up" size={18} />
-        <span aria-hidden="true">{vote.count}</span>
-        <span className="kc-sr-only">{label}</span>
-      </button>
+      <>
+        <button type="button" className="kc-vote-pill" aria-pressed={vote.voted} aria-label="Upvote" aria-describedby={descId} onClick={() => void vote.toggle()}>
+          <Icon name="up" size={18} />
+          <span aria-hidden="true">{vote.count}</span>
+        </button>
+        <span id={descId} className="kc-sr-only">
+          {label}
+        </span>
+      </>
     ) : (
       <span className="kc-vote-pill kc-vote-pill-own" title={label}>
         <Icon name="up" size={18} />
@@ -48,14 +54,16 @@ export function VoteButton({
   return (
     <div className={interactive ? "kc-votebox" : "kc-votebox kc-votebox-own"}>
       {interactive ? (
-        <button type="button" className="kc-vote-btn" aria-pressed={vote.voted} aria-label="Upvote" onClick={() => void vote.toggle()}>
+        <button type="button" className="kc-vote-btn" aria-pressed={vote.voted} aria-label="Upvote" aria-describedby={descId} onClick={() => void vote.toggle()}>
           <Icon name="up" size={20} />
         </button>
       ) : null}
       <span className="kc-vote-count" aria-hidden="true">
         {vote.count}
       </span>
-      <span className="kc-sr-only">{label}</span>
+      <span id={descId} className="kc-sr-only">
+        {label}
+      </span>
     </div>
   );
 }

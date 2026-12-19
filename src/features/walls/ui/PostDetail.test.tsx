@@ -179,6 +179,20 @@ describe("S08 post detail", () => {
     expect(calls(fn, "POST", "/api/posts/p1/replies")).toEqual([{ body: "Try the admin block." }]);
   });
 
+  test("reply saved but the reload fails: says so instead of losing it (review)", async () => {
+    let gets = 0;
+    stub((url, init) => {
+      if (init?.method === "POST") return { status: 201, body: {} };
+      gets += 1;
+      return gets === 1 ? { status: 200, body: post() } : { status: 500 };
+    });
+    as(HIRA, <PostDetail postId="p1" />);
+    await screen.findByRole("heading", { level: 1 });
+    fireEvent.change(screen.getByLabelText("Your reply"), { target: { value: "Try the admin block." } });
+    fireEvent.click(screen.getByRole("button", { name: "Post reply" }));
+    expect(await screen.findByText("Reply posted. Reload the page to see it.")).toBeTruthy();
+  });
+
   test("Reply on a nested reply answers its parent: two levels only (AC6)", async () => {
     const fn = stub((url, init) => (init?.method === "POST" ? { status: 201, body: {} } : { status: 200, body: post() }));
     as(HIRA, <PostDetail postId="p1" />);

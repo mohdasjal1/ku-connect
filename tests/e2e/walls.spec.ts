@@ -138,14 +138,17 @@ test.describe("walls J3 (real Supabase project)", () => {
     await aSeesB.getByRole("button", { name: "Reply", exact: true }).click();
     await pa.getByRole("textbox", { name: `Reply to ${b.name}` }).fill("Thank you! Are they open on Saturdays?");
     await pa.getByRole("button", { name: `Post reply to ${b.name}` }).click();
-    await expect(pa.getByText("Thank you! Are they open on Saturdays?")).toBeVisible();
+    // Wait for the stored reply, not the text: a controlled <textarea> also holds that text while posting.
+    await expect(pa.getByRole("textbox", { name: `Reply to ${b.name}` })).toHaveCount(0);
+    await expect(pa.getByRole("article", { name: `Reply by ${a.name}` })).toBeVisible();
     await pb.reload();
     const nested = pb.getByRole("article", { name: `Reply by ${a.name}` });
     await expect(nested).toBeVisible();
     await nested.getByRole("button", { name: "Reply", exact: true }).click();
     await pb.getByRole("textbox", { name: `Reply to ${a.name}` }).fill("Monday to Friday, before 1 pm.");
     await pb.getByRole("button", { name: `Post reply to ${a.name}` }).click();
-    await expect(pb.getByText("Monday to Friday, before 1 pm.")).toBeVisible();
+    await expect(pb.getByRole("textbox", { name: `Reply to ${a.name}` })).toHaveCount(0);
+    await expect(pb.getByRole("paragraph").filter({ hasText: "Monday to Friday, before 1 pm." })).toBeVisible();
     const depth = await pool.query<{ body: string; parent: string | null }>(
       `select r.body, p.parent_reply_id as parent from replies r left join replies p on p.id = r.parent_reply_id where r.post_id = $1`,
       [postId],

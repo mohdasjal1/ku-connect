@@ -113,13 +113,13 @@ export function PostDetail({ postId }: { postId: string }) {
       const json = parentId ? { body, parentReplyId: parentId } : { body };
       const r = await api(`/api/posts/${post.id}/replies`, { method: "POST", json });
       if (!r.ok) return r.error.fields?.body ?? r.error.message;
-      await fetchPost();
+      if (!(await fetchPost())) setToast("Reply posted. Reload the page to see it.");
       return null;
     },
     edit: async (reply, body) => {
       const r = await api(`/api/replies/${reply.id}`, { method: "PATCH", json: { body } });
       if (!r.ok) return r.error.fields?.body ?? r.error.message;
-      await fetchPost();
+      if (!(await fetchPost())) setToast("Reply saved. Reload the page to see it.");
       return null;
     },
     accept: async (reply) => {

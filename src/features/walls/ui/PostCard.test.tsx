@@ -82,6 +82,20 @@ describe("VoteButton optimistic toggle", () => {
     expect(onError).toHaveBeenCalledWith("Your vote didn't count. Try again.");
   });
 
+  test("pill: the count is the button's description for screen readers (review I-2)", () => {
+    render(<VoteButton type="reply" id="r1" voted={false} count={3} own={false} canVote onError={() => {}} variant="pill" />);
+    const btn = screen.getByRole("button", { name: "Upvote" });
+    const desc = btn.getAttribute("aria-describedby");
+    expect(desc && document.getElementById(desc)?.textContent).toBe("3 upvotes");
+  });
+
+  test("new props after a reload replace the shown count (review: stale votes)", () => {
+    const { rerender } = render(<VoteButton type="post" id="p1" voted={false} count={3} own={false} canVote onError={() => {}} />);
+    rerender(<VoteButton type="post" id="p1" voted count={5} own={false} canVote onError={() => {}} />);
+    expect(screen.getByText("5")).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Upvote" }).getAttribute("aria-pressed")).toBe("true");
+  });
+
   test("ignores clicks while a vote is on its way", () => {
     const { fn } = stubFetch(200, { voted: true, count: 1 });
     render(<VoteButton type="post" id="p1" voted={false} count={0} own={false} canVote onError={() => {}} />);

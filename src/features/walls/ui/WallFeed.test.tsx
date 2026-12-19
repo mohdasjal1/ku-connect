@@ -104,6 +104,15 @@ describe("WallFeed (S06/S10 lists)", () => {
     expect(await screen.findByRole("link", { name: "Best canteen near UBIT?" })).toBeTruthy();
   });
 
+  test("a failed reload with posts on screen says so and offers Try again (review I-1)", async () => {
+    stub((url) => (url.includes("q=fees") ? { status: 500 } : { status: 200, body: list() }));
+    render(feed());
+    await screen.findByRole("link", { name: "Best canteen near UBIT?" });
+    fireEvent.change(screen.getByLabelText("Search titles and tags"), { target: { value: "fees" } });
+    expect(await screen.findByText("We couldn't load the wall.")).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Try again" })).toBeTruthy();
+  });
+
   test("403 NO_ACCESS calls onNoAccess and shows no posts (AC4)", async () => {
     stub(() => ({ status: 403, body: { error: { code: "NO_ACCESS", message: "You don't have access." } } }));
     const onNoAccess = vi.fn();

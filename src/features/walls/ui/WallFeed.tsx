@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { Icon } from "@/components/ui/Icon";
+import { Notice } from "@/components/ui/Notice";
 import { Toast } from "@/components/ui/Toast";
 import { api } from "@/lib/api-client";
 import type { PostSummary, WallListResponse } from "../types";
@@ -132,6 +133,13 @@ export function WallFeed({
         </div>
       </div>
 
+      {state.status === "error" && data && (
+        <Notice tone="error" title="We couldn't load the wall.">
+          <button type="button" className="kc-link kc-link-button" onClick={() => void load()}>
+            Try again
+          </button>
+        </Notice>
+      )}
       {state.status === "error" && !data ? (
         <section className="kc-card kc-wall-state" role="alert">
           <span className="kc-wall-state-icon kc-wall-state-icon-warn">
