@@ -2,6 +2,12 @@
 
 All notable changes to this project and its documentation. Newest first. Format: date, area, change, reference (task / decision / PR).
 
+## 2026-12-19 — T-06 Walls UI
+
+- Screens on `feat/T-06-walls-ui` (not merged): S06 batch wall, S10 General and department walls (search with highlight, sort, Show more, no-results, loading, error, empty "Day zero"), S08 post detail (two-level replies, Top/Newest, accept / change accepted, vote, reply, edit, delete with confirm, report with toast, removed and no-access states), S09 new and edit post (radio cards, counters, inline errors, tags, question toggle, Posting…). Replaces the T-04/T-07 placeholders.
+- Optimistic votes with rollback; admin read-only; another department's wall shows "You don't have access" (AC4). Decisions in D-221; Q-06e applied.
+- Tests: 62 unit/component tests; `tests/e2e/walls.spec.ts` J3 with two live students (AC4–AC9, axe).
+
 ## 2026-12-19 — T-05 Walls API
 
 - Walls API on `feat/T-05-walls-api` (not merged): `GET /api/walls/{scope}/{scopeId?}/posts` (newest/top, title or tag search with literal wildcards, tag filter, cursor paging, wall header with member count), `POST /api/posts`, `GET/PATCH/DELETE /api/posts/{id}`, `POST /api/posts/{id}/replies` (two levels), `PATCH/DELETE /api/replies/{id}`, `PUT /api/votes` (toggle), `PUT /api/posts/{id}/accepted-reply`, `POST /api/reports` (once ever). Contracts confirmed in API_CONTRACTS, with the additions listed there.

@@ -73,7 +73,14 @@ Approach (D-210): tokens as CSS variables in `src/styles/tokens.css` (checked ag
 | Button danger (solid) | `src/styles/components.css` | `kc-btn-danger-solid` | T-15 | S20 "Ban user" (filled brick); `kc-btn-danger` stays the outlined variant |
 | Sidebar collapse toggle | `src/components/shell/AppShell.tsx` (`useCollapsed`) | `kc-side-toggle`, `kc-app.is-collapsed`, `kc-side-label` | D-217 | desktop only; `aria-expanded`, "Collapse/Expand sidebar"; saved in localStorage |
 
-Not built yet (rest of T-01): PostCard, RouteLeg, MessageBubble, app navigation shells (top bar, tab bar, sidebars), Dialog, Toast, SegmentedSwitch, Tabs, Menu, the `/dev/components` gallery.
+| `PostCard`, `VoteButton`, `AuthorLine`, `PostLabels` | `src/features/walls/ui/PostCard.tsx`, `VoteButton.tsx` | `kc-postcard`, `kc-votebox`, `kc-vote-btn`, `kc-vote-pill`, `kc-post-label*`, `kc-pts`, `kc-post-tag`, `kc-hit` | T-06 | Vote column (cards, S08 post) or pill (replies); own content and admin: count only; whole card links to S08 |
+| `SegmentedSwitch` | `src/features/walls/ui/SegmentedSwitch.tsx` | `kc-seg`, `kc-seg-option` | T-06 | radiogroup, roving tabindex, arrow keys; sort Newest / Most upvoted, Top / Newest |
+| `Menu` (overflow ⋯) | `src/features/walls/ui/Menu.tsx` | `kc-menu*`, `kc-menu-reason` | T-06 | `aria-haspopup="menu"`, arrows, Escape returns focus; disabled item shows its reason ("Has accepted answer") |
+| `WallFeed` | `src/features/walls/ui/WallFeed.tsx` | `kc-wall-*`, `kc-fab` | T-06 | sort + search + list + Show more + every state (skeleton, empty, no results, error); reuse for T-13 previews |
+| Reply thread, `ReplyComposer` | `src/features/walls/ui/ReplyThread.tsx`, `ReplyComposer.tsx` | `kc-reply*`, `kc-accepted`, `kc-composer-card` | T-06 | two levels, accepted band, counter 0 / 1,000 |
+| `PostForm`, `TagInput`, wall radio cards, toggle | `src/features/walls/ui/PostForm.tsx`, `TagInput.tsx` | `kc-post-form`, `kc-wall-choice`, `kc-tag-box`, `kc-tag-chip`, `kc-switch`, `kc-question-toggle` | T-06 | S09 new/edit; toggle is a checkbox with `role="switch"` |
+
+Not built yet (rest of T-01): RouteLeg, the `/dev/components` gallery. (Dialog, Toast, navigation shells: T-04/T-07/T-09; PostCard, SegmentedSwitch, Menu: T-06.)
 
 ## Tooltip, dropdown, table, badge notes
 

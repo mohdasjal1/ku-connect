@@ -635,6 +635,7 @@ a { color: var(--green); }
 @media (min-width: 960px) { .kc-new-post-btn { display: inline-flex; } }
 .kc-fab { position: fixed; right: var(--space-4); bottom: calc(var(--tabbar-h) + var(--space-4)); z-index: 30; min-height: 56px; padding: 0 var(--space-5); border-radius: var(--radius-pill); box-shadow: var(--shadow-pop); font-size: 17px; }
 @media (min-width: 960px) { .kc-fab { display: none; } }
+@media (max-width: 959px) { .kc-page-batch:has(.kc-fab), .kc-page-walls:has(.kc-fab) { padding-bottom: 88px; } }
 .kc-batch-head-row { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-3); }
 .kc-day-zero { display: inline-block; font-family: var(--font-display); font-weight: 800; font-size: 17px; padding: 2px var(--space-3); background: var(--highlight); color: var(--ink); border-radius: var(--radius-sm); transform: rotate(-2deg); box-shadow: inset 0 0 0 1.5px var(--ink); }
 .kc-wall-state { display: flex; flex-direction: column; align-items: center; gap: var(--space-3); padding: var(--space-7) var(--space-4); text-align: center; }
@@ -684,6 +685,7 @@ a { color: var(--green); }
 .kc-back-link:hover { text-decoration: underline; }
 .kc-post-detail { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: var(--space-3); padding: var(--space-5); }
 .kc-post-detail-top { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-2); }
+.kc-post-detail-top .kc-menu { margin-left: auto; }
 .kc-post-detail h1 { margin: var(--space-1) 0 var(--space-2); font-family: var(--font-display); font-weight: 800; font-size: 26px; line-height: 32px; overflow-wrap: anywhere; }
 @media (min-width: 960px) { .kc-post-detail h1 { font-size: 32px; line-height: 38px; } }
 .kc-post-detail .kc-post-body { white-space: pre-wrap; }
@@ -708,7 +710,7 @@ a { color: var(--green); }
 .kc-reply-empty { padding: var(--space-5); text-align: center; color: var(--ink-muted); }
 
 /* S09 new / edit post */
-.kc-cancel-link { display: inline-flex; align-items: center; gap: var(--space-1); min-height: 44px; color: var(--green); font-weight: 600; background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
+.kc-cancel-link { display: inline-flex; align-items: center; gap: var(--space-1); min-height: 44px; background: none; border: 0; padding: 0; font: inherit; font-weight: 600; color: var(--green); cursor: pointer; }
 .kc-post-form { display: grid; gap: var(--space-5); padding: var(--space-5); }
 @media (min-width: 960px) { .kc-post-form { padding: var(--space-6); } }
 .kc-post-form fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
