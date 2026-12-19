@@ -68,6 +68,10 @@ Approach (D-210): tokens as CSS variables in `src/styles/tokens.css` (checked ag
 | `RequestComposer` (Dialog) | `src/features/people/ui/RequestComposer.tsx` | `Dialog`, `kc-field` | T-07 | S13 "Message request"; counter, help line, inline errors; limit/cooldown handed to the page |
 | `BatchHeader` | `src/features/people/ui/BatchHeader.tsx` | `kc-batch-*`, `kc-stamp`, tabs | T-07 | S06/S07 header with Wall / Batchmates tabs |
 | People CSS | `src/styles/components.css` "Additions (T-07)" | search input, filters, chips, people grid, batch list | T-07 | tokens only |
+| `AdminUsers` (DataTable, SearchInput, FilterSelect, detail panel) | `src/features/admin/ui/AdminUsers.tsx` | `kc-admin-*`, `Dialog`, `Toast`, `Notice` | T-15 | S20; table on desktop with detail beside it, list then detail on phone |
+| `StatusPill` (`kc-pill`) | `src/styles/components.css` "Additions (T-15)" | `kc-pill-ok`, `kc-pill-warn`, `kc-pill-danger` | T-15 | Active / N reports / Banned; text always says the status (colour is not the only cue) |
+| Button danger (solid) | `src/styles/components.css` | `kc-btn-danger-solid` | T-15 | S20 "Ban user" (filled brick); `kc-btn-danger` stays the outlined variant |
+| Sidebar collapse toggle | `src/components/shell/AppShell.tsx` (`useCollapsed`) | `kc-side-toggle`, `kc-app.is-collapsed`, `kc-side-label` | D-217 | desktop only; `aria-expanded`, "Collapse/Expand sidebar"; saved in localStorage |
 
 Not built yet (rest of T-01): PostCard, RouteLeg, MessageBubble, app navigation shells (top bar, tab bar, sidebars), Dialog, Toast, SegmentedSwitch, Tabs, Menu, the `/dev/components` gallery.
 

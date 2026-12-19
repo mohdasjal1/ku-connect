@@ -36,18 +36,18 @@ Parallel-safe editing: each developer edits **only their own task rows** and add
 | T-01 | Design tokens and base UI components | IN PROGRESS | Lead dev | `feat/T-03-auth`, `feat/T-08-messaging-api` | Tokens, styling approach (D-210) and 8 components done in T-03; shell, StateBlock, Dialog and message pieces added in T-04/T-09; open: PostCard, RouteLeg component, Toast, SegmentedSwitch, gallery |
 | T-02 | Database schema, RLS policies and seed | DONE | Lead dev | [PR #2](https://github.com/mohdasjal1/ku-connect/pull/2), merged 2026-12-18 (`03b80cc`); CI green | 2026-12-18 local: lint ✓, typecheck ✓, unit 19/19 ✓, build ✓ (no secrets in `.next/static`), e2e 2/2 ✓, live DB `npm run test:db` 17/17 ✓ (RLS on all tables, browser writes denied, own-messages-only read, private bucket, seed idempotent). 3 migrations applied to the Mumbai project. |
 | T-03 | Auth: signup, login, demo accounts, password reset | DONE | Lead dev | [PR #3](https://github.com/mohdasjal1/ku-connect/pull/3), merged 2026-12-18 (`64830f5`); CI green | Local: lint ✓, typecheck ✓, unit 188 ✓, build ✓, e2e 18 ✓ (axe on all 4 auth pages, live AC1 + AC3), `test:api` 21 ✓, `test:db` 17 ✓. Reset flow checked live on `main`: email sent, link → S24, new password works, old refused, reused link → expired. |
-| T-04 | App shell, navigation, More, coming soon, errors, no-access | IN REVIEW | Lead dev | `feat/T-08-messaging-api` (with T-08, T-09) | 2026-12-19 local: lint ✓, typecheck ✓, unit/component 257 ✓, build ✓, e2e 32 ✓ (phone + desktop, axe on landing/404/More/chat), `test:api` 38 ✓, `test:db` 17 ✓; AC24, AC25 e2e; placeholders name their tasks (D-213) |
+| T-04 | App shell, navigation, More, coming soon, errors, no-access | DONE | Lead dev | `feat/T-08-messaging-api` (with T-08, T-09) | 2026-12-19 local: lint ✓, typecheck ✓, unit/component 257 ✓, build ✓, e2e 32 ✓ (phone + desktop, axe on landing/404/More/chat), `test:api` 38 ✓, `test:db` 17 ✓; AC24, AC25 e2e; placeholders name their tasks (D-213) |
 | T-05 | Walls API | NOT STARTED | — | — | — |
 | T-06 | Walls UI | NOT STARTED | — | — | — |
-| T-07 | People: batchmates and Discover | IN REVIEW | Lead dev | `feat/T-08-messaging-api` (with T-08, T-04, T-09) | 2026-12-19 local: lint ✓, typecheck ✓, unit/component 268 ✓, build ✓, `test:api` 47 ✓ (9 people: AC14 both ways, AC16 fields), e2e 34 ✓ (request sent from Discover, axe on S07/S13) (D-215) |
-| T-08 | Messaging API | IN REVIEW | Lead dev | `feat/T-08-messaging-api` | 2026-12-19 local: lint ✓, typecheck ✓, unit 222 ✓ (34 messaging rules), build ✓, `test:api` 38 ✓ (17 messaging: AC10, AC11, AC13, AC14, AC15, BR-005, BR-007, Realtime < 3 s), `test:db` 17 ✓, e2e 18 ✓; no test users left |
-| T-09 | Messaging UI and Realtime chat | IN REVIEW | Lead dev | `feat/T-08-messaging-api` (with T-08, T-09) | 2026-12-19 local: lint ✓, typecheck ✓, unit/component 257 ✓, build ✓, e2e 32 ✓ (phone + desktop, axe on landing/404/More/chat), `test:api` 38 ✓, `test:db` 17 ✓; two-browser e2e AC10–AC14, AC12 5–920 ms after the message is stored (D-214) |
+| T-07 | People: batchmates and Discover | DONE | Lead dev | `feat/T-08-messaging-api` (with T-08, T-04, T-09) | 2026-12-19 local: lint ✓, typecheck ✓, unit/component 268 ✓, build ✓, `test:api` 47 ✓ (9 people: AC14 both ways, AC16 fields), e2e 34 ✓ (request sent from Discover, axe on S07/S13) (D-215) |
+| T-08 | Messaging API | DONE | Lead dev | `feat/T-08-messaging-api` | 2026-12-19 local: lint ✓, typecheck ✓, unit 222 ✓ (34 messaging rules), build ✓, `test:api` 38 ✓ (17 messaging: AC10, AC11, AC13, AC14, AC15, BR-005, BR-007, Realtime < 3 s), `test:db` 17 ✓, e2e 18 ✓; no test users left |
+| T-09 | Messaging UI and Realtime chat | DONE | Lead dev | `feat/T-08-messaging-api` (with T-08, T-09) | 2026-12-19 local: lint ✓, typecheck ✓, unit/component 257 ✓, build ✓, e2e 32 ✓ (phone + desktop, axe on landing/404/More/chat), `test:api` 38 ✓, `test:db` 17 ✓; two-browser e2e AC10–AC14, AC12 5–920 ms after the message is stored (D-214) |
 | T-10 | Trip planner data research and seed | NOT STARTED | — | — | — |
 | T-11 | Trip planner engine API | NOT STARTED | — | — | — |
 | T-12 | Trip planner UI, map and saved home | NOT STARTED | — | — | — |
 | T-13 | Home dashboard | NOT STARTED | — | — | — |
 | T-14 | Profile and settings | NOT STARTED | — | — | — |
-| T-15 | Admin: users, voucher view, ban/unban | NOT STARTED | — | — | — |
+| T-15 | Admin: users, voucher view, ban/unban | IN REVIEW | Lead dev | `feat/T-15-admin-users` | 2026-12-19 local: lint ✓, typecheck ✓, unit/component 280 ✓, build ✓, `test:api` admin 7 ✓ + messaging 17 ✓, e2e J6 ban 2/2 ✓ (AC22, AC24, axe); full e2e 34/36, messaging flaky under API latency (D-216) |
 | T-16 | Admin: reports queue | NOT STARTED | — | — | — |
 | T-17 | First things first (if time allows) | NOT STARTED | — | — | — |
 | T-18 | Privacy and security verification | NOT STARTED | — | — | — |
@@ -64,7 +64,7 @@ T-08, T-04, T-09, T-07 in review (one branch). T-01 partly done (tokens, styling
 
 ## 6. Upcoming (next 3)
 
-1. Push and PR for `feat/T-08-messaging-api` (T-08 + T-04 + T-09 + T-07) with the lead dev's go-ahead; lead dev merges after CI.
+1. Push and PR for `feat/T-15-admin-users` with the lead dev's go-ahead; lead dev merges after CI.
 2. T-05/T-06 Walls (replace the `/batch` wall and `/walls` placeholders; keep `BatchHeader`).
 3. T-13 Home and T-14 Profile (replace their placeholders; Log out moves to Profile).
 
@@ -163,3 +163,10 @@ One sub-entry per developer (`### T-XX (name)`). Each developer overwrites only 
 **Done:** At the lead dev's request, T-07 on the same branch: `GET /api/people`, `GET /api/batch/members`, `GET /api/people/{id}` (blocked never listed, public fields + `relation`, `conversationId`), S13 Discover with the message-request dialog and all states, S07 Batchmates with the batch header; `/batch` wall placeholder now has the header and tabs. Toast component. Avatar accessible-name fix (axe). `E2E_PORT` for e2e on a free port. D-215; contracts confirmed with additions.
 **Verification:** lint ✓, typecheck ✓, unit/component 268 ✓, build ✓, `test:api` 47 ✓ and e2e 34 ✓, both against a server on port 3100 (port 3000 held by the lead dev's `next start`, left running; restart it to see the new build). No t07/t09 test users left. Four `t05-` users ("Test Ayesha…Danish", created 2026-12-18 by a teammate's T-05 tests) are still in the database; not touched.
 **Next step:** Lead dev reviews; with go-ahead, push the branch and open one PR for T-08, T-04, T-09 and T-07.
+
+### T-15 (lead dev, 2026-12-19)
+
+**Done:** Branch `feat/T-15-admin-users`, based on `main` after PR #5 (T-08, T-04, T-09, T-07) was merged; those four are now DONE. Admin users API (list/search/filter, detail with 60 s signed voucher URL, ban/unban with ModerationAction), S20 screen (desktop table + detail, phone list then detail, all states), banned-while-signed-in sign-out to `/login?banned=1`. D-216; contracts confirmed.
+**Verification:** lint ✓, typecheck ✓, unit/component 280 ✓, build ✓, `tests/api/admin.test.ts` 7 ✓, `tests/api/messaging.test.ts` 17 ✓, e2e `admin.spec.ts` 2 ✓ (phone + desktop). Full e2e with 2 workers: 34 of 36; the messaging e2e times out on some runs because API calls to Mumbai took over 15 s (it passed alone at 3.3 s for Accept; no messaging code changed on this branch). The AC24 shell check now waits 15 s for `/api/me`, like the other live checks.
+**Next step:** With the lead dev's go-ahead, push this branch and open its PR against `main`. Then T-14 Profile, or T-16 Reports once walls exist.
+**Known issue:** live e2e is sensitive to latency from the laptop to Mumbai (Q-36).

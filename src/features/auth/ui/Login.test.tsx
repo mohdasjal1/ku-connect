@@ -58,6 +58,16 @@ describe("LoginForm (S02)", () => {
     expect((await screen.findByRole("alert")).textContent).toContain("This account has been suspended.");
   });
 
+  test("/login?banned=1 (banned while signed in) shows the suspended notice straight away (AC22)", async () => {
+    window.history.replaceState(null, "", "/login?banned=1");
+    try {
+      render(<LoginForm navigate={vi.fn()} />);
+      expect((await screen.findByRole("alert")).textContent).toContain("This account has been suspended.");
+    } finally {
+      window.history.replaceState(null, "", "/");
+    }
+  });
+
   test("signing in: button shows 'Logging in…' and is disabled, then goes home", async () => {
     let release!: (r: Response) => void;
     vi.stubGlobal("fetch", vi.fn(() => new Promise<Response>((r) => (release = r))));

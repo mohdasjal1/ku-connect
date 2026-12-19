@@ -38,6 +38,11 @@ Template when confirming: `| Method Path | Confirmed in commit/PR | Tests | Note
 | `GET /api/batch/members` | T-07 (PR pending) | same | Response adds `total`, `nextCursor` and **`batch`** `{ id, label, code, intakeYear, programName, departmentName, departmentShortName, memberCount }` for the S07 header. Includes the viewer (`relation: "self"`). `?q` searches within the batch. |
 | `GET /api/people/{id}` | T-07 (PR pending) | same | As proposed; yourself returns `relation: "self"`. |
 | `Person` shape | T-07 (PR pending) | same | `PublicUser & { relation, conversationId }`. **Added** `conversationId` (the viewer's own conversation with that person, or `null`) so "Open chat" / "Reply" link straight to it. |
+| `GET /api/admin/users` | T-15, branch `feat/T-15-admin-users` (PR pending) | `tests/api/admin.test.ts`, `src/features/admin/ui/AdminUsers.test.tsx` | As proposed, plus `nextCursor` and `?limit` (max 50). Students only (never the admin, never deleted accounts), newest first. `q` matches name or email. `department` adds `name` (S20 shows the full name). `reportCount` = open reports on their posts and replies. `400` for an unknown status. |
+| `GET /api/admin/users/{id}` | T-15 (PR pending) | same | `{ user: row & { reports: { posts, replies }, bannedAt, voucher: { url, mimeType } \| null } }`. `voucher.url` is a signed URL valid 60 s (`null` if signing failed). `bannedAt` = latest BAN ModerationAction. Never home location. Admin, unknown or malformed id → `404`. |
+| `POST /api/admin/users/{id}/ban`, `…/unban` | T-15 (PR pending) | same, `tests/e2e/admin.spec.ts` | `{ status: "banned" \| "active" }`. Idempotent: a repeat changes and records nothing. Records `ModerationAction` (`BAN`/`UNBAN`, target `USER`). Admin or unknown user → `404`. |
+| Admin `403` code | T-15 (PR pending) | `tests/api/admin.test.ts` | Non-admins get `403 FORBIDDEN` (the existing guard's code), not `NO_ACCESS` as written in §7; no session → `401`. |
+| `GET /api/me` (change) | T-15 (PR pending) | `tests/e2e/admin.spec.ts` | A user banned while signed in gets `403 BANNED` and their session cookie is cleared; the app then opens `/login?banned=1` with the S02 suspended message. |
 
 ## Conventions (Proposed)
 
