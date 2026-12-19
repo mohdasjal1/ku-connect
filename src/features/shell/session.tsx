@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { hardNavigate } from "@/features/auth/ui/navigate";
 import { api } from "@/lib/api-client";
 
 // Who is signed in, and the Messages badge count (FR-038), for the app shell.
@@ -41,6 +42,8 @@ export function SessionProvider({ children, initial }: { children: ReactNode; in
     if (initial) return;
     void api<Me>("/api/me").then((r) => {
       if (!alive.current) return;
+      // Banned while signed in (AC22): /api/me has cleared the session; show the S02 banned message.
+      if (!r.ok && r.error.code === "BANNED") return hardNavigate("/login?banned=1");
       setSession(r.ok ? { status: "signed-in", me: r.data } : { status: "visitor", me: null });
     });
     return () => {
