@@ -73,3 +73,14 @@ The schema needs coordinates on every `Stop`, minutes on every `RouteStop`, and 
 All 9 stay `verified: false` until checked on site. Still pending: Business Administration, Applied Physics, Golimar Chowrangi, Bismillah Hotel, Liaquatabad No. 10, Liaquatabad Dak Khana, Kala School and the other point landmarks.
 
 **Licence.** Coordinates taken from OpenStreetMap stay under the ODbL 1.0. Credit "© OpenStreetMap contributors" is in `NOTICE`, and the Leaflet map credit must stay visible on the trip screens (T-12). If the stops data is ever published as a dataset, that dataset must be offered under the ODbL too. Only a few points are copied (likely an insubstantial extract), but we attribute anyway. This is the team's reading, not legal advice.
+
+## Pending before T-10 is field-verified (2026-12-19)
+
+Seeded in the database on 2026-12-19 (trip-only seed): 27 stops, 20 routes, 73 route stops, 1 walk, 3 areas. Nothing below is verified.
+
+- **Stop coordinates:** 25 of 52 stops have none. Six matter for the seeded areas: Business Administration, Applied Physics, and the Point 8 and Point 6 boarding stops Bismillah Hotel, Golimar Chowrangi, Liaquatabad No. 10 and New Karachi Kala School. The other 19 serve areas that are not covered.
+- **Campus walking times:** none has been timed on foot. Silver Jubilee Gate to UBIT is the spec's 18 min, an estimate; a map estimate gives about 27 min (straight line x1.3 at 80 m/min). Pharmacy, Mass Communication, Business Administration and Applied Physics have no walk. Building entrances are not pinned, and the Silver Jubilee Gate position is provisional.
+- **KU Point fares and timings:** pickup 7:15-7:45 AM and return from 1:30 PM come from a secondary source (team doc citing Hamariweb, June 2025). The fare is "to be confirmed" (task: reported PKR 10-20; data text says PKR 10). The NIPA shuttle has no times. The KU Transport Office must confirm.
+- **Bus fares:** the seed text "about Rs 50-80 (team to confirm)" has no source.
+- **Bus directions:** DAR Lab routes are stored one way. Whether buses run both ways is unverified. Stored one way, Nazimabad has no valid route to KU. To decide in T-11 (Q-37).
+- **Ride minutes:** all are estimates (straight line x1.3 at 18 km/h point, 15 km/h bus). None is field-verified.
