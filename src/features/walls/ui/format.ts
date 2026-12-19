@@ -72,3 +72,6 @@ export function wallHref(wall: { scope: WallScope; id: string | null }): string 
 export function wallBackLabel(wall: PostWall): string {
   return wall.scope === "batch" ? "My batch wall" : `${wall.name} wall`;
 }
+
+/** Route ids are UUIDs; anything else is a 404 before any request. */
+export const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;

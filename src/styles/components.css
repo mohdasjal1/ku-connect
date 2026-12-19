@@ -744,3 +744,6 @@ a { color: var(--green); }
 /* Skeleton for wall lists */
 .kc-post-skel { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: var(--space-3); }
 .kc-post-skel > div { display: grid; gap: var(--space-2); }
+.kc-wall-state-icon { color: var(--ink-muted); }
+.kc-wall-state-icon-warn { color: var(--brick); }
+.kc-post-skel .kc-skel { display: block; }
