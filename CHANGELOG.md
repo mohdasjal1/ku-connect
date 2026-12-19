@@ -2,6 +2,10 @@
 
 All notable changes to this project and its documentation. Newest first. Format: date, area, change, reference (task / decision / PR).
 
+## 2026-12-20 — T-13 Home polish (D-220)
+
+- Mini route map on the trip card; two balanced columns; dev badge hidden; phone tab bar respects the safe area. Tests: 22.
+
 ## 2026-12-19 — T-13 Home redesign (D-219)
 
 - Home gets a hero with the date, greeting, live numbers and quick actions; a bento grid with the batch feed, trip, batchmates (real data), department wall and First things first; richer post rows. Tests: 20.

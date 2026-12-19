@@ -5,6 +5,7 @@ import { initials } from "@/components/ui/Identity";
 import { Notice } from "@/components/ui/Notice";
 import { plainDepartment } from "@/features/admin/ui/format";
 import { ago, matesLine, requestsLine } from "../format";
+import { RouteMap } from "./RouteMap";
 import type { HomeBatch, HomePost, HomeRequests, HomeTrip, Section } from "../types";
 
 // S05 Home, presentational (T-13, redesigned at the owner's request, D-219).
@@ -33,6 +34,8 @@ export type HomeViewProps = {
 export function HomeView(p: HomeViewProps) {
   const newAccount = p.batchPosts.status === "ready" && p.batchPosts.data.length === 0;
   const requestCount = p.requests.status === "ready" ? p.requests.data.count : 0;
+  // No department card (empty wall): First things first moves under the batch card to keep the columns even.
+  const deptEmpty = p.deptPosts.status === "ready" && p.deptPosts.data.length === 0;
   return (
     <div className="kc-page kc-home">
       <Hero {...p} />
@@ -44,12 +47,19 @@ export function HomeView(p: HomeViewProps) {
         </div>
       )}
 
+      {/* Two independent columns on desktop (no row coupling, so no blank gaps); on phones the columns
+          dissolve (display: contents) and CSS `order` puts trip right after the batch feed. */}
       <div className="kc-home-bento">
-        <BatchCard batch={p.batch} posts={p.batchPosts} onRetry={p.onRetry} now={p.now} />
-        <TripCard trip={p.trip} onRetry={() => p.onRetry("trip")} />
-        {p.requests.status === "ready" && requestCount === 0 && newAccount ? <NoRequestsCard /> : <MatesCard batch={p.batch} />}
-        <DepartmentCard batch={p.batch} posts={p.deptPosts} onRetry={() => p.onRetry("deptPosts")} now={p.now} />
-        <FirstThingsTile />
+        <div className="kc-home-col kc-home-col-main">
+          <BatchCard batch={p.batch} posts={p.batchPosts} onRetry={p.onRetry} now={p.now} />
+          <DepartmentCard batch={p.batch} posts={p.deptPosts} onRetry={() => p.onRetry("deptPosts")} now={p.now} />
+          {deptEmpty && <FirstThingsTile />}
+        </div>
+        <div className="kc-home-col kc-home-col-side">
+          <TripCard trip={p.trip} onRetry={() => p.onRetry("trip")} />
+          {p.requests.status === "ready" && requestCount === 0 && newAccount ? <NoRequestsCard /> : <MatesCard batch={p.batch} />}
+          {!deptEmpty && <FirstThingsTile />}
+        </div>
       </div>
     </div>
   );
@@ -301,15 +311,20 @@ function TripCard({ trip, onRetry }: { trip: Section<HomeTrip | null>; onRetry: 
           Change
         </Link>
       </div>
-      <h2 id="home-trip-title" className="kc-home-subtitle">
-        {t.fromLabel} to {t.toLabel}
-      </h2>
-      <p className="kc-home-trip-total">
-        <span className="kc-home-trip-min">{t.totalMinutes}</span> min
-        <span className="kc-home-line">
-          {t.fareRs !== null ? ` · about Rs ${t.fareRs}` : ""} · {t.legs.length} {t.legs.length === 1 ? "leg" : "legs"}
-        </span>
+      <div className="kc-home-trip-top">
+        <h2 id="home-trip-title" className="kc-home-subtitle">
+          {t.fromLabel} to {t.toLabel}
+        </h2>
+        <p className="kc-home-trip-total">
+          <span className="kc-home-trip-min">{t.totalMinutes}</span> min
+        </p>
+      </div>
+      <p className="kc-home-line kc-home-trip-facts">
+        {t.fareRs !== null ? `About Rs ${t.fareRs} · ` : ""}
+        {t.legs.length} {t.legs.length === 1 ? "leg" : "legs"}
+        {t.legs.some((l) => l.mode === "point") ? " · point pickup 7:15–7:45 AM" : ""}
       </p>
+      <RouteMap trip={t} />
       <ol className="kc-home-legs" aria-label="Legs">
         {t.legs.map((leg, i) => (
           <li key={i} style={{ flexGrow: leg.minutes }}>
