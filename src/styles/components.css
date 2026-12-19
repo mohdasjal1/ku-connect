@@ -738,7 +738,9 @@ a { color: var(--green); }
 .kc-switch:checked { background: var(--green); }
 .kc-switch:checked::after { transform: translateX(20px); }
 .kc-form-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-3); }
-@media (max-width: 639px) { .kc-form-actions { flex-direction: column-reverse; } .kc-form-actions .kc-btn { width: 100%; } }
+@media (max-width: 639px) { .kc-form-actions { flex-wrap: nowrap; } .kc-form-actions .kc-btn-primary { flex: 1; } }
+.kc-question-toggle > span > span { color: var(--ink); }
+.kc-post-form-page .kc-page-h1 { margin: var(--space-2) 0 var(--space-4); }
 @media (prefers-reduced-motion: reduce) { .kc-switch, .kc-switch::after, .kc-seg-option, .kc-vote-btn { transition: none; } }
 
 /* Skeleton for wall lists */
