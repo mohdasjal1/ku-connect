@@ -29,7 +29,9 @@ export type ErrorCode =
   | "ALREADY_CHAT"
   | "NOT_ACCEPTED"
   | "BLOCKED"
-  | "CLOSED";
+  | "CLOSED"
+  // Profile (T-14, BR-002): the one program change is used up.
+  | "PROGRAM_LOCKED";
 
 export class ApiError extends Error {
   constructor(
