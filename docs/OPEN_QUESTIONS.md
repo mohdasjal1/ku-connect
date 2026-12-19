@@ -31,8 +31,8 @@ Severity: **High** = affects data model, security or a demo flow; **Medium** = v
 | Q-06a | Medium | **S24 Set new password** page after the reset email link. | Single-card auth layout like S04 with two password fields; reuse Field + Button. | Pending |
 | Q-06b | High | **S25 "You don't have access"** (AC4, AC24). | StateBlock (lock icon in green-soft circle), title "You don't have access", one line, button "Go to Home", inside the normal app shell. | **Approved** (default accepted by project owner, 2026-12-17, D-019) |
 | Q-06c | Medium | Visitor layout for Trip and First things first: prototypes show the logged-in shell (sidebar/tab bar, avatar) even in the Trip "Visitor" state. | Visitors get the landing header (wordmark, Log in, Sign up) and no tab bar; content identical. | Pending |
-| Q-06d | Medium | Admin read-only view of other departments' walls (spec permission matrix). | Reuse S10 with a department picker in the admin sidebar; hide New post, reply, vote. | Pending |
-| Q-06e | Low | Edit-post variant of S09 (title "Edit post", button "Save changes", wall selector locked). | As described. | Pending |
+| Q-06d | Medium | Admin read-only view of other departments' walls (spec permission matrix). | Reuse S10 with a department picker in the admin sidebar; hide New post, reply, vote. | Pending (T-06: admin reads General and any department URL read-only; the picker is not built, D-221) |
+| Q-06e | Low | Edit-post variant of S09 (title "Edit post", button "Save changes", wall selector locked). | As described. | **Applied as default** in T-06 (D-221), 2026-12-19 |
 | Q-06f | Medium | Trip states "Walking directions coming soon" and "Area not recognized, drop a pin". | Notice (info) inside the results column, reuse S14 "Area not covered" layout. | Pending |
 | Q-06g | Medium | Message button disabled with "You can't message this person right now" (7-day cooldown). | Disabled `kc-btn-sm` plus meta text under the name. | Pending |
 

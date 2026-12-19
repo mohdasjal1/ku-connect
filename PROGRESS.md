@@ -38,7 +38,7 @@ Parallel-safe editing: each developer edits **only their own task rows** and add
 | T-03 | Auth: signup, login, demo accounts, password reset | DONE | Lead dev | [PR #3](https://github.com/mohdasjal1/ku-connect/pull/3), merged 2026-12-18 (`64830f5`); CI green | Local: lint ✓, typecheck ✓, unit 188 ✓, build ✓, e2e 18 ✓ (axe on all 4 auth pages, live AC1 + AC3), `test:api` 21 ✓, `test:db` 17 ✓. Reset flow checked live on `main`: email sent, link → S24, new password works, old refused, reused link → expired. |
 | T-04 | App shell, navigation, More, coming soon, errors, no-access | DONE | Lead dev | `feat/T-08-messaging-api` (with T-08, T-09) | 2026-12-19 local: lint ✓, typecheck ✓, unit/component 257 ✓, build ✓, e2e 32 ✓ (phone + desktop, axe on landing/404/More/chat), `test:api` 38 ✓, `test:db` 17 ✓; AC24, AC25 e2e; placeholders name their tasks (D-213) |
 | T-05 | Walls API | DONE | Claude for the lead dev | [PR #7](https://github.com/mohdasjal1/ku-connect/pull/7), merged 2026-12-19 (`c9b2aed`); CI green | 2026-12-19 local: lint ✓, typecheck ✓, unit 334/334 ✓ (53 new; with main merged), build ✓, `test:api` 93/93 ✓ (walls 39 incl. race tests), `test:db` 17/17 ✓, e2e 36/36 ✓; no leftover test rows. AC4–AC9, BR-012/013/014 at API level |
-| T-06 | Walls UI | NOT STARTED | — | — | — |
+| T-06 | Walls UI | IN REVIEW | Claude for the lead dev | `feat/T-06-walls-ui` | 2026-12-19 local: lint ✓, typecheck ✓, unit/component 405 ✓ (67 new), build ✓, e2e `walls.spec.ts` J3 4/4 ✓ (repeat-each 2) (phone + desktop: AC4–AC9, BR-012, axe on S06/S08/S09/S10), full e2e 37/38 (only failure: pre-existing intermittent `/login` axe check on the demo buttons, untouched by this branch), `test:api` walls 39/39 ✓; no t06 users left; visual pass at 390/1280; fresh whole-branch review done, its 5 fixes test-first |
 | T-07 | People: batchmates and Discover | DONE | Lead dev | `feat/T-08-messaging-api` (with T-08, T-04, T-09) | 2026-12-19 local: lint ✓, typecheck ✓, unit/component 268 ✓, build ✓, `test:api` 47 ✓ (9 people: AC14 both ways, AC16 fields), e2e 34 ✓ (request sent from Discover, axe on S07/S13) (D-215) |
 | T-08 | Messaging API | DONE | Lead dev | `feat/T-08-messaging-api` | 2026-12-19 local: lint ✓, typecheck ✓, unit 222 ✓ (34 messaging rules), build ✓, `test:api` 38 ✓ (17 messaging: AC10, AC11, AC13, AC14, AC15, BR-005, BR-007, Realtime < 3 s), `test:db` 17 ✓, e2e 18 ✓; no test users left |
 | T-09 | Messaging UI and Realtime chat | DONE | Lead dev | `feat/T-08-messaging-api` (with T-08, T-09) | 2026-12-19 local: lint ✓, typecheck ✓, unit/component 257 ✓, build ✓, e2e 32 ✓ (phone + desktop, axe on landing/404/More/chat), `test:api` 38 ✓, `test:db` 17 ✓; two-browser e2e AC10–AC14, AC12 5–920 ms after the message is stored (D-214) |
@@ -81,6 +81,7 @@ T-08, T-04, T-09, T-07 in review (one branch). T-01 partly done (tokens, styling
 
 - API calls take 1–4 s from a laptop (Auth check + several round trips to the Mumbai database). Deploy functions in Mumbai (Q-36).
 - `tests/db/seed.test.ts` counts every `@example.com` user, so it fails if someone runs the auth/API tests (temporary `t03-`/`t08-` users) against the shared project at the same time. Rerun alone; better: count only the demo emails.
+- `/login` axe check (`tests/e2e/auth.spec.ts`) fails intermittently with `label-content-name-mismatch` on the demo account buttons (3 of 6 runs on 2026-12-19, both viewports). Not touched by T-06; seen while verifying T-06. The button `aria-label` ("Sign in as …, …") does not always contain the visible text.
 - Design-level issues are listed in `docs/OPEN_QUESTIONS.md` §A.
 
 ## 9. Recent decisions
@@ -185,3 +186,16 @@ One sub-entry per developer (`### T-XX (name)`). Each developer overwrites only 
 **Merged:** PR #7 (`c9b2aed`, merged by the lead dev 2026-12-19), CI green. Pushed as one signed commit (`1444394`): the repo ruleset requires signed commits on every branch; SSH signing set up on this laptop. The unsigned history is kept locally on `backup/T-05-walls-api-unsigned`.
 **Next step:** T-06 Walls UI on a new branch from `main` (T-04 shell is merged). Read `tasks/T-06-…`, screen specs S06/S08/S09/S10/S25 and the confirmed walls contracts in API_CONTRACTS §2.
 **Open questions raised:** Q-37 (admin posting on General). Q-12 and Q-13 defaults applied.
+
+### T-06 (Claude, for the lead dev)
+
+**Session (2026-12-19):** Branch `feat/T-06-walls-ui` from `main` `4871194`. Design `docs/superpowers/specs/2026-12-19-t06-walls-ui-design.md`, plan `docs/superpowers/plans/2026-12-19-t06-walls-ui.md` (the user asked the agent to decide open questions itself; calls recorded in D-221). Built test-first:
+- `src/features/walls/types.ts` (browser-safe response types, moved out of `serialize.ts`); `src/features/walls/ui/`: `format.ts`, `SegmentedSwitch`, `Menu`, `VoteButton` + `useVote` (optimistic, rolls back with a toast), `PostCard`, `WallFeed`, `BatchWall` (S06), `WallsScreen` (S10 + S25), `PostDetail` + `ReplyThread` + `ReplyComposer` (S08), `PostForm` + `TagInput` (S09 new/edit), `useDepartmentName`.
+- Pages: `/batch`, `/walls`, `/walls/department/[id]`, `/posts/[id]`, `/posts/new`, `/posts/[id]/edit`. Breadcrumbs in `nav.ts`. Icons plus, reply, flag, edit. CSS block "Walls (T-06)" in `components.css`. `BatchHeader` gained an action slot; the T-07 batch wall placeholder is gone.
+- Tests: 62 new unit/component tests; `tests/e2e/walls.spec.ts` (J3, two live `t06-` students, removed afterwards).
+**Verification:** see the T-06 row in section 3.
+**Errors and attempts:** (1) Playwright `getByLabel("Title")` also matched the hidden `/batch` page's "Search titles and tags" (Next 16 keeps visited pages mounted) → exact labels. (2) "Reply" matched "Options for the reply by …" → `exact: true`. (3) First e2e points assertion was wrong (an upvote on a post credits its author): B = 12, A = 2. (4) Under the full parallel e2e run one J3 attempt timed out waiting for a reload (Mumbai latency, Q-36); passed on rerun. (5) One full unit run hit the 5 s default timeout on the first `PostForm` test (run took 117 s); passed alone and on rerun.
+**Deferred (D-221):** admin department picker (Q-06d); author name opening a message request (S08 Recommendation); "Suggest a feature on the wall" (S19) still opens `/walls`, not the composer.
+**Next step:** lead dev reviews and merges the PR; then a `docs/T-06-done` PR. T-13 Home can reuse `PostCard` and `WallFeed` for its previews.
+**Open questions raised:** none new. Q-06e applied as drawn in its default.
+

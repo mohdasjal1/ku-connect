@@ -1,19 +1,23 @@
 "use client";
 
 import Link from "next/link";
+import type { ReactNode } from "react";
 import type { BatchInfo } from "../types";
 
 // S06/S07 batch header: "MY BATCH", "UBIT · BSCS" + year stamp, the program line, Wall | Batchmates tabs.
-// T-06 adds "New post" and the wall itself.
+// T-06 adds "New post" (the action slot) and the wall itself.
 
 /** "Computer Science (UBIT)" → "Computer Science" (the short name is already in the title). */
-const plainDepartment = (name: string) => name.replace(/\s*\([^)]*\)\s*$/, "");
+export const plainDepartment = (name: string) => name.replace(/\s*\([^)]*\)\s*$/, "");
 
-export function BatchHeader({ batch, tab }: { batch: BatchInfo | null; tab: "wall" | "members" }) {
+export function BatchHeader({ batch, tab, action }: { batch: BatchInfo | null; tab: "wall" | "members"; action?: ReactNode }) {
   const count = batch?.memberCount;
   return (
     <header className="kc-card kc-batch-head">
-      <p className="kc-batch-kicker">My batch</p>
+      <div className="kc-batch-head-row">
+        <p className="kc-batch-kicker">My batch</p>
+        {action}
+      </div>
       {batch ? (
         <>
           <h1 className="kc-batch-title">

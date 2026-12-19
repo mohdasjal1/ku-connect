@@ -105,6 +105,15 @@ const PATHS = {
   ),
   up: <path d="M12 19V5M6 11l6-6 6 6" />,
   chevron: <path d="M9 5l7 7-7 7" />,
+  plus: <path d="M12 5v14M5 12h14" />,
+  reply: (
+    <>
+      <path d="M9 14L4 9l5-5" />
+      <path d="M4 9h10a6 6 0 0 1 6 6v4" />
+    </>
+  ),
+  flag: <path d="M5 21V4M5 4h12l-2 4 2 4H5" />,
+  edit: <path d="M4 20h4L19 9l-4-4L4 16z" />,
   // Not in design/assets/icons; drawn in the same style (stroke 1.75, round caps).
   lock: (
     <>
