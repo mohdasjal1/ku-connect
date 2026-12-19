@@ -753,3 +753,47 @@ a { color: var(--green); }
 .kc-post-skel .kc-skel { display: block; }
 .kc-btn-muted { color: var(--ink-muted); }
 .kc-post-page .kc-state-title { font-size: 26px; line-height: 32px; }
+
+/* ---------- Profile (T-14): S17. Tokens only. ---------- */
+/* Native <dialog> is centred by the browser's margin: auto, which the CSS reset removes. */
+.kc-dialog { margin: auto; }
+.kc-profile { display: grid; gap: var(--space-4); }
+.kc-prof-head { display: flex; align-items: center; gap: var(--space-4); padding: var(--space-5); }
+.kc-prof-avatar { flex: none; width: 64px; height: 64px; border-radius: var(--radius-pill); background: var(--green-soft); color: var(--green); font-family: var(--font-display); font-weight: 800; font-size: 22px; display: grid; place-items: center; }
+.kc-prof-who { flex: 1; min-width: 0; }
+.kc-prof-name { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 26px; line-height: 32px; overflow-wrap: anywhere; }
+.kc-prof-meta { margin: var(--space-1) 0 0; color: var(--ink-muted); }
+.kc-prof-points { flex: none; margin: 0; padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); background: var(--green-soft); color: var(--green); text-align: center; display: grid; }
+.kc-prof-points b { font-family: var(--font-display); font-size: 26px; line-height: 30px; }
+.kc-prof-points span { font-weight: 600; font-size: 14px; }
+.kc-prof-section { display: grid; gap: 0; padding: var(--space-5); }
+.kc-prof-section > .kc-h2 { padding-bottom: var(--space-2); }
+.kc-prof-section > .kc-h2:has(+ .kc-prof-row), .kc-prof-lead { border-bottom: 1px solid var(--line); }
+.kc-prof-lead { margin: 0; padding-bottom: var(--space-2); color: var(--ink-muted); }
+.kc-prof-section > .kc-notice { margin-top: var(--space-3); }
+.kc-prof-editing { border: 2px solid var(--green); gap: var(--space-3); }
+.kc-prof-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-4) 0 0; margin: 0; }
+.kc-prof-row + .kc-prof-row, .kc-prof-list > .kc-prof-row + .kc-prof-row { margin-top: var(--space-4); border-top: 1px solid var(--line); }
+.kc-prof-list { list-style: none; margin: 0; padding: 0; }
+.kc-prof-row-text { flex: 1; display: grid; gap: 2px; min-width: 0; }
+.kc-prof-label { font-size: 14px; color: var(--ink-muted); }
+.kc-prof-value { font-weight: 600; overflow-wrap: anywhere; }
+.kc-prof-actions { flex: none; display: flex; align-items: center; gap: var(--space-2); margin-left: auto; }
+.kc-prof-empty { margin: 0; color: var(--ink-muted); }
+.kc-prof-locked { font-weight: 600; color: var(--ink-muted); }
+.kc-prof-picker { display: grid; gap: var(--space-3); padding-top: var(--space-3); }
+.kc-prof-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-5); }
+.kc-btn-text-danger { color: var(--brick); }
+.kc-btn-text-danger:hover { background: var(--brick-soft); }
+.kc-btn-solid-danger { background: var(--brick); border-color: var(--brick); color: var(--on-brick); }
+.kc-btn-solid-danger:hover { background: var(--brick); filter: brightness(0.92); }
+.kc-prof-dialog-lead { margin: 0 0 var(--space-2); font-size: 17px; line-height: 26px; }
+.kc-dialog-body .kc-field { margin-top: var(--space-4); }
+.kc-dialog-body .kc-notice { margin-top: var(--space-3); }
+.kc-prof-skel-short { display: block; width: 120px; }
+.kc-prof-skel-long { display: block; width: 220px; margin-top: var(--space-2); }
+@media (max-width: 639px) {
+  .kc-prof-head { padding: var(--space-4); }
+  .kc-prof-section, .kc-prof-foot { padding: var(--space-4); }
+  .kc-prof-avatar { width: 56px; height: 56px; font-size: 20px; }
+}
