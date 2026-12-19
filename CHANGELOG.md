@@ -2,6 +2,12 @@
 
 All notable changes to this project and its documentation. Newest first. Format: date, area, change, reference (task / decision / PR).
 
+## 2026-12-19 — T-15 Admin: users, voucher view, ban/unban
+
+- `GET /api/admin/users`, `GET /api/admin/users/{id}` (60 s signed voucher URL), `POST …/ban` and `…/unban` (ModerationAction recorded). Admin only: students get 403, no session 401 (AC24).
+- S20 screen: search by name or email, status filter (active, banned, reported), table on desktop with the detail panel beside it, list then detail on phone, voucher image or PDF link, ban confirm, banned state with Unban, toast, loading, empty and error states (D-216).
+- A user banned while signed in is signed out on their next page and sees the S02 suspended message (AC22).
+- Tests: 7 live API tests, 11 component and format tests, a login test, and the J6 ban e2e (two browsers, axe).
 ## 2026-12-19 — T-07 People: batchmates and Discover
 
 - `GET /api/people`, `GET /api/batch/members`, `GET /api/people/{id}`: name, department, batch + `relation` and `conversationId`; blocked people never listed (AC14). S13 Discover (search, department and batch filters, message request dialog, request sent toast, daily limit, cooldown, no results, before searching) and S07 Batchmates with the batch header (D-215).

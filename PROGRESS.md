@@ -47,7 +47,7 @@ Parallel-safe editing: each developer edits **only their own task rows** and add
 | T-12 | Trip planner UI, map and saved home | NOT STARTED | — | — | — |
 | T-13 | Home dashboard | NOT STARTED | — | — | — |
 | T-14 | Profile and settings | NOT STARTED | — | — | — |
-| T-15 | Admin: users, voucher view, ban/unban | NOT STARTED | — | — | — |
+| T-15 | Admin: users, voucher view, ban/unban | IN REVIEW | Lead dev | `feat/T-15-admin-users` (based on `feat/T-08-messaging-api`, PR #5) | 2026-12-19 local: lint ✓, typecheck ✓, unit/component 280 ✓, build ✓, `test:api` admin 7 ✓ + messaging 17 ✓, e2e J6 ban 2/2 ✓ (AC22, AC24, axe); full e2e 34/36, messaging flaky under API latency (D-216) |
 | T-16 | Admin: reports queue | NOT STARTED | — | — | — |
 | T-17 | First things first (if time allows) | NOT STARTED | — | — | — |
 | T-18 | Privacy and security verification | NOT STARTED | — | — | — |
@@ -163,3 +163,10 @@ One sub-entry per developer (`### T-XX (name)`). Each developer overwrites only 
 **Done:** At the lead dev's request, T-07 on the same branch: `GET /api/people`, `GET /api/batch/members`, `GET /api/people/{id}` (blocked never listed, public fields + `relation`, `conversationId`), S13 Discover with the message-request dialog and all states, S07 Batchmates with the batch header; `/batch` wall placeholder now has the header and tabs. Toast component. Avatar accessible-name fix (axe). `E2E_PORT` for e2e on a free port. D-215; contracts confirmed with additions.
 **Verification:** lint ✓, typecheck ✓, unit/component 268 ✓, build ✓, `test:api` 47 ✓ and e2e 34 ✓, both against a server on port 3100 (port 3000 held by the lead dev's `next start`, left running; restart it to see the new build). No t07/t09 test users left. Four `t05-` users ("Test Ayesha…Danish", created 2026-12-18 by a teammate's T-05 tests) are still in the database; not touched.
 **Next step:** Lead dev reviews; with go-ahead, push the branch and open one PR for T-08, T-04, T-09 and T-07.
+
+### T-15 (lead dev, 2026-12-19)
+
+**Done:** Branch `feat/T-15-admin-users`, cut from `feat/T-08-messaging-api` because it needs the T-04 admin shell (PR #5, not merged yet). Admin users API (list/search/filter, detail with 60 s signed voucher URL, ban/unban with ModerationAction), S20 screen (desktop table + detail, phone list then detail, all states), banned-while-signed-in sign-out to `/login?banned=1`. D-216; contracts confirmed.
+**Verification:** lint ✓, typecheck ✓, unit/component 280 ✓, build ✓, `tests/api/admin.test.ts` 7 ✓, `tests/api/messaging.test.ts` 17 ✓, e2e `admin.spec.ts` 2 ✓ (phone + desktop). Full e2e with 2 workers: 34 of 36; the messaging e2e times out on some runs because API calls to Mumbai took over 15 s (it passed alone at 3.3 s for Accept; no messaging code changed on this branch). The AC24 shell check now waits 15 s for `/api/me`, like the other live checks.
+**Next step:** Lead dev merges PR #5, then this branch is pushed and its PR opened against `main` (rebase not needed if PR #5 is merged as is). Then T-14 Profile or T-16 Reports (after walls).
+**Known issue:** live e2e is sensitive to latency from the laptop to Mumbai (Q-36).
