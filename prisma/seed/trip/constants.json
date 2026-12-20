@@ -3,7 +3,8 @@
   "walkingMetresPerMin": 80,
   "maxWalkEdgeM": 500,
   "maxAccessWalkM": 1500,
+  "maxFallbackWalkM": 3000,
   "maxOptions": 3,
   "staleIfLastCheckedOnOrBefore": "2024-12",
-  "source": "Q-09 defaults; maxAccessWalkM is new (Recommendation); trip owner to confirm"
+  "source": "Q-09 defaults; maxAccessWalkM and maxFallbackWalkM are new (Recommendation, D-218); trip owner to confirm"
 }

@@ -12,6 +12,8 @@ import type { Direction, Fare, GraphRoute, GraphStop, Leg, PlanInput, PlanResult
 export const NOT_COVERED = "We don't cover this area yet";
 export const NO_WALKING_DATA = "Walking directions coming soon";
 export const REVERSE_BUS_NOTE = "Direction assumed, not verified (Q-37)";
+export const LONG_WALK_NOTE = "Long walk, estimate";
+export const longWalkNotice = (minutes: number) => `Long walk to the first stop (about ${minutes} min).`;
 export const ESTIMATE_WALK_SOURCE = "Estimate: straight-line distance x1.3 at 80 m/min, not surveyed";
 
 type EdgeKind = "walk" | "board" | "ride" | "alight";
@@ -21,7 +23,7 @@ type Edge = {
   kind: EdgeKind;
   routeKey?: string;
   /** Walk edges: where the minutes come from. */
-  walk?: { source: string; lastChecked: string };
+  walk?: { source: string; lastChecked: string; note?: string };
 };
 type RouteRun = { key: string; route: GraphRoute; reversed: boolean; stopIds: string[] };
 
@@ -204,8 +206,11 @@ function shortest(adj: Map<string, Edge[]>, start: string, targets: Set<string>,
 const routesOf = (p: Path) => [...new Set(p.edges.filter((e) => e.kind === "ride").map((e) => e.routeKey!.slice(0, -2)))];
 const signature = (p: Path) => p.edges.filter((e) => e.kind === "board").map((e) => e.routeKey).join(">") || "walk";
 
-/** Up to `k` paths with different vehicle sequences: best path, then reruns excluding its routes (Recommendation). */
-function alternatives(adj: Map<string, Edge[]>, start: string, targets: Set<string>, k: number): Path[] {
+/**
+ * Paths with different vehicle sequences: the best path, then reruns excluding its routes (Recommendation).
+ * Stops when `enough` says the paths found so far are enough (after merging same rides), or after 25 runs.
+ */
+function alternatives(adj: Map<string, Edge[]>, start: string, targets: Set<string>, enough: (paths: Path[]) => boolean): Path[] {
   const found = new Map<string, Path>();
   const tried = new Set<string>();
   const queue: Set<string>[] = [new Set()];
@@ -219,8 +224,10 @@ function alternatives(adj: Map<string, Edge[]>, start: string, targets: Set<stri
     const p = shortest(adj, start, targets, excluded);
     if (!p) continue;
     const sig = signature(p);
-    if (!found.has(sig)) found.set(sig, p);
-    if (found.size >= k * 3) break;
+    if (!found.has(sig)) {
+      found.set(sig, p);
+      if (enough([...found.values()])) break;
+    }
     for (const r of routesOf(p)) queue.push(new Set([...excluded, r]));
   }
   return [...found.values()];
@@ -270,6 +277,7 @@ function toLegs(g: TripGraph, p: Path, runs: Map<string, RouteRun>, direction: D
         source: e.walk!.source,
         lastChecked: e.walk!.lastChecked,
         stale: isStale(e.walk!.lastChecked, g.constants.staleIfLastCheckedOnOrBefore),
+        ...(e.walk!.note ? { note: e.walk!.note } : {}),
       });
     }
     i++;
@@ -277,10 +285,14 @@ function toLegs(g: TripGraph, p: Path, runs: Map<string, RouteRun>, direction: D
   return legs;
 }
 
-/** Sum bus fares that give rupee amounts; point fares stay "to be confirmed" in the note, never Rs 0. */
+/**
+ * Sum bus fares that give rupee amounts. Point fares stay "to be confirmed" in the note, never Rs 0: with no
+ * priced leg the numbers are null. Walking only costs nothing (0/0).
+ */
 export function totalFare(legs: Leg[]): Fare {
   let minRs = 0;
   let maxRs = 0;
+  let priced = 0;
   const unpriced: string[] = [];
   for (const l of legs) {
     if (l.mode === "walk") continue;
@@ -288,33 +300,43 @@ export function totalFare(legs: Leg[]): Fare {
     if (rs) {
       minRs += rs[0];
       maxRs += rs[1];
+      priced++;
     } else unpriced.push(l.mode === "point" ? "point fare to be confirmed" : `${l.routeNumber} fare not known`);
   }
-  const priced = maxRs > 0 ? (minRs === maxRs ? `about Rs ${minRs}` : `about Rs ${minRs}-${maxRs}`) : "";
-  const note = [priced, ...new Set(unpriced)].filter(Boolean).join(" + ") || "No fare (walking only)";
+  const pricedText = priced ? (minRs === maxRs ? `about Rs ${minRs}` : `about Rs ${minRs}-${maxRs}`) : "";
+  const note = [pricedText, ...new Set(unpriced)].filter(Boolean).join(" + ") || "No fare (walking only)";
+  if (!priced && unpriced.length) return { minRs: null, maxRs: null, note };
   return { minRs, maxRs, note };
 }
 
 /**
  * Options that ride the same stops with the same times on different route numbers (Point 6 and Point 9
- * share Gulshan Chowrangi to Silver Jubilee Gate) become one option: "Point 6 or Point 9".
+ * share Gulshan Chowrangi to Silver Jubilee Gate) become one option: "Point 6 or Point 9". Only when every
+ * leg also has the same note, source, last checked month, stale flag, pickup window and fare text, so no
+ * detail is lost (D-218).
  */
 export function mergeSameRide<O extends { legs: Leg[]; totalMinutes: number }>(options: O[]): O[] {
-  const shape = (o: O) => o.legs.map((l) => [l.mode, l.from, l.to, l.minutes].join("|")).join(">");
-  const groups = new Map<string, O>();
+  const shape = (o: O) => o.legs.map((l) => [l.mode, l.from, l.to, l.minutes, l.note ?? "", l.source, l.lastChecked, l.stale, l.pickupWindow ?? "", l.fare ?? ""].join("|")).join(">");
+  const groups = new Map<string, { option: O; names: string[][] }>();
   for (const o of options) {
     const k = shape(o);
     const seen = groups.get(k);
     if (!seen) {
-      groups.set(k, { ...o, legs: o.legs.map((l) => ({ ...l })) });
+      groups.set(k, { option: { ...o, legs: o.legs.map((l) => ({ ...l })) }, names: o.legs.map((l) => (l.routeNumber ? [l.routeNumber] : [])) });
       continue;
     }
-    seen.legs.forEach((l, i) => {
-      const other = o.legs[i].routeNumber;
-      if (other && l.routeNumber && !l.routeNumber.split(" or ").includes(other)) l.routeNumber = `${l.routeNumber} or ${other}`;
+    o.legs.forEach((l, i) => {
+      if (l.routeNumber && !seen.names[i].includes(l.routeNumber)) seen.names[i].push(l.routeNumber);
     });
   }
-  return [...groups.values()];
+  // Names: "Point 6 or Point 9"; more than two: "Point 1 or Point 2 +6 more" (#6).
+  return [...groups.values()].map(({ option, names }) => {
+    option.legs.forEach((l, i) => {
+      const n = names[i];
+      if (n.length) l.routeNumber = n.length > 2 ? `${n[0]} or ${n[1]} +${n.length - 2} more` : n.join(" or ");
+    });
+    return option;
+  });
 }
 
 /** BR-025: by total minutes, then fewest changes; at most maxOptions; labels for the option cards (S14). */
@@ -361,19 +383,21 @@ export function planTrip(g: TripGraph, input: PlanInput, homeLabel = "Home"): Pl
     }
   }
 
-  const notice = hasWalkingData ? undefined : NO_WALKING_DATA;
-  if (!coveringArea(g, input.from)) {
-    return { covered: false, hasWalkingData, options: [], ...(gateWalk ? { gateWalk } : {}), notice: NOT_COVERED };
-  }
-
-  // Home pin ↔ nearby stops: straight line within maxAccessWalkM, else the 3 nearest (still estimates).
+  // Home pin ↔ nearby stops: straight line within maxAccessWalkM. If none, the 3 nearest within
+  // maxFallbackWalkM with a long-walk notice; if none at all, the pin is not covered (D-218).
   const near = g.data.stops
     .filter((s) => s.type !== "DEPARTMENT")
     .map((s) => ({ s, d: distanceM(input.from, s) }))
     .sort((a, b) => a.d - b.d);
   const access = near.filter((x) => x.d <= c.maxAccessWalkM);
-  const homeStops = access.length ? access : near.slice(0, 3);
+  const longWalk = !access.length;
+  const homeStops = longWalk ? near.filter((x) => x.d <= c.maxFallbackWalkM).slice(0, 3) : access;
+
+  if (!coveringArea(g, input.from) || !homeStops.length) {
+    return { covered: false, hasWalkingData, options: [], ...(gateWalk ? { gateWalk } : {}), notice: NOT_COVERED };
+  }
   const estimate = { source: ESTIMATE_WALK_SOURCE, lastChecked: g.estimateMonth };
+  const homeWalk = longWalk ? { ...estimate, note: LONG_WALK_NOTE } : estimate;
 
   // KU end: the department if it has walking data, else any KU gate (FR-029).
   const kuNodes = hasWalkingData ? [`s:${dept!.id}`] : gates.map((s) => `s:${s.id}`);
@@ -383,21 +407,20 @@ export function planTrip(g: TripGraph, input: PlanInput, homeLabel = "Home"): Pl
   let start: string;
   let targets: Set<string>;
   if (input.direction === "to_ku") {
-    local.set("home", homeStops.map(({ s, d }) => ({ to: `s:${s.id}`, minutes: walkMinutes(d, c), kind: "walk" as const, walk: estimate })));
+    local.set("home", homeStops.map(({ s, d }) => ({ to: `s:${s.id}`, minutes: walkMinutes(d, c), kind: "walk" as const, walk: homeWalk })));
     start = "home";
     targets = new Set(kuNodes);
   } else {
-    for (const { s, d } of homeStops) local.set(`s:${s.id}`, [...(local.get(`s:${s.id}`) ?? []), { to: "home", minutes: walkMinutes(d, c), kind: "walk", walk: estimate }]);
+    for (const { s, d } of homeStops) local.set(`s:${s.id}`, [...(local.get(`s:${s.id}`) ?? []), { to: "home", minutes: walkMinutes(d, c), kind: "walk", walk: homeWalk }]);
     // Several possible KU starts (gates): a virtual start node reaching each at no cost.
     local.set("ku", kuNodes.map((n) => ({ to: n, minutes: 0, kind: "walk" as const, walk: estimate })));
     start = "ku";
     targets = new Set(["home"]);
   }
 
-  const paths = alternatives(local, start, targets, c.maxOptions).map((p) =>
-    start === "ku" ? { ...p, nodes: p.nodes.slice(1), edges: p.edges.slice(1) } : p,
-  );
-  const options = paths.map((p) => {
+  const strip = (p: Path) => (start === "ku" ? { ...p, nodes: p.nodes.slice(1), edges: p.edges.slice(1) } : p);
+  const toOption = (raw: Path) => {
+    const p = strip(raw);
     const legs = toLegs(g, p, runs, input.direction, homeLabel);
     const vehicles = legs.filter((l) => l.mode !== "walk").length;
     const changes = Math.max(0, vehicles - 1);
@@ -408,7 +431,18 @@ export function planTrip(g: TripGraph, input: PlanInput, homeLabel = "Home"): Pl
     });
     const dedup = path.filter((pt, i) => i === 0 || pt[0] !== path[i - 1][0] || pt[1] !== path[i - 1][1]);
     return { totalMinutes, fare: totalFare(legs), changes, legs, path: dedup };
-  });
+  };
+  // Keep searching until there are 3 times maxOptions different journeys after merging same rides, so
+  // ranking can still pick the best 3 (#2: merging must not leave fewer options than exist).
+  const merged = (paths: Path[]) => mergeSameRide(paths.map(toOption));
+  const paths = alternatives(local, start, targets, (found) => merged(found).length >= c.maxOptions * 3);
+  const options = merged(paths).map((o) => ({ ...o, fare: totalFare(o.legs) }));
 
-  return { covered: true, hasWalkingData, options: rankOptions(mergeSameRide(options).map((o) => ({ ...o, fare: totalFare(o.legs) })), c.maxOptions), ...(notice ? { notice } : {}) };
+  const ranked = rankOptions(options, c.maxOptions);
+  // Long-walk minutes from the walk the fastest option really takes (home is its first or last leg).
+  const homeLeg = ranked[0] && (input.direction === "to_ku" ? ranked[0].legs[0] : ranked[0].legs.at(-1));
+  const longMinutes = homeLeg?.mode === "walk" ? homeLeg.minutes : walkMinutes(homeStops[0].d, c);
+  const notices = [longWalk ? longWalkNotice(longMinutes) : "", hasWalkingData ? "" : NO_WALKING_DATA].filter(Boolean);
+  const notice = notices.length ? notices.join(" ") : undefined;
+  return { covered: true, hasWalkingData, options: ranked, ...(notice ? { notice } : {}) };
 }

@@ -19,7 +19,8 @@ export type Leg = {
   note?: string;
 };
 
-export type Fare = { minRs: number; maxRs: number; note: string };
+/** minRs/maxRs: rupee amounts that are known (bus fares). null when no leg has a price (Proposed, T-11); the note says what is not included. */
+export type Fare = { minRs: number | null; maxRs: number | null; note: string };
 
 export type TripOption = {
   rank: number;
@@ -35,7 +36,7 @@ export type TripOption = {
  * POST /api/trip/plan response. `hasWalkingData` is Proposed (T-11): false means the department has no
  * gate walk yet, so options end at a KU gate and the UI shows "Walking directions coming soon" (FR-029).
  * `notice` is Proposed (T-11): the FR-029 message to show, "We don't cover this area yet" or
- * "Walking directions coming soon".
+ * "Walking directions coming soon" or "Long walk to the first stop (about N min)."; several are joined into one string.
  */
 export type PlanResult = {
   covered: boolean;

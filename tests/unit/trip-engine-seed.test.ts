@@ -51,3 +51,20 @@ describe("trip engine on the T-10 seed data", () => {
     expect(perPlan).toBeLessThan(500);
   });
 });
+
+describe("trip engine on the T-10 seed data: review fixes", () => {
+  const graph = buildTripGraph(data);
+
+  test("Nazimabad home from UBIT gets 3 options (#2)", () => {
+    const r = planTrip(graph, { from: centre("Nazimabad"), departmentId: "Computer Science (UBIT)", direction: "to_home" });
+    expect(r.options).toHaveLength(3);
+  });
+
+  test("a pin 2.4 km west of Gulshan's centre gets the long-walk notice (#3)", () => {
+    const pin = { lat: area("Gulshan-e-Iqbal").centreLat, lng: area("Gulshan-e-Iqbal").centreLng - 0.0237 };
+    const r = planTrip(graph, { from: pin, departmentId: "Computer Science (UBIT)", direction: "to_ku" });
+    expect(r.notice).toMatch(/^Long walk to the first stop/);
+    // The minutes in the notice are the walk the fastest option really takes.
+    expect(r.notice).toContain(`about ${r.options[0].legs[0].minutes} min`);
+  });
+});

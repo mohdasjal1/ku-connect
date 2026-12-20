@@ -6,7 +6,8 @@ All notable changes to this project and its documentation. Newest first. Format:
 
 - Engine (`src/features/trip/engine.ts`): Dijkstra over stops and rides with a 5 min change penalty, up to 3 options ranked by total time then fewer changes, same-ride options merged, fares, stale flag, pickup window per direction, not covered + gate walk, "Walking directions coming soon" (D-218, Proposed).
 - API: `GET /api/trip/areas`, `GET /api/trip/destinations`, `POST /api/trip/plan` (visitors allowed), `GET/PUT/DELETE /api/trip/saved` (owner only, BR-018). Graph cached per server instance.
-- Tests: 19 engine tests on a fixture graph, 6 on the T-10 seed data (under 500 ms per plan). API tests for AC18–AC21 written, not run yet.
+- Review fixes: 3 options kept after merging same rides; long walk to the first stop gets a notice (none within 3 km = not covered); point-only fares have null rupee numbers; options merge only when every leg detail matches, more than two merged routes shown as "first two +N more" (D-218).
+- Tests: 31 engine tests on a fixture graph, 8 on the T-10 seed data (under 500 ms per plan), schema, graph cache and service tests (61 trip unit tests). API tests for AC18–AC21: 11 passed (2026-12-19, before the review fixes).
 
 ## 2026-12-19 — T-10 Trip planner data (in review, not field-verified)
 

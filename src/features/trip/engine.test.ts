@@ -11,6 +11,7 @@ import {
   planTrip,
   rankOptions,
   REVERSE_BUS_NOTE,
+  totalFare,
 } from "./engine";
 import type { GraphRoute, Leg, TripData } from "./types";
 
@@ -249,5 +250,101 @@ describe("trip engine: helpers", () => {
     expect(pickupWindowFor("Pickup 7:15-7:45 AM to KU; return from 1:30 PM.", "to_home")).toBe("Return from 1:30 PM");
     expect(pickupWindowFor("Departure times unverified", "to_ku")).toBe("Departure times unverified");
     expect(pickupWindowFor(null, "to_ku")).toBeUndefined();
+  });
+});
+
+// ---------- review fixes (T-11, D-218 update) ----------
+
+describe("trip engine: merging only identical rides (#5)", () => {
+  test("a bus ridden against its stored direction is not merged with one ridden the stored way", () => {
+    // B5 is stored S2 → S1, so going to KU it runs reversed with the same 20 minutes as B1.
+    const r = plan({ data: fixture([route("B5", "BUS", [["S2", 0], ["S1", 20]])]) });
+    const busOptions = r.options.filter((o) => o.changes === 1);
+    const first = busOptions.map((o) => o.legs.find((l) => l.mode === "bus")!);
+    expect(first.map((l) => l.routeNumber).sort()).toEqual(["B1", "B5"]);
+    expect(first.find((l) => l.routeNumber === "B5")!.note).toBe(REVERSE_BUS_NOTE);
+    expect(first.find((l) => l.routeNumber === "B1")!.note).toBeUndefined();
+  });
+
+  test("with buses one way only, a reversed bus is never used going to KU", () => {
+    const r = plan({ data: fixture([route("B5", "BUS", [["S2", 0], ["S1", 20]])]), busesBothWays: false });
+    expect(r.options.flatMap((o) => vehicles(o.legs))).not.toContain("B5");
+  });
+});
+
+describe("trip engine: merging needs the same pickup window and fare (#5)", () => {
+  test("a shuttle with other pickup times stays a separate option", () => {
+    const shuttle = { ...route("SH", "POINT", [["S1", 0], ["G", 34]]), pickupWindow: "Departure times unverified" };
+    const r = plan({ data: fixture([shuttle]) });
+    const nums = r.options.flatMap((o) => o.legs.filter((l) => l.mode === "point").map((l) => l.routeNumber));
+    expect(nums).toContain("P1");
+    expect(nums).toContain("SH");
+  });
+});
+
+describe("trip engine: merged route names (#6)", () => {
+  test("more than two routes on the same ride: first two, then +N more", () => {
+    const points = ["P2", "P3", "P4"].map((id) => route(id, "POINT", [["S1", 0], ["G", 34]]));
+    const r = plan({ data: fixture(points) });
+    expect(r.options[0].legs[1].routeNumber).toBe("P1 or P2 +2 more");
+  });
+});
+
+describe("trip engine: three options after merging (#2)", () => {
+  test("many points on the same ride still leave room for 3 different journeys", () => {
+    const points = ["P2", "P3", "P4", "P5", "P6", "P7", "P8", "P9"].map((id) => route(id, "POINT", [["S1", 0], ["G", 34]]));
+    const r = plan({ data: fixture([...points, route("B6", "BUS", [["S1", 0], ["G", 60]])]) });
+    expect(r.options).toHaveLength(3);
+    expect(r.options.map((o) => vehicles(o.legs).join(">")).at(-1)).toBe("B6");
+  });
+});
+
+describe("trip engine: fares (#4)", () => {
+  test("point-only option: no rupee numbers, the note says to be confirmed", () => {
+    expect(plan().options[0].fare).toEqual({ minRs: null, maxRs: null, note: "point fare to be confirmed" });
+  });
+
+  test("walk-only costs nothing; bus fares still add up", () => {
+    const walk = { mode: "walk" as const, from: "a", to: "b", minutes: 5, source: "x", lastChecked: "2026-12", stale: false };
+    expect(totalFare([walk])).toEqual({ minRs: 0, maxRs: 0, note: "No fare (walking only)" });
+    expect(plan().options[1].fare).toEqual({ minRs: 100, maxRs: 160, note: "about Rs 100-160" });
+  });
+});
+
+describe("trip engine: walk to the first stop (#3)", () => {
+  const data = () => {
+    const d = fixture();
+    d.areas.push({ id: "L", name: "Long Walk Town", aliases: [], centreLat: 24.88, centreLng: 67.0, radiusM: 3000 });
+    return d;
+  };
+
+  test("nearest stop 1.5–3 km away: still planned, with a long-walk notice and note", () => {
+    const r = plan({ data: data(), from: { lat: 24.885, lng: 67.0 } }); // ~1.78 km to Alpha Stop
+    expect(r.covered).toBe(true);
+    expect(r.notice).toBe("Long walk to the first stop (about 29 min).");
+    expect(r.notice).toContain(`about ${r.options[0].legs[0].minutes} min`);
+    expect(r.options[0].legs[0]).toMatchObject({ mode: "walk", from: "Home", to: "Alpha Stop", minutes: 29, note: "Long walk, estimate" });
+  });
+
+  test("long walk and no walking data: one joined notice", () => {
+    const r = plan({ data: data(), from: { lat: 24.885, lng: 67.0 }, to: "dY" });
+    expect(r.notice).toMatch(/^Long walk to the first stop .* Walking directions coming soon$/);
+  });
+
+  test("nearest stop more than 3 km away: not covered, with the gate walk", () => {
+    const r = plan({ data: data(), from: { lat: 24.87, lng: 67.0 } }); // ~3.4 km to Alpha Stop
+    expect(r).toMatchObject({ covered: false, options: [], notice: NOT_COVERED });
+    expect(r.gateWalk).toMatchObject({ from: "KU Gate", to: "Dept X" });
+  });
+
+  test("a network with no stops does not crash and has no options", () => {
+    const empty: TripData = { stops: [], routes: [], walks: [], areas: fixture().areas };
+    const r = plan({ data: empty });
+    expect(r.options).toEqual([]);
+    expect(r.covered).toBe(false);
+  });
+
+  test("stale boundary: January 2025 is not stale", () => {
+    expect(isStale("2025-01")).toBe(false);
   });
 });

@@ -5,6 +5,7 @@ export type TripConstants = {
   walkingMetresPerMin: number;
   maxWalkEdgeM: number;
   maxAccessWalkM: number;
+  maxFallbackWalkM: number;
   maxOptions: number;
   staleIfLastCheckedOnOrBefore: string;
   busesBothWays: boolean;
@@ -18,6 +19,8 @@ export const TRIP = {
   maxWalkEdgeM: seeded.maxWalkEdgeM,
   /** Longest walk from the home pin to a first stop (Recommendation, Q-09). */
   maxAccessWalkM: seeded.maxAccessWalkM,
+  /** No stop within maxAccessWalkM: use stops up to this far with a long-walk notice; none that close = not covered (D-218). */
+  maxFallbackWalkM: seeded.maxFallbackWalkM,
   maxOptions: seeded.maxOptions,
   /** "YYYY-MM": data checked in or before this month shows "may have changed" (BR-017, BR-026). */
   staleIfLastCheckedOnOrBefore: seeded.staleIfLastCheckedOnOrBefore,
