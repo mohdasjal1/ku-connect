@@ -32,8 +32,9 @@ States legend: D default · H hover · F focus · A active/pressed · Dis disabl
 | `SearchInput` + `FilterSelect` | Walls, Discover, Admin users | Search icon, clear button |
 | `Stepper` | Signup 3 steps | Numbered circles, ✓ for done |
 | `DataTable` | Admin users | Desktop table; phone stacks rows as cards |
-| `MapPanel` | Trip | Leaflet + OSM tiles (Q-10 approved, D-019); pin drop + path lines in leg colours |
-| `TripOptionCard` | Trip, Home | Rank label, total minutes, fare, legs |
+| `MapPanel` | Trip | Built in T-12 as `src/features/trip/ui/TripMap.tsx` (+ `TripMapLazy`, `map-layers.ts`): Leaflet + OSM tiles with attribution (Q-10, D-019); pin drop; the selected option in the `route` token (D-226): rides solid, walks dashed, white casing; circle markers for start, stops and destination with labels. |
+| `TripOptionCard` | Trip, Home | Built in T-12 (`src/features/trip/ui/TripOptionCard.tsx`): "Option 1 · Fastest · 2 changes", total minutes, fare note, mode bar; selected card shows every RouteLeg, others "Show legs". |
+| `AreaCombobox` | Trip | Built in T-12: "From" area search (ARIA combobox + listbox, arrow keys, Enter) with "Drop a pin"; suggestions from `/api/trip/areas?q=`. |
 | `ComposerBar` | Chat | Textarea + send icon button; disabled text "Waiting for {name} to accept" |
 | `Avatar initials` | Everywhere | Part of Identity; two letters on `green-soft`, `radius-pill`; never a photo |
 | `ComingSoonCard` | More, Soon | Title, one line, "Soon" chip |

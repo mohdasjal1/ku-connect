@@ -235,7 +235,14 @@ function alternatives(adj: Map<string, Edge[]>, start: string, targets: Set<stri
 
 // ---------- legs and options ----------
 
-function toLegs(g: TripGraph, p: Path, runs: Map<string, RouteRun>, direction: Direction, homeLabel: string): Leg[] {
+type Point = [number, number];
+
+/** Consecutive equal points removed (boarding and alighting share their stop's position). */
+function dedupPoints(points: Point[]): Point[] {
+  return points.filter((pt, i) => i === 0 || pt[0] !== points[i - 1][0] || pt[1] !== points[i - 1][1]);
+}
+
+function toLegs(g: TripGraph, p: Path, runs: Map<string, RouteRun>, direction: Direction, homeLabel: string, at: (node: string) => Point): Leg[] {
   const name = (node: string) => (node === "home" ? homeLabel : g.stops.get(node.slice(2))?.name ?? node);
   const legs: Leg[] = [];
   let i = 0;
@@ -259,6 +266,8 @@ function toLegs(g: TripGraph, p: Path, runs: Map<string, RouteRun>, direction: D
         source: route.source,
         lastChecked,
         stale: isStale(lastChecked, g.constants.staleIfLastCheckedOnOrBefore),
+        // Map line (T-12): boarding stop, every stop ridden through, alighting stop.
+        path: dedupPoints(p.nodes.slice(i, j + 2).map(at)),
       };
       if (route.fare) leg.fare = route.fare;
       if (route.mode === "POINT") leg.pickupWindow = pickupWindowFor(route.pickupWindow, direction);
@@ -278,6 +287,7 @@ function toLegs(g: TripGraph, p: Path, runs: Map<string, RouteRun>, direction: D
         lastChecked: e.walk!.lastChecked,
         stale: isStale(e.walk!.lastChecked, g.constants.staleIfLastCheckedOnOrBefore),
         ...(e.walk!.note ? { note: e.walk!.note } : {}),
+        path: [at(p.nodes[i]), at(e.to)],
       });
     }
     i++;
@@ -379,7 +389,7 @@ export function planTrip(g: TripGraph, input: PlanInput, homeLabel = "Home"): Pl
     if (best) {
       const gate = g.stops.get(best.to.slice(2))!;
       const [from, to] = input.direction === "to_ku" ? [gate.name, dept.name] : [dept.name, gate.name];
-      gateWalk = { mode: "walk", from, to, minutes: best.minutes, source: best.walk!.source, lastChecked: best.walk!.lastChecked, stale: isStale(best.walk!.lastChecked, c.staleIfLastCheckedOnOrBefore) };
+      gateWalk = { mode: "walk", from, to, minutes: best.minutes, source: best.walk!.source, lastChecked: best.walk!.lastChecked, stale: isStale(best.walk!.lastChecked, c.staleIfLastCheckedOnOrBefore), path: input.direction === "to_ku" ? [[gate.lat, gate.lng], [dept.lat, dept.lng]] : [[dept.lat, dept.lng], [gate.lat, gate.lng]] };
     }
   }
 
@@ -421,16 +431,15 @@ export function planTrip(g: TripGraph, input: PlanInput, homeLabel = "Home"): Pl
   const strip = (p: Path) => (start === "ku" ? { ...p, nodes: p.nodes.slice(1), edges: p.edges.slice(1) } : p);
   const toOption = (raw: Path) => {
     const p = strip(raw);
-    const legs = toLegs(g, p, runs, input.direction, homeLabel);
+    const at = (n: string): Point => {
+      const s = n === "home" ? input.from : n.startsWith("s:") ? g.stops.get(n.slice(2))! : g.stops.get(runs.get(n.split(":").slice(1, 3).join(":"))!.stopIds[Number(n.split(":")[3])])!;
+      return [s.lat, s.lng];
+    };
+    const legs = toLegs(g, p, runs, input.direction, homeLabel, at);
     const vehicles = legs.filter((l) => l.mode !== "walk").length;
     const changes = Math.max(0, vehicles - 1);
     const totalMinutes = legs.reduce((n, l) => n + l.minutes, 0) + changes * c.vehicleChangePenaltyMin;
-    const path = p.nodes.map((n) => {
-      const s = n === "home" ? input.from : n.startsWith("s:") ? g.stops.get(n.slice(2))! : g.stops.get(runs.get(n.split(":").slice(1, 3).join(":"))!.stopIds[Number(n.split(":")[3])])!;
-      return [s.lat, s.lng] as [number, number];
-    });
-    const dedup = path.filter((pt, i) => i === 0 || pt[0] !== path[i - 1][0] || pt[1] !== path[i - 1][1]);
-    return { totalMinutes, fare: totalFare(legs), changes, legs, path: dedup };
+    return { totalMinutes, fare: totalFare(legs), changes, legs, path: dedupPoints(p.nodes.map(at)) };
   };
   // Keep searching until there are 3 times maxOptions different journeys after merging same rides, so
   // ranking can still pick the best 3 (#2: merging must not leave fewer options than exist).

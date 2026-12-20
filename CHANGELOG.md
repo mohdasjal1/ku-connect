@@ -2,6 +2,15 @@
 
 All notable changes to this project and its documentation. Newest first. Format: date, area, change, reference (task / decision / PR).
 
+## 2026-12-20 — T-12 Trip planner screen (in progress, local)
+
+- S14 `/trip` for visitors (public header) and students: direction switch, area search with suggestions, drop a pin, department, up to 3 option cards with every leg, source line and "may have changed", fare notes, map (D-226).
+- Map: Leaflet + OpenStreetMap; the selected option in the new `route` colour (#D0201A), rides solid, walks dashed; start, stop and destination markers.
+- States: before input, loading, results both directions, not covered with the gate walk, area not recognized, engine notices, error with retry, saved, visitor sign-up prompt.
+- Saved trip: one private home + department per student (save / remove); visitors are asked to sign up.
+- API (Proposed): each `Leg` has `path`.
+- Tests: 51 new unit tests; e2e J4/J5 and states at 390 and 1280 px with a faked API (10 passed, axe clean).
+
 ## 2026-12-20 — T-11 Trip planner engine API (in progress, local)
 
 - Engine (`src/features/trip/engine.ts`): Dijkstra over stops and rides with a 5 min change penalty, up to 3 options ranked by total time then fewer changes, same-ride options merged, fares, stale flag, pickup window per direction, not covered + gate walk, "Walking directions coming soon" (D-232, Proposed).
