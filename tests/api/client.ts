@@ -25,6 +25,11 @@ export class Session {
     return this.fetch(path, { method, headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
   }
 
+  /** The Cookie header this session would send now (to replay it after the jar changes). */
+  cookieHeader(): string {
+    return [...this.jar].map(([k, v]) => `${k}=${v}`).join("; ");
+  }
+
   hasSession() {
     return [...this.jar.keys()].some((k) => k.startsWith("sb-") && k.includes("auth-token"));
   }

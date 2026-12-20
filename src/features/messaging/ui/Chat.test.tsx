@@ -31,7 +31,7 @@ function conv(over: Partial<ChatView> = {}): ChatView {
     other: OTHER,
     lastMessage: null,
     updatedAt: "2026-12-19T10:00:00.000Z",
-    acceptedAt: "2026-12-19T09:00:00.000Z",
+    acceptedAt: new Date().toISOString(), // the screen says "Today", so the fixture must be today
     blockedByMe: false,
     closed: false,
     ...over,

@@ -79,6 +79,7 @@ Approach (D-210): tokens as CSS variables in `src/styles/tokens.css` (checked ag
 | `WallFeed` | `src/features/walls/ui/WallFeed.tsx` | `kc-wall-*`, `kc-fab` | T-06 | sort + search + list + Show more + every state (skeleton, empty, no results, error); reuse for T-13 previews |
 | Reply thread, `ReplyComposer` | `src/features/walls/ui/ReplyThread.tsx`, `ReplyComposer.tsx` | `kc-reply*`, `kc-accepted`, `kc-composer-card` | T-06 | two levels, accepted band, counter 0 / 1,000 |
 | `PostForm`, `TagInput`, wall radio cards, toggle | `src/features/walls/ui/PostForm.tsx`, `TagInput.tsx` | `kc-post-form`, `kc-wall-choice`, `kc-tag-box`, `kc-tag-chip`, `kc-switch`, `kc-question-toggle` | T-06 | S09 new/edit; toggle is a checkbox with `role="switch"` |
+| `Profile`, `SavedHomeSection`, `BlockedSection` (settings rows) | `src/features/profile/ui/Profile.tsx`, `ProfileLists.tsx` | `kc-prof-*`, `kc-btn-text-danger`, `Dialog`, `Toast`, `Notice` | T-14 | S17; label/value rows with an action on the right; inline edit card (green border); text-style danger button for Remove / Delete account |
 
 Not built yet (rest of T-01): RouteLeg, the `/dev/components` gallery. (Dialog, Toast, navigation shells: T-04/T-07/T-09; PostCard, SegmentedSwitch, Menu: T-06.)
 

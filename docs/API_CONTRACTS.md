@@ -2,7 +2,7 @@
 
 ## Status: ALL CONTRACTS BELOW ARE **PROPOSED**
 
-- **Confirmed contracts:** the auth routes of §1 implemented in T-03 and the walls routes of §2 implemented in T-05 (see "Confirmed contracts" below). Everything else is still Proposed.
+- **Confirmed contracts:** the auth routes of §1 implemented in T-03 and the walls routes of §2 implemented in T-05, the account routes of §1 and the saved-home read/remove of §5 implemented in T-14 (see "Confirmed contracts" below). Everything else is still Proposed.
 - **Proposed contracts:** everything below. They are a Recommendation derived from the approved spec (features, rules, AC) and the approved screens. The backend owner confirms or changes each one when implementing, then moves it to the "Confirmed" section with a link to the code and its tests.
 - The only **approved** facts are architectural: all writes and almost all reads go through Next.js API routes (Hybrid C), auth is Supabase Auth, and the browser reads `Message` rows directly only for Realtime on its own conversations.
 - AI agents must **not** invent endpoints beyond this list without recording the addition here (as Proposed) and in [`DECISIONS.md`](DECISIONS.md).
@@ -53,6 +53,11 @@ Template when confirming: `| Method Path | Confirmed in commit/PR | Tests | Note
 | `PUT /api/votes` | T-05 (PR pending) | `tests/api/walls.test.ts` ("votes and accept", "races") | As proposed. Also `400` (bad target), `403 FORBIDDEN` (admin) / `NO_ACCESS`, `404` (unknown or removed). +2/−2 points in the same transaction under the post lock; concurrent taps keep points = 2 × votes. |
 | `PUT /api/posts/{id}/accepted-reply` | T-05 (PR pending) | same | As proposed. Not the asker or admin → `403 FORBIDDEN`; own reply → `422 OWN_CONTENT` (D-220); reply of another post → `404`. Re-accepting the same reply changes nothing; changing moves the +10. |
 | `POST /api/reports` | T-05 (PR pending) | `tests/api/walls.test.ts` ("reports") | Returns `201 { reported: true }`. Once per item ever, also after a dismissal (Q-13) → `409 ALREADY_REPORTED`. Own content → `422 OWN_CONTENT`. Admin → `403 FORBIDDEN`. |
+| `GET /api/me` (T-14 fields) | T-14, branch `feat/T-14-profile` (PR pending) | `src/server/serializers-self.test.ts`, `tests/api/profile.test.ts` | **Added** `departmentName`, `program: { id, name } \| null`, `intakeYear: number \| null` (null for the admin). |
+| `PATCH /api/me` | T-14 (PR pending) | `tests/api/profile.test.ts`, `src/features/profile/schemas.test.ts` | As proposed: `{ name }` (trimmed, 1–80, signup copy) → `SelfUser`. `400 VALIDATION` with `fields.name`. Student only. |
+| `POST /api/me/program-change` | T-14 (PR pending) | same, `src/features/profile/rules.test.ts` | As proposed → `SelfUser`. `400 VALIDATION` when the department/program/intake match no batch or match the current one (change not used); `422 PROGRAM_LOCKED` "You've used your one change. Contact the admin if something is wrong."; two parallel requests: one `200`, one `422`. |
+| `DELETE /api/me` | T-14 (PR pending) | `tests/api/profile.test.ts` | As proposed: `{ confirm: true }` (else `400`) → `204`, session cookie cleared. Afterwards login is `401` and the old cookie gets `401`; content shows "Removed user" (D-222). |
+| `GET /api/trip/saved`, `DELETE /api/trip/saved` | T-14 (PR pending) | `tests/api/profile.test.ts` | As proposed in §5, owner only (`requireStudent`): `{ home: { lat, lng, label } \| null, departmentId }`; `DELETE` → `204`, idempotent. `PUT` still Proposed (T-11/T-12). |
 
 ## Conventions (Proposed)
 
