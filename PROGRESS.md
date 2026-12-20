@@ -50,17 +50,17 @@ Parallel-safe editing: each developer edits **only their own task rows** and add
 | T-15 | Admin: users, voucher view, ban/unban | DONE | Lead dev | PR #6, merged 2026-12-20 | 2026-12-20 merged to main (PR #6), CI green. Main re-verified: lint, typecheck, unit 598, `test:api` 123 (8 files), e2e 52/52 (phone + desktop). |
 | T-16 | Admin: reports queue | DONE | Claude for the lead dev | PR #17, merged 2026-12-20 | 2026-12-20 merged to main (PR #17), CI green. Main re-verified: lint, typecheck, unit 598, `test:api` 123 (8 files), e2e 52/52 (phone + desktop). |
 | T-17 | First things first (if time allows) | NOT STARTED | — | — | — |
-| T-18 | Privacy and security verification | IN REVIEW | Claude for the lead dev | `feat/T-18-T-19-qa-security` | 2026-12-20 local: `npm run test:security` 49 ✓ (AC16 scan of 17 student-facing reads with planted email, voucher path and home, scanner self-test, AC17 admin routes 9 × visitor 401 / student 403, visitor sweep, secret scan of tracked files and `.next/static`), `test:db` 17 ✓ (RLS, browser writes denied, private bucket). No finding in the app; the short demo password is logged as Q-40. |
-| T-19 | Responsive, accessibility and visual QA | IN REVIEW | Claude for the lead dev | `feat/T-18-T-19-qa-security` | 2026-12-20 local: `tests/e2e/qa.spec.ts` 10 ✓: 7 public + 13 student + 3 admin screens at 360, 390 and 1280 px (no horizontal scroll, no serious/critical axe, one h1, screenshots in `test-results/qa/`), keyboard focus always visible on Login and Home. Fixed: Trip and Admin Users overflowed at 360 px, demo buttons failed `label-content-name-mismatch`. Not done: Firefox and Safari (WebKit) smoke. |
+| T-18 | Privacy and security verification | DONE | Claude for the lead dev | [PR #19](https://github.com/mohdasjal1/ku-connect/pull/19), merged 2026-12-20 | 2026-12-20 local: `npm run test:security` 49 ✓ (AC16 scan of 17 student-facing reads with planted email, voucher path and home, scanner self-test, AC17 admin routes 9 × visitor 401 / student 403, visitor sweep, secret scan of tracked files and `.next/static`), `test:db` 17 ✓ (RLS, browser writes denied, private bucket). No finding in the app; the short demo password is logged as Q-40. |
+| T-19 | Responsive, accessibility and visual QA | DONE | Claude for the lead dev | [PR #19](https://github.com/mohdasjal1/ku-connect/pull/19), merged 2026-12-20 | 2026-12-20 local: `tests/e2e/qa.spec.ts` 10 ✓: 7 public + 13 student + 3 admin screens at 360, 390 and 1280 px (no horizontal scroll, no serious/critical axe, one h1, screenshots in `test-results/qa/`), keyboard focus always visible on Login and Home. Fixed: Trip and Admin Users overflowed at 360 px, demo buttons failed `label-content-name-mismatch`. Not done: Firefox and Safari (WebKit) smoke. |
 | T-20 | Deploy and demo readiness | NOT STARTED | — | — | — |
 
 ## 4. Current task
 
-T-18 and T-19 (branch `feat/T-18-T-19-qa-security`), plus the password eye and the wider department list at signup: done and verified locally; PR open.
+None active. T-18 and T-19 are merged (PR #19). Open: T-01 (components gallery and registry, housekeeping), T-17 First things first (placeholder at `/guide`), T-20 deploy.
 
 ## 5. In progress
 
-T-18 and T-19 in review. T-01 partly done; T-17 not started.
+Nothing in review.
 
 ## 6. Upcoming (next 3)
 
@@ -279,4 +279,5 @@ One sub-entry per developer (`### T-XX (name)`). Each developer overwrites only 
 **Errors and attempts:** the secret scan first flagged the demo student password inside the client bundle: it is 8 digits and sits inside library code ("0123456789"). Short values now match only as a whole quoted string (a self-test covers it). The admin demo button is not offered on the login page, so the QA spec signs in with the form.
 **Not done:** Firefox and Safari smoke (browsers not installed here); manual comparison of every state against `design/screens/` beyond the screenshots in `test-results/qa/`.
 **Open questions raised:** Q-40.
+**Merged:** PR #19 (2026-12-20), CI green.
 **Next step:** T-20 deploy.
