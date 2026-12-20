@@ -35,6 +35,15 @@ All notable changes to this project and its documentation. Newest first. Format:
 - S20 screen: search by name or email, status filter (active, banned, reported), table on desktop with the detail panel beside it, list then detail on phone, voucher image or PDF link, ban confirm, banned state with Unban, toast, loading, empty and error states (D-216).
 - A user banned while signed in is signed out on their next page and sees the S02 suspended message (AC22).
 - Tests: 7 live API tests, 11 component and format tests, a login test, and the J6 ban e2e (two browsers, axe).
+
+## 2026-12-19 — T-10 Trip planner data (in review, not field-verified)
+
+- Trip seed data for Gulshan-e-Iqbal, Gulistan-e-Jauhar and Nazimabad: 9 KU point routes, the NIPA shuttle and 10 DAR Lab buses (`prisma/seed/trip/*.json`, generator `generate_seed.py`). Loader `prisma/seed/trip.ts`, run from `prisma/seed.ts`; it invents no values and lists what it skips (D-230).
+- Stop coordinates from OpenStreetMap for 9 stops (ODbL); Silver Jubilee Gate moved to a provisional reference because the old point was off campus. Ride minutes recalculated, still estimates. Silver Jubilee Gate to UBIT walk is an 18 min spec estimate (D-231).
+- `NOTICE` with DAR Lab (CC BY 4.0) and OpenStreetMap (ODbL) credits. Docs `TRIP_DATA_SOURCES.md`, `TRIP_CAMPUS_SURVEY.md`. New Q-39 (bus direction).
+- Tests: 13 trip data checks in `tests/unit/trip-seed-data.test.ts` (281 unit tests in all). Trip-only seed: 27 stops, 20 routes, 73 route stops, 1 walk, 3 areas.
+- Pending: 25 stop coordinates, timed campus walks, official KU point fares and times, bus fares, bus directions.
+
 ## 2026-12-19 — T-07 People: batchmates and Discover
 
 - `GET /api/people`, `GET /api/batch/members`, `GET /api/people/{id}`: name, department, batch + `relation` and `conversationId`; blocked people never listed (AC14). S13 Discover (search, department and batch filters, message request dialog, request sent toast, daily limit, cooldown, no results, before searching) and S07 Batchmates with the batch header (D-215).

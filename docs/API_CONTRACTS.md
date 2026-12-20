@@ -150,6 +150,8 @@ Error codes added in T-05: `422 HAS_ACCEPTED_ANSWER | MAX_DEPTH | OWN_CONTENT | 
 | `GET /api/trip/saved` | Student | Saved home + trip (owner only) | — | `{ home: { lat, lng, label } | null, departmentId }` | — | FR-031 |
 | `PUT /api/trip/saved` / `DELETE /api/trip/saved` | Student | Save / remove | `{ lat, lng, label, departmentId }` | `200` / `204` | `401` (visitor → UI prompts signup) | FR-030/031, AC21 |
 
+T-10 note (2026-12-19): seed data for these endpoints now exists (`prisma/seed/trip/*.json`, seeded: 27 stops, 20 routes, 73 route stops, 1 walk, 3 areas; all minutes estimates). The endpoints stay **Proposed**; T-11 builds and confirms them. No contract changed in T-10.
+
 `TripOption`: `{ rank, label: "Fastest"|…, totalMinutes, fare: { minRs, maxRs, note }, changes, legs: Leg[], path: [lat,lng][] }`.
 `Leg`: `{ mode: "walk"|"chingchi"|"bus"|"point", routeNumber?, from, to, minutes, fare?, pickupWindow?, source, lastChecked: "YYYY-MM", stale: boolean }` (stale = lastChecked ≤ 2024-12, BR-017).
 
