@@ -30,6 +30,8 @@ export type ErrorCode =
   | "NOT_ACCEPTED"
   | "BLOCKED"
   | "CLOSED"
+  // Trip planner (T-11, API_CONTRACTS §5): an areaId that is not a seeded area; the UI asks for a pin.
+  | "AREA_NOT_RECOGNIZED"
   // Profile (T-14, BR-002): the one program change is used up.
   | "PROGRAM_LOCKED";
 

@@ -2,6 +2,13 @@
 
 All notable changes to this project and its documentation. Newest first. Format: date, area, change, reference (task / decision / PR).
 
+## 2026-12-20 — T-11 Trip planner engine API (in progress, local)
+
+- Engine (`src/features/trip/engine.ts`): Dijkstra over stops and rides with a 5 min change penalty, up to 3 options ranked by total time then fewer changes, same-ride options merged, fares, stale flag, pickup window per direction, not covered + gate walk, "Walking directions coming soon" (D-232, Proposed).
+- API: `GET /api/trip/areas`, `GET /api/trip/destinations`, `POST /api/trip/plan` (visitors allowed), `GET/PUT/DELETE /api/trip/saved` (owner only, BR-018). Graph cached per server instance.
+- Review fixes: 3 options kept after merging same rides; long walk to the first stop gets a notice (none within 3 km = not covered); point-only fares have null rupee numbers; options merge only when every leg detail matches, more than two merged routes shown as "first two +N more" (D-232).
+- Tests: 31 engine tests on a fixture graph, 8 on the T-10 seed data (under 500 ms per plan), schema, graph cache and service tests (61 trip unit tests). API tests for AC18–AC21: 11 passed (2026-12-19, before the review fixes).
+
 ## 2026-12-20 — T-14 Profile and settings
 
 - API on `feat/T-14-profile` (not merged): `PATCH /api/me` (name), `POST /api/me/program-change` (once, `422 PROGRAM_LOCKED` after; race-safe), `DELETE /api/me` (soft delete, content stays as "Removed user", private data removed, Auth user deleted), `GET`/`DELETE /api/trip/saved`. `GET /api/me` adds department name, program and intake year (D-222).
