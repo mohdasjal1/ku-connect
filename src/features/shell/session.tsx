@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { hardNavigate } from "@/features/auth/ui/navigate";
 import { api } from "@/lib/api-client";
 
 // Who is signed in, and the Messages badge count (FR-038), for the app shell.
@@ -25,6 +26,8 @@ type Ctx = {
   pendingRequests: number;
   /** Re-read the badge now (after accepting or declining a request). */
   refreshPending: () => void;
+  /** Show a changed name or program in the shell at once (S17). */
+  updateMe: (me: Me) => void;
 };
 
 const SessionContext = createContext<Ctx | null>(null);
@@ -41,6 +44,8 @@ export function SessionProvider({ children, initial }: { children: ReactNode; in
     if (initial) return;
     void api<Me>("/api/me").then((r) => {
       if (!alive.current) return;
+      // Banned while signed in (AC22): /api/me has cleared the session; show the S02 banned message.
+      if (!r.ok && r.error.code === "BANNED") return hardNavigate("/login?banned=1");
       setSession(r.ok ? { status: "signed-in", me: r.data } : { status: "visitor", me: null });
     });
     return () => {
@@ -67,7 +72,12 @@ export function SessionProvider({ children, initial }: { children: ReactNode; in
     };
   }, [isStudent, refreshPending]);
 
-  const value = useMemo(() => ({ session, pendingRequests, refreshPending }), [session, pendingRequests, refreshPending]);
+  const updateMe = useCallback((me: Me) => {
+    const { id, name, role, department, batch } = me;
+    setSession({ status: "signed-in", me: { id, name, role, department, batch } });
+  }, []);
+
+  const value = useMemo(() => ({ session, pendingRequests, refreshPending, updateMe }), [session, pendingRequests, refreshPending, updateMe]);
   return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>;
 }
 

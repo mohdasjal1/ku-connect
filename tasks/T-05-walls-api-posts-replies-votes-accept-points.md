@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| Status | NOT STARTED (source of truth: [`../PROGRESS.md`](../PROGRESS.md)) |
+| Status | DONE (source of truth: [`../PROGRESS.md`](../PROGRESS.md)) |
 | Phase | Phase B Features |
 | Priority | P0 |
 | Complexity | L (S ≤ ½ day, M ≈ 1 day, L ≥ 1½ days for one person; estimate, not a deadline) |
@@ -34,18 +34,18 @@ See the screen specs in [`../design/screen-specs/`](../design/screen-specs/) for
 These paths follow the proposed layout in `docs/ARCHITECTURE.md`. If the repository uses a different structure, follow the repository and note the difference in DECISIONS.md.
 
 ## Steps
-- [ ] **Step 1:** Write unit tests for pure rules: canAccessWall, canVote, canAccept, canDelete (accepted answer), pointsDelta.
-- [ ] **Step 2:** Write API tests for each AC (AC4–AC9) and BR-012/013/014.
-- [ ] **Step 3:** Implement rules, then routes.
-- [ ] **Step 4:** Make points updates transactional (vote/unvote, accept/change).
-- [ ] **Step 5:** Record any contract change in API_CONTRACTS.md (move to Confirmed).
-- [ ] **Step 6:** Run lint, typecheck, tests and build; paste the output summary in the PR and in PROGRESS.md.
-- [ ] **Step 7:** Update PROGRESS.md, ROADMAP.md status, DECISIONS.md (if any decision), API_CONTRACTS.md (if any contract confirmed or changed). Commit on the task branch; open a PR (do not merge without review).
+- [x] **Step 1:** Write unit tests for pure rules: canAccessWall, canVote, canAccept, canDelete (accepted answer), pointsDelta.
+- [x] **Step 2:** Write API tests for each AC (AC4–AC9) and BR-012/013/014.
+- [x] **Step 3:** Implement rules, then routes.
+- [x] **Step 4:** Make points updates transactional (vote/unvote, accept/change).
+- [x] **Step 5:** Record any contract change in API_CONTRACTS.md (move to Confirmed).
+- [x] **Step 6:** Run lint, typecheck, tests and build; paste the output summary in the PR and in PROGRESS.md.
+- [x] **Step 7:** Update PROGRESS.md, ROADMAP.md status, DECISIONS.md (if any decision), API_CONTRACTS.md (if any contract confirmed or changed). Commit on the task branch; open a PR (do not merge without review). _Committed on `feat/T-05-walls-api`; push and PR wait for the user's approval._
 
 ## Acceptance criteria
-- [ ] AC4–AC9 pass at API level.
-- [ ] BR-012, BR-013, BR-014 enforced.
-- [ ] Responses contain only PublicUser for authors.
+- [x] AC4–AC9 pass at API level.
+- [x] BR-012, BR-013, BR-014 enforced.
+- [x] Responses contain only PublicUser for authors.
 
 ## Tests
 Rule unit tests; API integration tests. See [`../development/TESTING_GUIDE.md`](../development/TESTING_GUIDE.md).

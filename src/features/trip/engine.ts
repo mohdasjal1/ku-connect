@@ -1,7 +1,7 @@
 import { TRIP, type TripConstants } from "./constants";
 import type { Direction, Fare, GraphRoute, GraphStop, Leg, PlanInput, PlanResult, TripData, TripOption } from "./types";
 
-// Trip planner engine (ARCHITECTURE §6, BR-017, BR-025, FR-027…029, D-218). Pure: no database, no clock
+// Trip planner engine (ARCHITECTURE §6, BR-017, BR-025, FR-027…029, D-232). Pure: no database, no clock
 // unless given. The graph is built once per server instance (src/server/trip/graph.ts) and reused.
 //
 // Search graph: a stop node per Stop ("s:<id>"), a ride node per (route, direction, stop index)
@@ -11,7 +11,7 @@ import type { Direction, Fare, GraphRoute, GraphStop, Leg, PlanInput, PlanResult
 
 export const NOT_COVERED = "We don't cover this area yet";
 export const NO_WALKING_DATA = "Walking directions coming soon";
-export const REVERSE_BUS_NOTE = "Direction assumed, not verified (Q-37)";
+export const REVERSE_BUS_NOTE = "Direction assumed, not verified (Q-39)";
 export const LONG_WALK_NOTE = "Long walk, estimate";
 export const longWalkNotice = (minutes: number) => `Long walk to the first stop (about ${minutes} min).`;
 export const ESTIMATE_WALK_SOURCE = "Estimate: straight-line distance x1.3 at 80 m/min, not surveyed";
@@ -110,7 +110,7 @@ function network(g: TripGraph, direction: Direction) {
     else adj.set(from, [e]);
   };
 
-  // Rides. Points run towards KU in the morning and back from 1:30 PM; buses both ways (Q-37, D-218).
+  // Rides. Points run towards KU in the morning and back from 1:30 PM; buses both ways (Q-39, D-232).
   const runs = new Map<string, RouteRun>();
   for (const route of g.data.routes) {
     if (route.stops.length < 2) continue;
@@ -135,7 +135,7 @@ function network(g: TripGraph, direction: Direction) {
   }
 
   // Walks from Walk rows (both ways). Between two non-department stops only under maxWalkEdgeM (BR-025);
-  // walks to or from a department stop are exempt, as gate-to-department walks are 1-2 km (D-218).
+  // walks to or from a department stop are exempt, as gate-to-department walks are 1-2 km (D-232).
   const seen = new Set<string>();
   for (const w of g.data.walks) {
     const a = g.stops.get(w.fromStopId);
@@ -323,7 +323,7 @@ export function totalFare(legs: Leg[]): Fare {
  * Options that ride the same stops with the same times on different route numbers (Point 6 and Point 9
  * share Gulshan Chowrangi to Silver Jubilee Gate) become one option: "Point 6 or Point 9". Only when every
  * leg also has the same note, source, last checked month, stale flag, pickup window and fare text, so no
- * detail is lost (D-218).
+ * detail is lost (D-232).
  */
 export function mergeSameRide<O extends { legs: Leg[]; totalMinutes: number }>(options: O[]): O[] {
   const shape = (o: O) => o.legs.map((l) => [l.mode, l.from, l.to, l.minutes, l.note ?? "", l.source, l.lastChecked, l.stale, l.pickupWindow ?? "", l.fare ?? ""].join("|")).join(">");
@@ -394,7 +394,7 @@ export function planTrip(g: TripGraph, input: PlanInput, homeLabel = "Home"): Pl
   }
 
   // Home pin ↔ nearby stops: straight line within maxAccessWalkM. If none, the 3 nearest within
-  // maxFallbackWalkM with a long-walk notice; if none at all, the pin is not covered (D-218).
+  // maxFallbackWalkM with a long-walk notice; if none at all, the pin is not covered (D-232).
   const near = g.data.stops
     .filter((s) => s.type !== "DEPARTMENT")
     .map((s) => ({ s, d: distanceM(input.from, s) }))

@@ -15,7 +15,7 @@ export type Leg = {
   source: string;
   lastChecked: string;
   stale: boolean;
-  /** Proposed (T-11): a caution for this leg, e.g. a bus ridden against its stored direction (Q-37). */
+  /** Proposed (T-11): a caution for this leg, e.g. a bus ridden against its stored direction (Q-39). */
   note?: string;
   /** Proposed (T-12): the map line for this leg, [lat, lng] points from its start to its end (every stop a ride passes). */
   path?: [number, number][];

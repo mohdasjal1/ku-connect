@@ -23,8 +23,8 @@ describe("RouteLeg", () => {
   });
 
   test("a leg note is shown (direction assumed, long walk)", () => {
-    render(<ul><RouteLeg leg={leg({ mode: "bus", routeNumber: "45-A", note: "Direction assumed, not verified (Q-37)" })} /></ul>);
-    expect(screen.getByText("Direction assumed, not verified (Q-37)")).toBeTruthy();
+    render(<ul><RouteLeg leg={leg({ mode: "bus", routeNumber: "45-A", note: "Direction assumed, not verified (Q-39)" })} /></ul>);
+    expect(screen.getByText("Direction assumed, not verified (Q-39)")).toBeTruthy();
   });
 });
 

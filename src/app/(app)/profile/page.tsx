@@ -1,15 +1,9 @@
 import type { Metadata } from "next";
-import { Placeholder } from "@/components/shell/Placeholder";
-import { LogOutButton } from "@/components/shell/LogOutButton";
+import { Profile } from "@/features/profile/ui/Profile";
 
-// PLACEHOLDER until T-14 builds S17 Profile and settings. Log out lives here meanwhile, so the demo
-// always has a way to sign out.
+// S17 Profile and settings (T-14). Log out lives on this page.
 export const metadata: Metadata = { title: "Profile · KU Connect" };
 
 export default function ProfilePage() {
-  return (
-    <Placeholder title="Profile and settings" icon="user" task="T-14">
-      <LogOutButton />
-    </Placeholder>
-  );
+  return <Profile />;
 }
