@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { SessionProvider, type SessionState } from "@/features/shell/session";
 import { AppShell } from "./AppShell";
@@ -39,6 +39,29 @@ describe("AppShell (T-04 navigation)", () => {
     expect(tabs.map((t) => t.textContent)).toEqual(["Home", "My batch", "Walls", "Trip", "More"]);
     expect(within(tabBar()).getByRole("link", { name: "Walls" }).getAttribute("aria-current")).toBe("page");
     expect(within(tabBar()).getByRole("link", { name: "Home" }).getAttribute("aria-current")).toBeNull();
+  });
+
+  test("sidebar collapses to icons and back; the choice is remembered; links keep their names (D-217)", async () => {
+    stubCount(0);
+    pathname = "/home";
+    window.localStorage.removeItem("kc-sidebar-collapsed");
+    const { container, unmount } = renderShell(student);
+    const app = container.querySelector(".kc-app") as HTMLElement;
+    const toggle = screen.getByRole("button", { name: "Collapse sidebar" });
+    expect(toggle.getAttribute("aria-expanded")).toBe("true");
+    fireEvent.click(toggle);
+    expect(app.classList.contains("is-collapsed")).toBe(true);
+    expect(screen.getByRole("button", { name: "Expand sidebar" }).getAttribute("aria-expanded")).toBe("false");
+    expect(window.localStorage.getItem("kc-sidebar-collapsed")).toBe("1");
+    const side = container.querySelector(".kc-app-side") as HTMLElement;
+    expect(within(side).getByRole("link", { name: "My batch" })).toBeTruthy(); // label hidden visually, still named
+    unmount();
+
+    // A new page load starts collapsed.
+    const again = renderShell(student);
+    await waitFor(() => expect((again.container.querySelector(".kc-app") as HTMLElement).classList.contains("is-collapsed")).toBe(true));
+    fireEvent.click(screen.getByRole("button", { name: "Expand sidebar" }));
+    expect(window.localStorage.getItem("kc-sidebar-collapsed")).toBe("0");
   });
 
   test("coming-soon and More pages highlight More", () => {

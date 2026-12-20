@@ -144,7 +144,7 @@ describe("trip engine: KU to home", () => {
     expect(a.totalMinutes).toBe(46);
   });
 
-  test("buses against their stored direction are allowed and flagged (Q-37)", () => {
+  test("buses against their stored direction are allowed and flagged (Q-39)", () => {
     const b = plan({ direction: "to_home" }).options.find((o) => o.changes === 1)!;
     expect(vehicles(b.legs)).toEqual(["B2", "B1"]);
     for (const l of b.legs.filter((x) => x.mode === "bus")) expect(l.note).toBe(REVERSE_BUS_NOTE);
@@ -253,7 +253,7 @@ describe("trip engine: helpers", () => {
   });
 });
 
-// ---------- review fixes (T-11, D-218 update) ----------
+// ---------- review fixes (T-11, D-232 update) ----------
 
 describe("trip engine: merging only identical rides (#5)", () => {
   test("a bus ridden against its stored direction is not merged with one ridden the stored way", () => {

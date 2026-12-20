@@ -15,6 +15,12 @@ export type ErrorCode =
   | "VOUCHER_TYPE"
   | "VOUCHER_SIZE"
   | "RULE"
+  // Walls (T-05, API_CONTRACTS §2): 422 business rules and 409 duplicate report.
+  | "HAS_ACCEPTED_ANSWER"
+  | "MAX_DEPTH"
+  | "OWN_CONTENT"
+  | "NOT_A_QUESTION"
+  | "ALREADY_REPORTED"
   | "SERVER_ERROR"
   // Messaging (T-08, API_CONTRACTS §4): the rule that refused, so the UI can pick the right state.
   | "DAILY_LIMIT"
@@ -25,7 +31,9 @@ export type ErrorCode =
   | "BLOCKED"
   | "CLOSED"
   // Trip planner (T-11, API_CONTRACTS §5): an areaId that is not a seeded area; the UI asks for a pin.
-  | "AREA_NOT_RECOGNIZED";
+  | "AREA_NOT_RECOGNIZED"
+  // Profile (T-14, BR-002): the one program change is used up.
+  | "PROGRAM_LOCKED";
 
 export class ApiError extends Error {
   constructor(

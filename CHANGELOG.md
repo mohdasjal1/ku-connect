@@ -4,16 +4,50 @@ All notable changes to this project and its documentation. Newest first. Format:
 
 ## 2026-12-20 — T-11 Trip planner engine API (in progress, local)
 
-- Engine (`src/features/trip/engine.ts`): Dijkstra over stops and rides with a 5 min change penalty, up to 3 options ranked by total time then fewer changes, same-ride options merged, fares, stale flag, pickup window per direction, not covered + gate walk, "Walking directions coming soon" (D-218, Proposed).
+- Engine (`src/features/trip/engine.ts`): Dijkstra over stops and rides with a 5 min change penalty, up to 3 options ranked by total time then fewer changes, same-ride options merged, fares, stale flag, pickup window per direction, not covered + gate walk, "Walking directions coming soon" (D-232, Proposed).
 - API: `GET /api/trip/areas`, `GET /api/trip/destinations`, `POST /api/trip/plan` (visitors allowed), `GET/PUT/DELETE /api/trip/saved` (owner only, BR-018). Graph cached per server instance.
-- Review fixes: 3 options kept after merging same rides; long walk to the first stop gets a notice (none within 3 km = not covered); point-only fares have null rupee numbers; options merge only when every leg detail matches, more than two merged routes shown as "first two +N more" (D-218).
+- Review fixes: 3 options kept after merging same rides; long walk to the first stop gets a notice (none within 3 km = not covered); point-only fares have null rupee numbers; options merge only when every leg detail matches, more than two merged routes shown as "first two +N more" (D-232).
 - Tests: 31 engine tests on a fixture graph, 8 on the T-10 seed data (under 500 ms per plan), schema, graph cache and service tests (61 trip unit tests). API tests for AC18–AC21: 11 passed (2026-12-19, before the review fixes).
+
+## 2026-12-20 — T-14 Profile and settings
+
+- API on `feat/T-14-profile` (not merged): `PATCH /api/me` (name), `POST /api/me/program-change` (once, `422 PROGRAM_LOCKED` after; race-safe), `DELETE /api/me` (soft delete, content stays as "Removed user", private data removed, Auth user deleted), `GET`/`DELETE /api/trip/saved`. `GET /api/me` adds department name, program and intake year (D-222).
+- S17 `/profile` replaces the placeholder: header with points, Account (name edit, email, password reset link), Your program (picker, confirm, locked state), Saved home (remove, empty state, Edit → trip planner), Blocked people (Unblock), Log out, Delete account (type DELETE). Loading, empty and error states per section.
+- Shared `Dialog` is now centred (the CSS reset had moved it to the top-left corner).
+- Fixed `Chat.test.tsx`, which compared a fixed 19 Dec date with "Today" and failed from 20 Dec.
+- Q-38 logged (S17 delete copy vs spec); Q-14 default applied.
+- Tests: 27 unit/component tests, `tests/api/profile.test.ts` (12 live), `tests/e2e/profile.spec.ts` (phone + desktop, axe).
+
+## 2026-12-19 — T-06 Walls UI
+
+- Screens on `feat/T-06-walls-ui` (not merged): S06 batch wall, S10 General and department walls (search with highlight, sort, Show more, no-results, loading, error, empty "Day zero"), S08 post detail (two-level replies, Top/Newest, accept / change accepted, vote, reply, edit, delete with confirm, report with toast, removed and no-access states), S09 new and edit post (radio cards, counters, inline errors, tags, question toggle, Posting…). Replaces the T-04/T-07 placeholders.
+- Optimistic votes with rollback; admin read-only; another department's wall shows "You don't have access" (AC4). Decisions in D-221; Q-06e applied.
+- Tests: 62 unit/component tests; `tests/e2e/walls.spec.ts` J3 with two live students (AC4–AC9, axe).
+
+## 2026-12-19 — T-05 Walls API
+
+- Walls API on `feat/T-05-walls-api` (not merged): `GET /api/walls/{scope}/{scopeId?}/posts` (newest/top, title or tag search with literal wildcards, tag filter, cursor paging, wall header with member count), `POST /api/posts`, `GET/PATCH/DELETE /api/posts/{id}`, `POST /api/posts/{id}/replies` (two levels), `PATCH/DELETE /api/replies/{id}`, `PUT /api/votes` (toggle), `PUT /api/posts/{id}/accepted-reply`, `POST /api/reports` (once ever). Contracts confirmed in API_CONTRACTS, with the additions listed there.
+- Points kept in `User.points`, changed in the same transaction as each vote, accept and delete; deleting content takes back what it earned (D-218). Every points write locks the post row, so concurrent taps and deletes cannot drift points.
+- Admin read-only on all walls (D-219, Q-37); no accepting or reporting your own content (D-220); Q-12 and Q-13 defaults applied.
+- Code in `src/features/walls/` (pure rules, schemas, cursor and serializers unit-tested) and thin route handlers; new error codes in `src/server/errors.ts`.
+- Tests: 53 new unit tests; `tests/api/walls.test.ts` live HTTP tests (39, including race tests found by the branch review) with throwaway students removed afterwards.
+## 2026-12-19 — Layout: full-width pages, collapsible sidebar (D-217)
+
+- Signed-in pages fill the content area; the desktop sidebar collapses to icons with an arrow button (remembered per browser).
+- Fixes: signup upload icon centred; admin table stays visible beside the user detail on desktop; emails wrap at the @.
+
+## 2026-12-19 — T-15 Admin: users, voucher view, ban/unban
+
+- `GET /api/admin/users`, `GET /api/admin/users/{id}` (60 s signed voucher URL), `POST …/ban` and `…/unban` (ModerationAction recorded). Admin only: students get 403, no session 401 (AC24).
+- S20 screen: search by name or email, status filter (active, banned, reported), table on desktop with the detail panel beside it, list then detail on phone, voucher image or PDF link, ban confirm, banned state with Unban, toast, loading, empty and error states (D-216).
+- A user banned while signed in is signed out on their next page and sees the S02 suspended message (AC22).
+- Tests: 7 live API tests, 11 component and format tests, a login test, and the J6 ban e2e (two browsers, axe).
 
 ## 2026-12-19 — T-10 Trip planner data (in review, not field-verified)
 
-- Trip seed data for Gulshan-e-Iqbal, Gulistan-e-Jauhar and Nazimabad: 9 KU point routes, the NIPA shuttle and 10 DAR Lab buses (`prisma/seed/trip/*.json`, generator `generate_seed.py`). Loader `prisma/seed/trip.ts`, run from `prisma/seed.ts`; it invents no values and lists what it skips (D-216).
-- Stop coordinates from OpenStreetMap for 9 stops (ODbL); Silver Jubilee Gate moved to a provisional reference because the old point was off campus. Ride minutes recalculated, still estimates. Silver Jubilee Gate to UBIT walk is an 18 min spec estimate (D-217).
-- `NOTICE` with DAR Lab (CC BY 4.0) and OpenStreetMap (ODbL) credits. Docs `TRIP_DATA_SOURCES.md`, `TRIP_CAMPUS_SURVEY.md`. New Q-37 (bus direction).
+- Trip seed data for Gulshan-e-Iqbal, Gulistan-e-Jauhar and Nazimabad: 9 KU point routes, the NIPA shuttle and 10 DAR Lab buses (`prisma/seed/trip/*.json`, generator `generate_seed.py`). Loader `prisma/seed/trip.ts`, run from `prisma/seed.ts`; it invents no values and lists what it skips (D-230).
+- Stop coordinates from OpenStreetMap for 9 stops (ODbL); Silver Jubilee Gate moved to a provisional reference because the old point was off campus. Ride minutes recalculated, still estimates. Silver Jubilee Gate to UBIT walk is an 18 min spec estimate (D-231).
+- `NOTICE` with DAR Lab (CC BY 4.0) and OpenStreetMap (ODbL) credits. Docs `TRIP_DATA_SOURCES.md`, `TRIP_CAMPUS_SURVEY.md`. New Q-39 (bus direction).
 - Tests: 13 trip data checks in `tests/unit/trip-seed-data.test.ts` (281 unit tests in all). Trip-only seed: 27 stops, 20 routes, 73 route stops, 1 walk, 3 areas.
 - Pending: 25 stop coordinates, timed campus walks, official KU point fares and times, bus fares, bus directions.
 
