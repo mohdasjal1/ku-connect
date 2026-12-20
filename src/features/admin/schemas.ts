@@ -23,3 +23,13 @@ export const adminUsersQuerySchema = z.object({
 });
 
 export type AdminUsersQuery = z.infer<typeof adminUsersQuerySchema>;
+
+// T-16 reports queue (API_CONTRACTS §7, D-225).
+export const REPORT_TABS = ["open", "resolved"] as const;
+export const adminReportsQuerySchema = z.object({
+  status: z.enum(REPORT_TABS, { message: "Unknown status." }).default("open"),
+});
+export type AdminReportsQuery = z.infer<typeof adminReportsQuerySchema>;
+
+export const REPORT_TARGET_TYPES = ["post", "reply"] as const;
+export type ReportTargetType = (typeof REPORT_TARGET_TYPES)[number];

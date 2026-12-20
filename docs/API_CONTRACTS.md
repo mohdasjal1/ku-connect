@@ -176,8 +176,8 @@ T-10 note (2026-12-19): seed data for these endpoints now exists (`prisma/seed/t
 | `GET /api/admin/users` | Admin | Search users | `?q=&status=active|banned|reported&cursor` | `{ items: [{ id, name, email, department, batch, createdAt, status, reportCount }], total }` | FR-035 |
 | `GET /api/admin/users/{id}` | Admin | Detail + voucher signed URL (expires in 60 s) | — | `{ …, voucherUrl }` | FR-035, FR-004 |
 | `POST /api/admin/users/{id}/ban` / `…/unban` | Admin | Ban / unban (records ModerationAction) | — | `{ status }` | FR-035, AC22 |
-| `GET /api/admin/reports?status=open|resolved` | Admin | Queue grouped by target with count | — | `{ items: [{ targetType, targetId, wall, excerpt, author, count, createdAt }] }` | FR-036 |
-| `POST /api/admin/reports/{targetType}/{targetId}/remove` | Admin | Remove content (soft delete; disappears for everyone) | — | `204` | AC23 |
-| `POST /api/admin/reports/{targetType}/{targetId}/dismiss` | Admin | Dismiss | — | `204` | FR-036 |
+| `GET /api/admin/reports?status=open|resolved` | Admin | Queue grouped by target with count. **Confirmed T-16 (D-225)**, default `open`, bad status 400 | — | `{ items: [{ targetType, targetId, postId, wall: { scope, id, name }, excerpt, author: { id, name, department, batch, status }, count, createdAt, lastReportedAt, status: open|removed|dismissed }], openCount }` | FR-036 |
+| `POST /api/admin/reports/{targetType}/{targetId}/remove` | Admin | Remove content (soft delete; disappears for everyone). **Confirmed T-16**: idempotent; unknown type or id 404; points taken back, reports → REMOVED (D-225) | — | `204` | AC23 |
+| `POST /api/admin/reports/{targetType}/{targetId}/dismiss` | Admin | Dismiss. **Confirmed T-16**: open reports → DISMISSED; idempotent; unknown 404 | — | `204` | FR-036 |
 
 Admin routes return `403 NO_ACCESS` for non-admins (AC24).

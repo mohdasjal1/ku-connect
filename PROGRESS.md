@@ -48,7 +48,7 @@ Parallel-safe editing: each developer edits **only their own task rows** and add
 | T-13 | Home dashboard | IN REVIEW | Claude (for Asjal) | `feat/T-13-home` (local, not pushed) | 2026-12-19 local: lint ✓, typecheck ✓, unit/component 291 ✓ incl. 17 new (7 AppShell tests fail the same way on `main`: `localStorage` undefined in jsdom), build ✓; desktop and 360 px phone checked in every state (D-233); redesigned at the owner's request (D-223), polished with a mini route map and balanced columns (D-224), 22 Home tests. Walls posts and saved trip are MOCK until T-05/T-11 |
 | T-14 | Profile and settings | IN REVIEW | Claude for the lead dev | `feat/T-14-profile` | 2026-12-20 local: lint ✓, typecheck ✓, unit/component 432/432 ✓ (27 new), build ✓, `test:api` 105/105 ✓ (profile 12: name, program once then `422 PROGRAM_LOCKED`, parallel race, mismatch, saved home owner-only, delete → login 401, Removed user), e2e 40/40 ✓ against the production build (profile phone + desktop: rename, change once, locked after reload, unblock, axe on S17 + both dialogs); no t14 users left. BR-002, BR-023 enforced server-side |
 | T-15 | Admin: users, voucher view, ban/unban | IN REVIEW | Lead dev | `feat/T-15-admin-users` | 2026-12-19 local: lint ✓, typecheck ✓, unit/component 280 ✓, build ✓, `test:api` admin 7 ✓ + messaging 17 ✓, e2e J6 ban 2/2 ✓ (AC22, AC24, axe); full e2e 34/36, messaging flaky under API latency (D-216) |
-| T-16 | Admin: reports queue | NOT STARTED | — | — | — |
+| T-16 | Admin: reports queue | IN REVIEW | Claude for the lead dev | `feat/T-16-admin-reports` | 2026-12-20 local (production build): lint ✓, typecheck ✓, unit/component 410/418 (13 new ✓; the 8 failures are on `main` too: AppShell `localStorage`, Chat "Today" date), build ✓, `test:api` 100/100 ✓ (7 new: AC23, AC24, points, idempotence, dismiss, re-report), e2e 40/40 ✓ incl. `admin-reports.spec.ts` J6 remove 2/2 (phone + desktop, AC23, AC24, axe on S21); visual pass at 390/1280 against S21 references |
 | T-17 | First things first (if time allows) | NOT STARTED | — | — | — |
 | T-18 | Privacy and security verification | NOT STARTED | — | — | — |
 | T-19 | Responsive, accessibility and visual QA | NOT STARTED | — | — | — |
@@ -257,3 +257,14 @@ One sub-entry per developer (`### T-XX (name)`). Each developer overwrites only 
 **Differs from the references:** route drawn red not green (owner, D-226); real OSM map instead of the sketch; "Shown on the map" on the selected card; visitor box adds "Already have an account? Log in"; department select uses the native select; the not-covered title says "this area" for a dropped pin.
 **Unfinished:** Owner review, then commit, push and a stacked PR (owner's OK). After T-10/T-11 merge: retarget to main, then use main's shared SegmentedSwitch and drop the copied `kc-seg` CSS.
 **Open questions raised:** None new. The T-10 and T-11 decisions were renumbered when they merged: seed D-230 and D-231, engine D-232, bus direction Q-39.
+
+### T-16 (Claude, for the lead dev)
+
+**Session (2026-12-20):** Branch `feat/T-16-admin-reports` from `main` `0807724`. Design `docs/superpowers/specs/2026-12-20-t16-admin-reports-design.md`, plan `docs/superpowers/plans/2026-12-20-t16-admin-reports.md` (the user asked the agent to decide open questions itself; calls in D-225). Built test-first:
+- API: `GET /api/admin/reports?status=open|resolved`, `POST /api/admin/reports/{post|reply}/{id}/remove` and `…/dismiss` (`src/features/admin/reports.ts`, pure rules in `report-rules.ts`). Remove = soft delete for everyone, points taken back like a delete (D-218), removed accepted reply cleared, reports closed as REMOVED, ModerationAction recorded; both actions idempotent.
+- Screen: `/admin/reports` (S21, `AdminReports.tsx`), CSS block "Admin reports (T-16)". S20 opens `/admin/users?user={id}` (View author).
+- Also fixed the T-15 row to DONE (PR #6 merged).
+**Verification:** see the T-16 row in section 3.
+**Errors and attempts:** (1) First S21 layout put the heading beside the list: `kc-admin-reports` already existed in S20 CSS → renamed to `kc-reports-page`. (2) No Playwright browsers installed on this PC; e2e ran with the installed Chrome through an uncommitted local config (`channel: "chrome"`).
+**Next step:** lead dev reviews and merges the PR; then a `docs/T-16-done` PR.
+**Open questions raised:** none new. Q-01 applied (no reasons).

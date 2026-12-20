@@ -2,6 +2,12 @@
 
 All notable changes to this project and its documentation. Newest first. Format: date, area, change, reference (task / decision / PR).
 
+## 2026-12-20 — T-16 Admin reports queue
+
+- On `feat/T-16-admin-reports` (not merged): admin reports API (queue grouped per item, remove, dismiss) and the S21 screen (Open/Resolved tabs, cards, toasts, loading, empty, error). S20 opens a user from `/admin/users?user={id}`. Decisions in D-225; contracts in API_CONTRACTS §7 confirmed.
+- PROGRESS: T-15 marked DONE (PR #6 merged 2026-12-19).
+- Tests: 13 new unit/component tests, `tests/api/admin-reports.test.ts` (7 live), `tests/e2e/admin-reports.spec.ts` (J6 remove part, axe).
+
 ## 2026-12-20 — T-13 Home on real data
 
 - Batch and department posts now read the walls API (T-05) and "My trip to KU" reads `GET /api/trip/saved` then `POST /api/trip/plan` (T-11), best option only. `src/mocks/home.ts` and the `?mock=` switch are removed (INTEGRATION_GUIDE). A saved home the planner cannot route shows the card error with Retry.
