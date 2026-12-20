@@ -42,13 +42,13 @@ Parallel-safe editing: each developer edits **only their own task rows** and add
 | T-07 | People: batchmates and Discover | DONE | Lead dev | `feat/T-08-messaging-api` (with T-08, T-04, T-09) | 2026-12-19 local: lint ✓, typecheck ✓, unit/component 268 ✓, build ✓, `test:api` 47 ✓ (9 people: AC14 both ways, AC16 fields), e2e 34 ✓ (request sent from Discover, axe on S07/S13) (D-215) |
 | T-08 | Messaging API | DONE | Lead dev | `feat/T-08-messaging-api` | 2026-12-19 local: lint ✓, typecheck ✓, unit 222 ✓ (34 messaging rules), build ✓, `test:api` 38 ✓ (17 messaging: AC10, AC11, AC13, AC14, AC15, BR-005, BR-007, Realtime < 3 s), `test:db` 17 ✓, e2e 18 ✓; no test users left |
 | T-09 | Messaging UI and Realtime chat | DONE | Lead dev | `feat/T-08-messaging-api` (with T-08, T-09) | 2026-12-19 local: lint ✓, typecheck ✓, unit/component 257 ✓, build ✓, e2e 32 ✓ (phone + desktop, axe on landing/404/More/chat), `test:api` 38 ✓, `test:db` 17 ✓; two-browser e2e AC10–AC14, AC12 5–920 ms after the message is stored (D-214) |
-| T-10 | Trip planner data research and seed | IN REVIEW (ready for review, **not field-verified**) | Trip owner | `feat/T-10-trip-data` (`a27f525`, `ddab562`, docs commit) | 2026-12-19 local: lint ✓, typecheck ✓, unit 281 ✓ (13 trip data checks), build ✓. Trip-only seed ~17:50 UTC (`seedTrip` only; full `db:seed` not run): 27 stops, 20 routes, 73 route stops, 1 walk, 3 areas. All ride and walk minutes are estimates; field items pending (D-230, D-231, Q-39). No DB/API tests run |
-| T-11 | Trip planner engine API | IN PROGRESS (API tests not run) | Trip owner | `feat/T-11-trip-engine` (local, from `feat/T-10-trip-data`) | 2026-12-20 local: lint ✓, typecheck ✓, build ✓ (4 trip routes). `npm test` 341 of 342: 61 trip tests pass (31 engine on a fixture graph, 8 on the T-10 seed data incl. <500 ms per plan, 11 schemas, 3 graph cache, 8 service; plus review fixes 2026-12-20); 1 unrelated failure in `Chat.test.tsx` (hard-coded date, see §8). `tests/api/trip.test.ts` 11 passed (owner approved). D-232 Proposed |
-| T-12 | Trip planner UI, map and saved home | IN PROGRESS | — | `feat/T-12-trip-ui` (local, from T-11) | — |
-| T-13 | Home dashboard | IN REVIEW | Claude (for Asjal) | `feat/T-13-home` (local, not pushed) | 2026-12-19 local: lint ✓, typecheck ✓, unit/component 291 ✓ incl. 17 new (7 AppShell tests fail the same way on `main`: `localStorage` undefined in jsdom), build ✓; desktop and 360 px phone checked in every state (D-233); redesigned at the owner's request (D-223), polished with a mini route map and balanced columns (D-224), 22 Home tests. Walls posts and saved trip are MOCK until T-05/T-11 |
-| T-14 | Profile and settings | IN REVIEW | Claude for the lead dev | `feat/T-14-profile` | 2026-12-20 local: lint ✓, typecheck ✓, unit/component 432/432 ✓ (27 new), build ✓, `test:api` 105/105 ✓ (profile 12: name, program once then `422 PROGRAM_LOCKED`, parallel race, mismatch, saved home owner-only, delete → login 401, Removed user), e2e 40/40 ✓ against the production build (profile phone + desktop: rename, change once, locked after reload, unblock, axe on S17 + both dialogs); no t14 users left. BR-002, BR-023 enforced server-side |
-| T-15 | Admin: users, voucher view, ban/unban | IN REVIEW | Lead dev | `feat/T-15-admin-users` | 2026-12-19 local: lint ✓, typecheck ✓, unit/component 280 ✓, build ✓, `test:api` admin 7 ✓ + messaging 17 ✓, e2e J6 ban 2/2 ✓ (AC22, AC24, axe); full e2e 34/36, messaging flaky under API latency (D-216) |
-| T-16 | Admin: reports queue | IN REVIEW | Claude for the lead dev | `feat/T-16-admin-reports` | 2026-12-20 local (production build): lint ✓, typecheck ✓, unit/component 410/418 (13 new ✓; the 8 failures are on `main` too: AppShell `localStorage`, Chat "Today" date), build ✓, `test:api` 100/100 ✓ (7 new: AC23, AC24, points, idempotence, dismiss, re-report), e2e 40/40 ✓ incl. `admin-reports.spec.ts` J6 remove 2/2 (phone + desktop, AC23, AC24, axe on S21); visual pass at 390/1280 against S21 references |
+| T-10 | Trip planner data research and seed | DONE | Trip owner | PR #13, merged 2026-12-20 | 2026-12-20 merged to main (PR #13), CI green. Main re-verified: lint, typecheck, unit 598, `test:api` 123 (8 files), e2e 52/52 (phone + desktop). T-10 not field-verified: 25 stop coordinates, walk times and fares pending the campus survey (Q-39). |
+| T-11 | Trip planner engine API | DONE | Trip owner | PR #14, merged 2026-12-20 | 2026-12-20 merged to main (PR #14), CI green. Main re-verified: lint, typecheck, unit 598, `test:api` 123 (8 files), e2e 52/52 (phone + desktop). |
+| T-12 | Trip planner UI, map and saved home | DONE | — | PR #15, merged 2026-12-20 | 2026-12-20 merged to main (PR #15), CI green. Main re-verified: lint, typecheck, unit 598, `test:api` 123 (8 files), e2e 52/52 (phone + desktop). |
+| T-13 | Home dashboard | DONE | Claude (for Asjal) | PR #11, merged 2026-12-20 | 2026-12-20 merged to main (PR #11), CI green. Main re-verified: lint, typecheck, unit 598, `test:api` 123 (8 files), e2e 52/52 (phone + desktop). |
+| T-14 | Profile and settings | DONE | Claude for the lead dev | PR #12, merged 2026-12-20 | 2026-12-20 merged to main (PR #12), CI green. Main re-verified: lint, typecheck, unit 598, `test:api` 123 (8 files), e2e 52/52 (phone + desktop). |
+| T-15 | Admin: users, voucher view, ban/unban | DONE | Lead dev | PR #6, merged 2026-12-20 | 2026-12-20 merged to main (PR #6), CI green. Main re-verified: lint, typecheck, unit 598, `test:api` 123 (8 files), e2e 52/52 (phone + desktop). |
+| T-16 | Admin: reports queue | DONE | Claude for the lead dev | PR #17, merged 2026-12-20 | 2026-12-20 merged to main (PR #17), CI green. Main re-verified: lint, typecheck, unit 598, `test:api` 123 (8 files), e2e 52/52 (phone + desktop). |
 | T-17 | First things first (if time allows) | NOT STARTED | — | — | — |
 | T-18 | Privacy and security verification | NOT STARTED | — | — | — |
 | T-19 | Responsive, accessibility and visual QA | NOT STARTED | — | — | — |
@@ -56,17 +56,17 @@ Parallel-safe editing: each developer edits **only their own task rows** and add
 
 ## 4. Current task
 
-T-08 Messaging API, T-04 App shell, T-09 Messaging UI and T-07 People (all on branch `feat/T-08-messaging-api`, at the lead dev's request), lead dev: done and verified locally; awaiting review, push and PR.
+T-10 to T-16 are merged to `main` (2026-12-20). Open: T-01 (components), T-17 First things first (if time allows), T-18 privacy and security check, T-19 responsive and accessibility QA, T-20 deploy and demo readiness.
 
 ## 5. In progress
 
-T-08, T-04, T-09, T-07 in review (one branch). T-01 partly done (tokens, styling approach, shell and messaging components); the rest is open.
+Nothing in review. T-01 partly done; the rest is open.
 
 ## 6. Upcoming (next 3)
 
-1. Push and PR for `feat/T-15-admin-users` with the lead dev's go-ahead; lead dev merges after CI.
-2. T-05/T-06 Walls (replace the `/batch` wall and `/walls` placeholders; keep `BatchHeader`).
-3. T-13 Home (replace its placeholder). T-14 Profile in review (`feat/T-14-profile`).
+1. T-18 Privacy and security verification (no email, voucher or home location in any other-student response).
+2. T-19 Responsive, accessibility and visual QA at 390 and 1280 px.
+3. T-20 Deploy: Vercel by the repo owner, functions in Mumbai (`bom1`), Supabase redirect URLs, demo run sheet.
 
 ## 7. Blockers
 
