@@ -172,7 +172,11 @@ describe("Home (data)", () => {
         ? { status: 200, body: { items: [person("me", "Hira Khan", "self"), person("u1", "Ayesha Siddiqui", "none")], total: 2, nextCursor: null, batch: INFO } }
         : url.startsWith("/api/conversations?tab=requests")
           ? requests
-          : url.includes("unread-count")
+          : url.startsWith("/api/walls/")
+            ? { status: 200, body: { items: [] } }
+            : url === "/api/trip/saved"
+              ? { status: 200, body: { home: null, departmentId: null } }
+              : url.includes("unread-count")
             ? { status: 200, body: { pendingRequests: 1 } }
             : { status: 404 };
       return new Response(r.body === undefined ? null : JSON.stringify(r.body), { status: r.status });

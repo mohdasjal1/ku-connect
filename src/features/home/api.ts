@@ -1,17 +1,11 @@
 import type { InboxResponse } from "@/features/messaging/types";
 import type { BatchMembersResponse } from "@/features/people/types";
 import { api, type ApiResult } from "@/lib/api-client";
-import { MOCK_BATCH_POSTS, MOCK_DEPARTMENT_POSTS, MOCK_SAVED_TRIP, mockScenario } from "@/mocks/home";
+import type { PlanResult } from "@/features/trip/types";
 import type { HomeBatch, HomePost, HomeRequests, HomeTrip } from "./types";
 
-// Home (S05) data, one function per card (INTEGRATION_GUIDE §3: mock at this one boundary; the
-// components never know). Batch and requests are real APIs. Walls (T-05) and the trip engine (T-11)
-// are not built yet, so their cards use labelled MOCK data until those flags flip.
-
-/** MOCK switch: set true when T-05 (walls API) is DONE, then delete MOCK_BATCH_POSTS / MOCK_DEPARTMENT_POSTS. */
-const WALLS_API_READY = false;
-/** MOCK switch: set true when T-11 (trip API) is DONE, then delete MOCK_SAVED_TRIP. */
-const TRIP_API_READY = false;
+// Home (S05) data, one function per card (INTEGRATION_GUIDE §3). Every card reads a real API:
+// batch members, message requests, the walls (T-05) and the saved trip with the trip engine (T-11).
 
 /** Throws on failure so the card shows its error notice with Retry. */
 async function must<T>(p: Promise<ApiResult<T>>): Promise<T> {
@@ -39,27 +33,34 @@ export async function loadRequests(): Promise<HomeRequests> {
 // PostSummary fields this page reads (API_CONTRACTS §2).
 type PostSummaryLite = { id: string; title: string; answered: boolean; replyCount: number; createdAt: string; author: { name: string } };
 
-async function wallPosts(scope: "batch" | "department", scopeId: string, mock: HomePost[]): Promise<HomePost[]> {
-  if (!WALLS_API_READY) return mocked(mock, []);
+async function wallPosts(scope: "batch" | "department", scopeId: string): Promise<HomePost[]> {
   const data = await must(api<{ items: PostSummaryLite[] }>(`/api/walls/${scope}/${scopeId}/posts?sort=newest&limit=3`));
   return data.items.map((p) => ({ id: p.id, title: p.title, authorName: p.author.name, replyCount: p.replyCount, answered: p.answered, createdAt: p.createdAt }));
 }
 
-export const loadBatchPosts = (batchId: string) => wallPosts("batch", batchId, MOCK_BATCH_POSTS);
-export const loadDepartmentPosts = (departmentId: string) => wallPosts("department", departmentId, MOCK_DEPARTMENT_POSTS);
+export const loadBatchPosts = (batchId: string) => wallPosts("batch", batchId);
+export const loadDepartmentPosts = (departmentId: string) => wallPosts("department", departmentId);
 
-/** The saved trip summary, or null when the student has not saved a home (BR-018: owner only). */
-export async function loadSavedTrip(): Promise<HomeTrip | null> {
-  if (!TRIP_API_READY) return mocked(MOCK_SAVED_TRIP, null);
-  // T-11: GET /api/trip/saved, then POST /api/trip/plan with { from: home, departmentId, direction: "to_ku" }
-  // and map options[0] (totalMinutes, fare.maxRs, legs) into HomeTrip.
-  throw new Error("NOT_IMPLEMENTED");
-}
-
-/** MOCK: answers like the API would, including the empty, error and slow states (dev `?mock=`). */
-async function mocked<T>(data: T, empty: T): Promise<T> {
-  const scenario = mockScenario();
-  await new Promise((r) => setTimeout(r, scenario === "slow" ? 3000 : 150));
-  if (scenario === "error") throw new Error("MOCK_ERROR");
-  return scenario === "empty" ? empty : data;
+/**
+ * The saved trip summary, or null when the student has not saved a home (BR-018: owner only).
+ * GET /api/trip/saved, then the best option of POST /api/trip/plan towards KU. The department is the one
+ * saved with the home, else the student's own.
+ */
+export async function loadSavedTrip(own: { id: string; shortName: string } | null): Promise<HomeTrip | null> {
+  const saved = await must(api<{ home: { lat: number; lng: number; label: string | null } | null; departmentId: string | null }>("/api/trip/saved"));
+  if (!saved.home) return null;
+  const departmentId = saved.departmentId ?? own?.id ?? null;
+  if (!departmentId) throw new Error("NO_DEPARTMENT");
+  const plan = await must(
+    api<PlanResult>("/api/trip/plan", { method: "POST", json: { from: { lat: saved.home.lat, lng: saved.home.lng }, departmentId, direction: "to_ku" } }),
+  );
+  const best = plan.options[0];
+  if (!plan.covered || !best) throw new Error("NO_ROUTE");
+  return {
+    fromLabel: saved.home.label?.trim() || "Home",
+    toLabel: own && own.id === departmentId ? own.shortName : "KU",
+    totalMinutes: best.totalMinutes,
+    fareRs: best.fare.maxRs,
+    legs: best.legs.map((l) => ({ mode: l.mode, label: l.mode === "walk" ? "Walk" : (l.routeNumber ?? l.to), minutes: l.minutes })),
+  };
 }

@@ -42,9 +42,9 @@ export function Home({ now }: { now?: Date } = {}) {
 
   const [batch, retryBatch] = useSection("batch", loadBatch);
   const [requests, retryRequests] = useSection("requests", loadRequests);
-  const [trip, retryTrip] = useSection("trip", loadSavedTrip);
   const batchId = batch.status === "ready" ? (batch.data?.info.id ?? null) : null;
   const deptId = me?.department?.id ?? null;
+  const [trip, retryTrip] = useSection(me ? "trip" : null, () => loadSavedTrip(me?.department ?? null));
   const [batchPosts, retryBatchPosts] = useSection(batchId, () => loadBatchPosts(batchId!));
   const [deptPosts, retryDeptPosts] = useSection(deptId, () => loadDepartmentPosts(deptId!));
 
