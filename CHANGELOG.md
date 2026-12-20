@@ -2,6 +2,24 @@
 
 All notable changes to this project and its documentation. Newest first. Format: date, area, change, reference (task / decision / PR).
 
+## 2026-12-20 — T-13 Home on real data
+
+- Batch and department posts now read the walls API (T-05) and "My trip to KU" reads `GET /api/trip/saved` then `POST /api/trip/plan` (T-11), best option only. `src/mocks/home.ts` and the `?mock=` switch are removed (INTEGRATION_GUIDE). A saved home the planner cannot route shows the card error with Retry.
+
+## 2026-12-20 — T-13 Home polish (D-224)
+
+- Mini route map on the trip card; two balanced columns; dev badge hidden; phone tab bar respects the safe area. Tests: 22.
+
+## 2026-12-19 — T-13 Home redesign (D-223)
+
+- Home gets a hero with the date, greeting, live numbers and quick actions; a bento grid with the batch feed, trip, batchmates (real data), department wall and First things first; richer post rows. Tests: 20.
+
+## 2026-12-19 — T-13 Home dashboard
+
+- S05 Home replaces the placeholder: greeting, countdown (Q-05), message requests banner, My batch posts, My trip to KU, department wall, First things first; default, new account, loading and error states, each card on its own (D-233).
+- Batch and department posts and the saved trip are labelled MOCK until T-05 and T-11.
+- Tests: 17 (format helpers, every state, real API wiring, Retry).
+
 ## 2026-12-20 — T-12 Trip planner screen (in progress, local)
 
 - S14 `/trip` for visitors (public header) and students: direction switch, area search with suggestions, drop a pin, department, up to 3 option cards with every leg, source line and "may have changed", fare notes, map (D-226).
