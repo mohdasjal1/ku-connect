@@ -37,13 +37,15 @@ test("/reset-password?error=expired shows the expired notice and no form", async
   await expect(page.getByLabel("New password", { exact: true })).toHaveCount(0);
 });
 
-test("login form keyboard path: Tab reaches email, password, then Log in", async ({ page }) => {
+test("login form keyboard path: Tab reaches email, password, the show-password eye, then Log in", async ({ page }) => {
   await page.goto("/login");
   await page.getByLabel("Email").focus();
   await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: "Forgot password?" })).toBeFocused();
   await page.keyboard.press("Tab");
-  await expect(page.getByLabel("Password")).toBeFocused();
+  await expect(page.getByLabel("Password", { exact: true })).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("button", { name: "Show password" })).toBeFocused();
   await page.keyboard.press("Tab");
   await expect(page.getByRole("button", { name: "Log in" })).toBeFocused();
 });
@@ -71,7 +73,7 @@ test.describe("live (real Supabase project)", () => {
       await page.goto("/signup");
       await page.getByLabel("Full name").fill("Ayesha Siddiqui");
       await page.getByLabel("Email").fill(email);
-      await page.getByLabel("Password").fill("e2e-password-123");
+      await page.getByLabel("Password", { exact: true }).fill("e2e-password-123");
       await page.getByRole("button", { name: "Continue" }).click();
 
       await page.getByLabel("Faculty").selectOption({ label: "Faculty of Science" });

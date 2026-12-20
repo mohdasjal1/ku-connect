@@ -47,7 +47,7 @@ Approach (D-210): tokens as CSS variables in `src/styles/tokens.css` (checked ag
 | React component | File | Wraps | Added in | Notes |
 |---|---|---|---|---|
 | `Button`, `ButtonLink` | `src/components/ui/Button.tsx` | `kc-btn*` | T-03 | `loading` + `loadingLabel` give the L state (disabled, `aria-busy`, spinner) |
-| `TextField`, `SelectField` | `src/components/ui/Field.tsx` | `kc-field`, `kc-input`, `kc-help` | T-03 | `error` replaces help, sets `aria-invalid`; `labelAction` (e.g. "Forgot password?") |
+| `TextField`, `SelectField` | `src/components/ui/Field.tsx` | `kc-field`, `kc-input`, `kc-help` | T-03 | `error` replaces help, sets `aria-invalid`; `labelAction` (e.g. "Forgot password?"); `type="password"` adds the show/hide eye (T-19) |
 | `Notice` | `src/components/ui/Notice.tsx` | `kc-notice*` | T-03 | error = `role="alert"`, info/ok = `role="status"`; icon per tone |
 | `Identity`, `initials()` | `src/components/ui/Identity.tsx` | `kc-id`, `kc-initials` | T-03 | name + one sub line only (BR-003) |
 | `BatchStamp` | `src/components/ui/BatchStamp.tsx` | `kc-stamp` | T-03 | |

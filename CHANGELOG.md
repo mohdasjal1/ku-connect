@@ -2,6 +2,13 @@
 
 All notable changes to this project and its documentation. Newest first. Format: date, area, change, reference (task / decision / PR).
 
+## 2026-12-20 — T-18 security, T-19 QA, password eye, more departments
+
+- Password fields have a show/hide eye. Signup lists 25 departments in 6 faculties, UBIT included (seed re-run on the shared project).
+- `npm run test:security` (49 live checks: AC16 response scan, AC17 admin guards, secret scan of the repo and the client bundle) and `tests/e2e/qa.spec.ts` (every screen at 360, 390 and 1280 px, axe, keyboard focus).
+- Fixed: Trip and Admin Users scrolled sideways at 360 px; demo login buttons failed an axe label rule.
+- New Q-40 (short demo passwords before a public deploy). Decision D-234.
+
 ## 2026-12-20 — T-16 Admin reports queue
 
 - On `feat/T-16-admin-reports` (not merged): admin reports API (queue grouped per item, remove, dismiss) and the S21 screen (Open/Resolved tabs, cards, toasts, loading, empty, error). S20 opens a user from `/admin/users?user={id}`. Decisions in D-225; contracts in API_CONTRACTS §7 confirmed.

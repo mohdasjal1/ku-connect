@@ -13,6 +13,7 @@
 | Forms | Required fields, limits, error copy, focus on first error, disabled while submitting | component + e2e | Each form |
 | Navigation | Every tab/More item opens a page (AC25); back behaviour; redirects | e2e | T-04 + any route change |
 | Auth & permissions | Visitor/student/admin/banned on every route and endpoint (matrix below) | API + e2e | Each protected route |
+| Security and privacy | `npm run test:security` against a running app: response scan (AC16), admin guards (AC17), secret scan of the repo and `.next/static` | Vitest, live project | Before each release |
 | Responsive | 360, 390, 768, 960, 1280, 1440 px; no horizontal scroll | Playwright viewports | Each screen |
 | Accessibility | axe (no serious/critical), keyboard-only path, focus visible, labels, contrast | Playwright + manual | Each screen |
 | States | Loading, empty, error, success for every list | component + e2e with mocked failures | Each list |

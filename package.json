@@ -16,6 +16,7 @@
     "test:e2e": "playwright test",
     "test:db": "vitest run --config vitest.db.config.mts",
     "test:api": "vitest run --config vitest.api.config.mts",
+    "test:security": "vitest run --config vitest.security.config.mts",
     "postinstall": "prisma generate",
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate deploy",
