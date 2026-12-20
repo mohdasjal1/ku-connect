@@ -123,7 +123,7 @@ describe("DemoAccounts (S02 evaluator panel)", () => {
     expect(await screen.findByRole("button", { name: /Sign in as Hira Khan/ })).toBeTruthy();
     expect(screen.getByText("UBIT · BSCS 2027 · fresher")).toBeTruthy();
     expect(screen.getByText("Manages users, reports and the fresher guide")).toBeTruthy();
-    expect(screen.getByText("For evaluators")).toBeTruthy();
+    expect(screen.queryByText("For evaluators")).toBeNull();
   });
 
   test("hidden completely when demo login is off (404)", async () => {

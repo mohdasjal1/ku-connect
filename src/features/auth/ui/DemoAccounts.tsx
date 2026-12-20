@@ -8,7 +8,7 @@ import { api } from "@/lib/api-client";
 import { homePathFor } from "../login-rules";
 import { hardNavigate, type Navigate } from "./navigate";
 
-// S02 "For evaluators · Demo accounts" panel (FR-006, AC3, Q-08). Hidden entirely when the server says
+// S02 "Demo accounts" panel (no "For evaluators" tag, lead dev's request) (FR-006, AC3, Q-08). Hidden entirely when the server says
 // demo login is off (404) or offers no accounts. States: loading (skeleton), error (+ retry), list.
 
 type DemoItem = { id: string; name: string; department: string | null; batch: string | null; tag: "fresher" | "senior" | "admin" };
@@ -49,8 +49,7 @@ export function DemoAccounts({ navigate = hardNavigate }: { navigate?: Navigate 
 
   return (
     <section aria-labelledby="demo-title" style={{ flex: "1 1 420px", minWidth: 0 }}>
-      <span className="kc-tag-stamp">For evaluators</span>
-      <h2 id="demo-title" className="kc-h2" style={{ margin: "var(--space-3) 0 var(--space-1)" }}>
+      <h2 id="demo-title" className="kc-h2" style={{ margin: "0 0 var(--space-1)" }}>
         Demo accounts
       </h2>
       <p className="kc-lede" style={{ marginBottom: "var(--space-4)" }}>
