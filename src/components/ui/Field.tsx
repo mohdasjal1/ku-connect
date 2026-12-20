@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes } from "react";
+import { useId, useState, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes } from "react";
 import { Icon } from "./Icon";
 
 // Field (design-system component, kc-field). Label above the input (never placeholder-only); help text
@@ -43,17 +43,41 @@ function FieldShell({ label, help, error, labelAction, inputId, describedId, chi
 
 type TextFieldProps = FieldChrome & Omit<InputHTMLAttributes<HTMLInputElement>, "className">;
 
-export function TextField({ label, help, error, labelAction, id, ...input }: TextFieldProps) {
+export function TextField({ label, help, error, labelAction, id, type, ...input }: TextFieldProps) {
   const { inputId, describedId } = useFieldIds(id);
+  const [shown, setShown] = useState(false);
+  const isPassword = type === "password";
+  const field = (
+    <input
+      id={inputId}
+      className="kc-input"
+      aria-invalid={error ? true : undefined}
+      aria-describedby={error || help ? describedId : undefined}
+      type={isPassword && shown ? "text" : type}
+      {...input}
+    />
+  );
   return (
     <FieldShell label={label} help={help} error={error} labelAction={labelAction} inputId={inputId} describedId={describedId}>
-      <input
-        id={inputId}
-        className="kc-input"
-        aria-invalid={error ? true : undefined}
-        aria-describedby={error || help ? describedId : undefined}
-        {...input}
-      />
+      {isPassword ? (
+        // Show / hide (T-19): the eye sits inside the field; the field keeps its value and focus.
+        <div className="kc-input-wrap kc-input-wrap-password">
+          {field}
+          <button
+            type="button"
+            className="kc-input-toggle"
+            aria-label={shown ? "Hide password" : "Show password"}
+            aria-pressed={shown}
+            aria-controls={inputId}
+            disabled={input.disabled}
+            onClick={() => setShown((v) => !v)}
+          >
+            <Icon name={shown ? "eye-off" : "eye"} size={20} />
+          </button>
+        </div>
+      ) : (
+        field
+      )}
     </FieldShell>
   );
 }

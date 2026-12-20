@@ -30,6 +30,11 @@ body { margin: 0; font-family: var(--font-sans); font-size: 15px; line-height: 2
 .kc-field { display: flex; flex-direction: column; gap: var(--space-1); }
 .kc-field > label { font-weight: 600; font-size: 14px; }
 .kc-input { font: inherit; min-height: 44px; padding: 0 var(--space-3); border-radius: var(--radius-md); border: 1px solid var(--line-strong); background: var(--paper-raised); color: var(--ink); box-sizing: border-box; width: 100%; }
+.kc-input-wrap { position: relative; }
+.kc-input-wrap .kc-input { padding-right: 48px; }
+.kc-input-toggle { position: absolute; top: 0; right: 0; width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: transparent; color: var(--ink-muted); border-radius: var(--radius-md); cursor: pointer; }
+.kc-input-toggle:hover { color: var(--ink); }
+.kc-input-toggle:disabled { cursor: not-allowed; opacity: .5; }
 textarea.kc-input { padding: var(--space-3); min-height: 120px; resize: vertical; }
 .kc-input::placeholder { color: var(--ink-muted); }
 .kc-help { font-size: 13px; line-height: 18px; color: var(--ink-muted); }
@@ -525,12 +530,12 @@ a { color: var(--green); }
 .kc-pill-warn { background: var(--highlight-soft); color: var(--ink); }
 .kc-pill-danger { background: var(--brick-soft); color: var(--brick); }
 
-.kc-admin-grid { display: grid; gap: var(--space-5); align-items: start; }
+.kc-admin-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); align-items: start; }
 .kc-admin-filters { display: grid; gap: var(--space-3); margin-bottom: var(--space-4); }
 @media (min-width: 640px) { .kc-admin-filters { grid-template-columns: minmax(0, 1fr) 220px; } }
 .kc-select { width: 100%; }
 
-.kc-admin-table-card { padding: 0; overflow: hidden; }
+.kc-admin-table-card { padding: 0; overflow-x: auto; }
 .kc-admin-table { width: 100%; border-collapse: collapse; font-size: 15px; }
 .kc-admin-table th { text-align: left; padding: var(--space-3) var(--space-3); background: var(--paper-sunk); color: var(--ink-muted); font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; vertical-align: bottom; }
 .kc-admin-table td { padding: var(--space-3); border-top: 1px solid var(--line); vertical-align: middle; }
@@ -543,6 +548,8 @@ a { color: var(--green); }
 .kc-admin-open:hover { text-decoration: underline; }
 .kc-admin-email { overflow-wrap: anywhere; }
 .kc-admin-table td.kc-col-wide:nth-child(4), .kc-admin-table td:last-child { white-space: nowrap; }
+.kc-col-mid { display: none; } /* department and batch: shown from 640 px; on a phone the batch is in the detail */
+@media (min-width: 640px) { .kc-col-mid { display: table-cell; } }
 .kc-col-wide { display: none; }
 @media (min-width: 960px) { .kc-col-wide { display: table-cell; } }
 .kc-admin-count { margin: var(--space-3) 0 0; }

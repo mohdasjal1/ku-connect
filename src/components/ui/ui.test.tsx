@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, test } from "vitest";
 import { BatchStamp } from "./BatchStamp";
 import { Button, ButtonLink } from "./Button";
@@ -67,6 +67,25 @@ describe("TextField", () => {
     const describedBy = input.getAttribute("aria-describedby")!;
     expect(document.getElementById(describedBy)?.textContent).toContain("An account already uses this email.");
     expect(screen.queryByText("Help")).toBeNull();
+  });
+
+  test("password field: the eye shows and hides the text, keeps the value, and is a labelled toggle", () => {
+    render(<TextField label="Password" name="password" type="password" defaultValue="secret-123" />);
+    const input = screen.getByLabelText("Password") as HTMLInputElement;
+    const toggle = screen.getByRole("button", { name: "Show password" });
+    expect(toggle.getAttribute("aria-pressed")).toBe("false");
+    expect(input.type).toBe("password");
+    fireEvent.click(toggle);
+    expect(input.type).toBe("text");
+    expect(input.value).toBe("secret-123");
+    expect(screen.getByRole("button", { name: "Hide password" }).getAttribute("aria-pressed")).toBe("true");
+    fireEvent.click(screen.getByRole("button", { name: "Hide password" }));
+    expect(input.type).toBe("password");
+  });
+
+  test("other fields have no eye", () => {
+    render(<TextField label="Email" name="email" type="email" />);
+    expect(screen.queryByRole("button")).toBeNull();
   });
 
   test("labelAction renders next to the label (e.g. Forgot password?)", () => {

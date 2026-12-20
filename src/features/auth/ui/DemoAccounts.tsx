@@ -105,13 +105,14 @@ export function DemoAccounts({ navigate = hardNavigate }: { navigate?: Navigate 
                   onClick={() => signIn(item)}
                   disabled={signingIn !== null}
                   aria-busy={signingIn === item.id || undefined}
-                  aria-label={`Sign in as ${item.name}, ${sub}`}
                 >
                   <span className="kc-initials" aria-hidden="true">
                     {initials(item.name)}
                   </span>
                   <span style={{ flex: 1, minWidth: 0 }}>
                     <span className="kc-id-name" style={{ display: "block" }}>
+                      {/* The name comes from the visible text (WCAG 2.5.3), so no aria-label that could differ from it. */}
+                      <span className="kc-sr-only">Sign in as</span>{" "}
                       {item.name}
                     </span>
                     <span className="kc-id-sub" style={{ display: "block" }}>

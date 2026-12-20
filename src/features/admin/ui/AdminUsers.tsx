@@ -184,7 +184,7 @@ export function AdminUsers() {
                       <th scope="col" className="kc-col-wide">
                         Email
                       </th>
-                      <th scope="col">Department · batch</th>
+                      <th scope="col" className="kc-col-mid">Department · batch</th>
                       <th scope="col" className="kc-col-wide">
                         Joined
                       </th>
@@ -307,7 +307,7 @@ function UserRow({ row, selected, onOpen }: { row: AdminUserRow; selected: boole
         </span>
       </td>
       <td className="kc-col-wide kc-admin-email">{splitEmail(row.email)}</td>
-      <td>{departmentBatch(row)}</td>
+      <td className="kc-col-mid">{departmentBatch(row)}</td>
       <td className="kc-col-wide">{shortDate(row.createdAt)}</td>
       <td>
         <span className={`kc-pill kc-pill-${pill.tone}`}>{pill.label}</span>

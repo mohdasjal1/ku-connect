@@ -50,23 +50,23 @@ Parallel-safe editing: each developer edits **only their own task rows** and add
 | T-15 | Admin: users, voucher view, ban/unban | DONE | Lead dev | PR #6, merged 2026-12-20 | 2026-12-20 merged to main (PR #6), CI green. Main re-verified: lint, typecheck, unit 598, `test:api` 123 (8 files), e2e 52/52 (phone + desktop). |
 | T-16 | Admin: reports queue | DONE | Claude for the lead dev | PR #17, merged 2026-12-20 | 2026-12-20 merged to main (PR #17), CI green. Main re-verified: lint, typecheck, unit 598, `test:api` 123 (8 files), e2e 52/52 (phone + desktop). |
 | T-17 | First things first (if time allows) | NOT STARTED | — | — | — |
-| T-18 | Privacy and security verification | NOT STARTED | — | — | — |
-| T-19 | Responsive, accessibility and visual QA | NOT STARTED | — | — | — |
+| T-18 | Privacy and security verification | IN REVIEW | Claude for the lead dev | `feat/T-18-T-19-qa-security` | 2026-12-20 local: `npm run test:security` 49 ✓ (AC16 scan of 17 student-facing reads with planted email, voucher path and home, scanner self-test, AC17 admin routes 9 × visitor 401 / student 403, visitor sweep, secret scan of tracked files and `.next/static`), `test:db` 17 ✓ (RLS, browser writes denied, private bucket). No finding in the app; the short demo password is logged as Q-40. |
+| T-19 | Responsive, accessibility and visual QA | IN REVIEW | Claude for the lead dev | `feat/T-18-T-19-qa-security` | 2026-12-20 local: `tests/e2e/qa.spec.ts` 10 ✓: 7 public + 13 student + 3 admin screens at 360, 390 and 1280 px (no horizontal scroll, no serious/critical axe, one h1, screenshots in `test-results/qa/`), keyboard focus always visible on Login and Home. Fixed: Trip and Admin Users overflowed at 360 px, demo buttons failed `label-content-name-mismatch`. Not done: Firefox and Safari (WebKit) smoke. |
 | T-20 | Deploy and demo readiness | NOT STARTED | — | — | — |
 
 ## 4. Current task
 
-T-10 to T-16 are merged to `main` (2026-12-20). Open: T-01 (components), T-17 First things first (if time allows), T-18 privacy and security check, T-19 responsive and accessibility QA, T-20 deploy and demo readiness.
+T-18 and T-19 (branch `feat/T-18-T-19-qa-security`), plus the password eye and the wider department list at signup: done and verified locally; PR open.
 
 ## 5. In progress
 
-Nothing in review. T-01 partly done; the rest is open.
+T-18 and T-19 in review. T-01 partly done; T-17 not started.
 
 ## 6. Upcoming (next 3)
 
-1. T-18 Privacy and security verification (no email, voucher or home location in any other-student response).
-2. T-19 Responsive, accessibility and visual QA at 390 and 1280 px.
-3. T-20 Deploy: Vercel by the repo owner, functions in Mumbai (`bom1`), Supabase redirect URLs, demo run sheet.
+1. T-20 Deploy: Vercel by the repo owner, functions in Mumbai (`bom1`), Supabase redirect URLs, strong demo passwords (Q-40), demo run sheet.
+2. Firefox and Safari (WebKit) smoke, which T-19 did not cover.
+3. T-17 First things first (if time allows); campus survey for T-10 (Q-39).
 
 ## 7. Blockers
 
@@ -268,3 +268,15 @@ One sub-entry per developer (`### T-XX (name)`). Each developer overwrites only 
 **Errors and attempts:** (1) First S21 layout put the heading beside the list: `kc-admin-reports` already existed in S20 CSS → renamed to `kc-reports-page`. (2) No Playwright browsers installed on this PC; e2e ran with the installed Chrome through an uncommitted local config (`channel: "chrome"`).
 **Next step:** lead dev reviews and merges the PR; then a `docs/T-16-done` PR.
 **Open questions raised:** none new. Q-01 applied (no reasons).
+
+### T-18 and T-19 (Claude, for the lead dev)
+
+**Session (2026-12-20):** Branch `feat/T-18-T-19-qa-security` from `main` after PR #18.
+- Requests: password show/hide eye (`TextField` with `type="password"`, `kc-input-toggle`, icons `eye` and `eye-off`); signup list widened to 25 departments in 6 faculties (seed `prisma/seed-data.ts`, UBIT first with BSCS, BSSE and BSIT; seed run on the shared project: 25 departments, 27 programs, 135 batches).
+- T-18: `vitest.security.config.mts`, `npm run test:security`, `tests/security/{fixtures,privacy,secrets}.test.ts`. Throwaway `t18-` students with planted private data, all removed afterwards.
+- T-19: `tests/e2e/qa.spec.ts` (runs once, sets its own viewports).
+- Fixed: `.kc-trip-main`, `.kc-trip-form`, `.kc-trip-grid` and `.kc-admin-grid` had an auto grid track that grew past 360 px (now `minmax(0, 1fr)`); Admin Users hides the department column below 640 px; demo login buttons take their name from the visible text (no `aria-label`).
+**Errors and attempts:** the secret scan first flagged the demo student password inside the client bundle: it is 8 digits and sits inside library code ("0123456789"). Short values now match only as a whole quoted string (a self-test covers it). The admin demo button is not offered on the login page, so the QA spec signs in with the form.
+**Not done:** Firefox and Safari smoke (browsers not installed here); manual comparison of every state against `design/screens/` beyond the screenshots in `test-results/qa/`.
+**Open questions raised:** Q-40.
+**Next step:** T-20 deploy.
