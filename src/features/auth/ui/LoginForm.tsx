@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/Button";
 import { TextField } from "@/components/ui/Field";
 import { Notice } from "@/components/ui/Notice";
@@ -20,6 +20,12 @@ export function LoginForm({ next, navigate = hardNavigate }: { next?: string | n
   const [fields, setFields] = useState<Record<string, string>>({});
   const [problem, setProblem] = useState<Problem>(null);
   const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    // /login?banned=1: sent here after being banned while signed in (T-15, AC22). Read in the browser so the page stays static.
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time read of the URL after hydration
+    if (new URLSearchParams(window.location.search).get("banned") === "1") setProblem({ kind: "banned" });
+  }, []);
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();

@@ -438,7 +438,7 @@ export function SignupWizard({ submit = xhrSubmitSignup }: { submit?: SubmitSign
                     </span>
                   </span>
                 ) : (
-                  <span style={{ display: "block", color: "var(--green)" }}>
+                  <span className="kc-drop-prompt" style={{ display: "block", color: "var(--green)" }}>
                     <Icon name="upload" size={32} />
                     <span style={{ display: "block", fontWeight: 600, marginTop: "var(--space-2)", color: "var(--ink)" }}>
                       Drag your voucher here, or <span className="kc-link" style={{ textDecoration: "underline" }}>choose a file</span>

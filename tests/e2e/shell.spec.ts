@@ -96,7 +96,7 @@ test.describe("signed in (real Supabase project)", () => {
 
   test("AC24: a student opening an admin page sees no-access inside the app", async ({ page }) => {
     await page.goto("/admin/users");
-    await expect(page.getByRole("heading", { name: "You don't have access" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "You don't have access" })).toBeVisible({ timeout: 15_000 }); // waits for /api/me (Mumbai)
     await expect(page.getByText("Admin pages are only for the KU Connect admin.")).toBeVisible();
     await expect(page.getByRole("link", { name: "Go to Home" })).toHaveAttribute("href", "/home");
   });

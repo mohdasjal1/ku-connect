@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { Placeholder } from "@/components/shell/Placeholder";
+import { AdminUsers } from "@/features/admin/ui/AdminUsers";
 
-// PLACEHOLDER until T-15 builds this admin screen.
+// S20 Admin · Users (T-15). AdminGate (layout) shows S25 to non-admins; the API checks the role (AC24).
 export const metadata: Metadata = { title: "Users · Admin · KU Connect" };
 
 export default function AdminUsersPage() {
-  return <Placeholder title="Users" icon="user" task="T-15" />;
+  return <AdminUsers />;
 }
