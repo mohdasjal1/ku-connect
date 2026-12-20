@@ -33,6 +33,7 @@
   --color-bus: var(--bus);
   --color-chingchi: var(--chingchi);
   --color-walk: var(--walk);
+  --color-route: var(--route);
   --color-focus-ring: var(--focus-ring);
 
   --spacing-space-1: var(--space-1);

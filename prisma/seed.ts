@@ -7,6 +7,7 @@ import { PrismaClient } from "../src/generated/prisma/client";
 import { poolConfigFromUrl } from "../src/server/db-config";
 import { DEMO_ACCOUNTS, type DemoAccount } from "../src/server/demo-accounts";
 import { INTAKE_YEARS, SAMPLE_POSTS, SAMPLE_REPLIES, STRUCTURE } from "./seed-data";
+import { seedTrip } from "./seed/trip";
 
 if (existsSync(".env.local")) process.loadEnvFile(".env.local");
 
@@ -132,6 +133,11 @@ async function seedSampleContent(users: Map<string, { id: string; batchId: strin
 async function main() {
   console.log("Seeding structure…");
   await seedStructure();
+  console.log("Seeding trip planner data (T-10)…");
+  const trip = await seedTrip(prisma);
+  console.log(`  ${trip.stops.length} stops, ${trip.routes.length} routes, ${trip.walks.length} walks, ${trip.areas.length} areas`);
+  console.log(`  ${trip.skipped.length} draft items left out (pending survey):`);
+  for (const s of trip.skipped) console.log(`    ${s}`);
   console.log("Seeding demo accounts…");
   const users = await seedDemoAccounts();
   console.log("Seeding sample wall content (MOCK)…");

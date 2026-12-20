@@ -50,9 +50,15 @@ export type SelfUser = PublicUser & {
   points: number;
   batchChanged: boolean;
   createdAt: string;
+  /** Full department name for S17 ("Computer Science (UBIT)"); null for the admin. */
+  departmentName: string | null;
+  program: { id: string; name: string } | null;
+  intakeYear: number | null;
 };
 
-export type SelfUserSource = PublicUserSource & {
+export type SelfUserSource = Omit<PublicUserSource, "department" | "batch"> & {
+  department: { id: string; shortName: string; name: string } | null;
+  batch: { id: string; intakeYear: number; program: { id: string; code: string; name: string } } | null;
   email: string;
   role: "STUDENT" | "ADMIN";
   points: number;
@@ -62,6 +68,8 @@ export type SelfUserSource = PublicUserSource & {
 
 export const selfUserSelect = {
   ...publicUserSelect,
+  department: { select: { id: true, shortName: true, name: true } },
+  batch: { select: { id: true, intakeYear: true, program: { select: { id: true, code: true, name: true } } } },
   email: true,
   role: true,
   points: true,
@@ -81,6 +89,9 @@ export function toSelfUser(user: SelfUserSource): SelfUser {
     points: user.points,
     batchChanged: user.batchChanged,
     createdAt: user.createdAt.toISOString(),
+    departmentName: user.department?.name ?? null,
+    program: user.batch ? { id: user.batch.program.id, name: user.batch.program.name } : null,
+    intakeYear: user.batch?.intakeYear ?? null,
   };
 }
 

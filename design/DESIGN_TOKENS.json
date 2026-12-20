@@ -105,6 +105,11 @@
       "type": "color",
       "usage": "Walking legs: dotted line and outline plate. Same value as ink-muted, kept as its own name for the trip planner."
     },
+    "route": {
+      "value": "#D0201A",
+      "type": "color",
+      "usage": "Trip map: the selected route line (solid for rides, dashed for walks), drawn over a white casing. Not an error colour: errors use brick. 4.7:1 on OSM land, 3.3:1 on OSM water, 5.3:1 on paper-raised; meets the 3:1 non-text minimum (D-226, Proposed)."
+    },
     "focus-ring": {
       "value": "#1F5B45",
       "type": "color",
