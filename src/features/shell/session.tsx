@@ -26,6 +26,8 @@ type Ctx = {
   pendingRequests: number;
   /** Re-read the badge now (after accepting or declining a request). */
   refreshPending: () => void;
+  /** Show a changed name or program in the shell at once (S17). */
+  updateMe: (me: Me) => void;
 };
 
 const SessionContext = createContext<Ctx | null>(null);
@@ -70,7 +72,12 @@ export function SessionProvider({ children, initial }: { children: ReactNode; in
     };
   }, [isStudent, refreshPending]);
 
-  const value = useMemo(() => ({ session, pendingRequests, refreshPending }), [session, pendingRequests, refreshPending]);
+  const updateMe = useCallback((me: Me) => {
+    const { id, name, role, department, batch } = me;
+    setSession({ status: "signed-in", me: { id, name, role, department, batch } });
+  }, []);
+
+  const value = useMemo(() => ({ session, pendingRequests, refreshPending, updateMe }), [session, pendingRequests, refreshPending, updateMe]);
   return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>;
 }
 

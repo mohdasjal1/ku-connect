@@ -32,8 +32,9 @@ States legend: D default · H hover · F focus · A active/pressed · Dis disabl
 | `SearchInput` + `FilterSelect` | Walls, Discover, Admin users | Search icon, clear button |
 | `Stepper` | Signup 3 steps | Numbered circles, ✓ for done |
 | `DataTable` | Admin users | Desktop table; phone stacks rows as cards |
-| `MapPanel` | Trip | Leaflet + OSM tiles (Q-10 approved, D-019); pin drop + path lines in leg colours |
-| `TripOptionCard` | Trip, Home | Rank label, total minutes, fare, legs |
+| `MapPanel` | Trip | Built in T-12 as `src/features/trip/ui/TripMap.tsx` (+ `TripMapLazy`, `map-layers.ts`): Leaflet + OSM tiles with attribution (Q-10, D-019); pin drop; the selected option in the `route` token (D-226): rides solid, walks dashed, white casing; circle markers for start, stops and destination with labels. |
+| `TripOptionCard` | Trip, Home | Built in T-12 (`src/features/trip/ui/TripOptionCard.tsx`): "Option 1 · Fastest · 2 changes", total minutes, fare note, mode bar; selected card shows every RouteLeg, others "Show legs". |
+| `AreaCombobox` | Trip | Built in T-12: "From" area search (ARIA combobox + listbox, arrow keys, Enter) with "Drop a pin"; suggestions from `/api/trip/areas?q=`. |
 | `ComposerBar` | Chat | Textarea + send icon button; disabled text "Waiting for {name} to accept" |
 | `Avatar initials` | Everywhere | Part of Identity; two letters on `green-soft`, `radius-pill`; never a photo |
 | `ComingSoonCard` | More, Soon | Title, one line, "Soon" chip |
@@ -71,6 +72,7 @@ Approach (D-210): tokens as CSS variables in `src/styles/tokens.css` (checked ag
 | `AdminUsers` (DataTable, SearchInput, FilterSelect, detail panel) | `src/features/admin/ui/AdminUsers.tsx` | `kc-admin-*`, `Dialog`, `Toast`, `Notice` | T-15 | S20; table on desktop with detail beside it, list then detail on phone |
 | `StatusPill` (`kc-pill`) | `src/styles/components.css` "Additions (T-15)" | `kc-pill-ok`, `kc-pill-warn`, `kc-pill-danger` | T-15 | Active / N reports / Banned; text always says the status (colour is not the only cue) |
 | Button danger (solid) | `src/styles/components.css` | `kc-btn-danger-solid` | T-15 | S20 "Ban user" (filled brick); `kc-btn-danger` stays the outlined variant |
+| Home cards (S05) | `src/features/home/ui/HomeView.tsx`, CSS "Additions (T-13)" | `kc-home-hero` (date, greeting, `kc-home-stats`, `kc-home-quick`), `kc-home-requests`, `kc-home-bento`, `kc-home-card`, `kc-home-posts` (PostCard compact rows with avatar, Answered pill, reply chip), `kc-home-legs` (TripOptionCard compact), `kc-home-avatars`, `kc-home-ftf`, `kc-home-empty` | T-13, D-223 | tokens only; reuses `kc-plate-*`, `kc-stamp`, `kc-badge`, `Notice` |
 | Sidebar collapse toggle | `src/components/shell/AppShell.tsx` (`useCollapsed`) | `kc-side-toggle`, `kc-app.is-collapsed`, `kc-side-label` | D-217 | desktop only; `aria-expanded`, "Collapse/Expand sidebar"; saved in localStorage |
 
 | `PostCard`, `VoteButton`, `AuthorLine`, `PostLabels` | `src/features/walls/ui/PostCard.tsx`, `VoteButton.tsx` | `kc-postcard`, `kc-votebox`, `kc-vote-btn`, `kc-vote-pill`, `kc-post-label*`, `kc-pts`, `kc-post-tag`, `kc-hit` | T-06 | Vote column (cards, S08 post) or pill (replies); own content and admin: count only; whole card links to S08 |
@@ -79,6 +81,7 @@ Approach (D-210): tokens as CSS variables in `src/styles/tokens.css` (checked ag
 | `WallFeed` | `src/features/walls/ui/WallFeed.tsx` | `kc-wall-*`, `kc-fab` | T-06 | sort + search + list + Show more + every state (skeleton, empty, no results, error); reuse for T-13 previews |
 | Reply thread, `ReplyComposer` | `src/features/walls/ui/ReplyThread.tsx`, `ReplyComposer.tsx` | `kc-reply*`, `kc-accepted`, `kc-composer-card` | T-06 | two levels, accepted band, counter 0 / 1,000 |
 | `PostForm`, `TagInput`, wall radio cards, toggle | `src/features/walls/ui/PostForm.tsx`, `TagInput.tsx` | `kc-post-form`, `kc-wall-choice`, `kc-tag-box`, `kc-tag-chip`, `kc-switch`, `kc-question-toggle` | T-06 | S09 new/edit; toggle is a checkbox with `role="switch"` |
+| `Profile`, `SavedHomeSection`, `BlockedSection` (settings rows) | `src/features/profile/ui/Profile.tsx`, `ProfileLists.tsx` | `kc-prof-*`, `kc-btn-text-danger`, `Dialog`, `Toast`, `Notice` | T-14 | S17; label/value rows with an action on the right; inline edit card (green border); text-style danger button for Remove / Delete account |
 
 Not built yet (rest of T-01): RouteLeg, the `/dev/components` gallery. (Dialog, Toast, navigation shells: T-04/T-07/T-09; PostCard, SegmentedSwitch, Menu: T-06.)
 

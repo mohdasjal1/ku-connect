@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { afterEach, describe, expect, test, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { SessionProvider } from "@/features/shell/session";
 import type { ChatResponse, ChatView, MessageView } from "../types";
 import { Chat } from "./Chat";
@@ -8,7 +8,14 @@ import type { LiveHandlers, Subscribe } from "./realtime";
 const push = vi.fn();
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push }), usePathname: () => "/messages/c1" }));
 
+// The fixtures are dated 19 Dec 2026; pin the clock so "Today" does not depend on the day the tests run.
+beforeEach(() => {
+  vi.useFakeTimers({ toFake: ["Date"] });
+  vi.setSystemTime(new Date("2026-12-19T12:00:00.000Z"));
+});
+
 afterEach(() => {
+  vi.useRealTimers();
   vi.unstubAllGlobals();
   push.mockReset();
 });
@@ -24,7 +31,7 @@ function conv(over: Partial<ChatView> = {}): ChatView {
     other: OTHER,
     lastMessage: null,
     updatedAt: "2026-12-19T10:00:00.000Z",
-    acceptedAt: "2026-12-19T09:00:00.000Z",
+    acceptedAt: new Date().toISOString(), // the screen says "Today", so the fixture must be today
     blockedByMe: false,
     closed: false,
     ...over,

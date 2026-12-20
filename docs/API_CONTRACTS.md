@@ -2,7 +2,7 @@
 
 ## Status: ALL CONTRACTS BELOW ARE **PROPOSED**
 
-- **Confirmed contracts:** the auth routes of §1 implemented in T-03 and the walls routes of §2 implemented in T-05 (see "Confirmed contracts" below). Everything else is still Proposed.
+- **Confirmed contracts:** the auth routes of §1 implemented in T-03 and the walls routes of §2 implemented in T-05, the account routes of §1 and the saved-home read/remove of §5 implemented in T-14 (see "Confirmed contracts" below). Everything else is still Proposed.
 - **Proposed contracts:** everything below. They are a Recommendation derived from the approved spec (features, rules, AC) and the approved screens. The backend owner confirms or changes each one when implementing, then moves it to the "Confirmed" section with a link to the code and its tests.
 - The only **approved** facts are architectural: all writes and almost all reads go through Next.js API routes (Hybrid C), auth is Supabase Auth, and the browser reads `Message` rows directly only for Realtime on its own conversations.
 - AI agents must **not** invent endpoints beyond this list without recording the addition here (as Proposed) and in [`DECISIONS.md`](DECISIONS.md).
@@ -37,6 +37,10 @@ Template when confirming: `| Method Path | Confirmed in commit/PR | Tests | Note
 | `GET /api/people` | T-07, branch `feat/T-08-messaging-api` (PR pending) | `tests/api/people.test.ts`, `src/features/people/schemas.test.ts` | Filters `q`, `departmentId`, **`year`** (intake year, instead of `batchId`: the Batch filter offers years, and `/api/structure` has no batch ids, D-215). Response `{ items: Person[], total, nextCursor }` (**added** `total`, for "86 students in Pharmacy"). Never includes the viewer. A to Z. `400` for a bad filter. |
 | `GET /api/batch/members` | T-07 (PR pending) | same | Response adds `total`, `nextCursor` and **`batch`** `{ id, label, code, intakeYear, programName, departmentName, departmentShortName, memberCount }` for the S07 header. Includes the viewer (`relation: "self"`). `?q` searches within the batch. |
 | `GET /api/people/{id}` | T-07 (PR pending) | same | As proposed; yourself returns `relation: "self"`. |
+| `GET /api/trip/areas?q=` | T-11, branch `feat/T-11-trip-engine` (not pushed) | `tests/api/trip.test.ts` (written, not run) | As proposed. `q` matches name or alias, case ignored; empty `q` lists all. |
+| `GET /api/trip/destinations` | T-11 (not pushed) | same | As proposed. `hasWalkingData` = the department has a stop with a `Walk` row. |
+| `POST /api/trip/plan` | T-11 (not pushed) | same, `src/features/trip/engine.test.ts`, `tests/unit/trip-engine-seed.test.ts` | **Proposed additions:** response `hasWalkingData: boolean` and `notice?: string`: "We don't cover this area yet", "Walking directions coming soon", "Long walk to the first stop (about N min).", or the last two joined with a space; `covered` is also false inside an area when no stop is within 3 km; `fare.minRs`/`fare.maxRs` are `null` when no leg has a price (points only; the note says "point fare to be confirmed"); `Leg.note?` (e.g. "Direction assumed, not verified (Q-37)"). `routeNumber` can name two routes ("Point 6 or Point 9"), or the first two and a count ("Point 1 or Point 2 +6 more", Proposed). `pickupWindow` is per direction ("Pickup 7:15-7:45 AM to KU, Mon-Fri" / "Return from 1:30 PM, Mon-Fri"). Errors: `422 AREA_NOT_RECOGNIZED` (unknown `areaId`), `400 VALIDATION` (also unknown `departmentId`). Rules: D-218. |
+| `GET/PUT/DELETE /api/trip/saved` | T-11 (not pushed) | same | Student only (`401` for visitors, `403` banned). `PUT` returns `200` with the same body as `GET`; `label` and `departmentId` optional. Always the session user's row (BR-018). |
 | `Person` shape | T-07 (PR pending) | same | `PublicUser & { relation, conversationId }`. **Added** `conversationId` (the viewer's own conversation with that person, or `null`) so "Open chat" / "Reply" link straight to it. |
 | `GET /api/admin/users` | T-15, branch `feat/T-15-admin-users` (PR pending) | `tests/api/admin.test.ts`, `src/features/admin/ui/AdminUsers.test.tsx` | As proposed, plus `nextCursor` and `?limit` (max 50). Students only (never the admin, never deleted accounts), newest first. `q` matches name or email. `department` adds `name` (S20 shows the full name). `reportCount` = open reports on their posts and replies. `400` for an unknown status. |
 | `GET /api/admin/users/{id}` | T-15 (PR pending) | same | `{ user: row & { reports: { posts, replies }, bannedAt, voucher: { url, mimeType } \| null } }`. `voucher.url` is a signed URL valid 60 s (`null` if signing failed). `bannedAt` = latest BAN ModerationAction. Never home location. Admin, unknown or malformed id → `404`. |
@@ -53,6 +57,11 @@ Template when confirming: `| Method Path | Confirmed in commit/PR | Tests | Note
 | `PUT /api/votes` | T-05 (PR pending) | `tests/api/walls.test.ts` ("votes and accept", "races") | As proposed. Also `400` (bad target), `403 FORBIDDEN` (admin) / `NO_ACCESS`, `404` (unknown or removed). +2/−2 points in the same transaction under the post lock; concurrent taps keep points = 2 × votes. |
 | `PUT /api/posts/{id}/accepted-reply` | T-05 (PR pending) | same | As proposed. Not the asker or admin → `403 FORBIDDEN`; own reply → `422 OWN_CONTENT` (D-220); reply of another post → `404`. Re-accepting the same reply changes nothing; changing moves the +10. |
 | `POST /api/reports` | T-05 (PR pending) | `tests/api/walls.test.ts` ("reports") | Returns `201 { reported: true }`. Once per item ever, also after a dismissal (Q-13) → `409 ALREADY_REPORTED`. Own content → `422 OWN_CONTENT`. Admin → `403 FORBIDDEN`. |
+| `GET /api/me` (T-14 fields) | T-14, branch `feat/T-14-profile` (PR pending) | `src/server/serializers-self.test.ts`, `tests/api/profile.test.ts` | **Added** `departmentName`, `program: { id, name } \| null`, `intakeYear: number \| null` (null for the admin). |
+| `PATCH /api/me` | T-14 (PR pending) | `tests/api/profile.test.ts`, `src/features/profile/schemas.test.ts` | As proposed: `{ name }` (trimmed, 1–80, signup copy) → `SelfUser`. `400 VALIDATION` with `fields.name`. Student only. |
+| `POST /api/me/program-change` | T-14 (PR pending) | same, `src/features/profile/rules.test.ts` | As proposed → `SelfUser`. `400 VALIDATION` when the department/program/intake match no batch or match the current one (change not used); `422 PROGRAM_LOCKED` "You've used your one change. Contact the admin if something is wrong."; two parallel requests: one `200`, one `422`. |
+| `DELETE /api/me` | T-14 (PR pending) | `tests/api/profile.test.ts` | As proposed: `{ confirm: true }` (else `400`) → `204`, session cookie cleared. Afterwards login is `401` and the old cookie gets `401`; content shows "Removed user" (D-222). |
+| `GET /api/trip/saved`, `DELETE /api/trip/saved` | T-14 (PR pending) | `tests/api/profile.test.ts` | As proposed in §5, owner only (`requireStudent`): `{ home: { lat, lng, label } \| null, departmentId }`; `DELETE` → `204`, idempotent. `PUT` still Proposed (T-11/T-12). |
 
 ## Conventions (Proposed)
 
@@ -145,8 +154,10 @@ Error codes added in T-05: `422 HAS_ACCEPTED_ANSWER | MAX_DEPTH | OWN_CONTENT | 
 | `GET /api/trip/saved` | Student | Saved home + trip (owner only) | — | `{ home: { lat, lng, label } | null, departmentId }` | — | FR-031 |
 | `PUT /api/trip/saved` / `DELETE /api/trip/saved` | Student | Save / remove | `{ lat, lng, label, departmentId }` | `200` / `204` | `401` (visitor → UI prompts signup) | FR-030/031, AC21 |
 
-`TripOption`: `{ rank, label: "Fastest"|…, totalMinutes, fare: { minRs, maxRs, note }, changes, legs: Leg[], path: [lat,lng][] }`.
-`Leg`: `{ mode: "walk"|"chingchi"|"bus"|"point", routeNumber?, from, to, minutes, fare?, pickupWindow?, source, lastChecked: "YYYY-MM", stale: boolean }` (stale = lastChecked ≤ 2024-12, BR-017).
+T-10 note (2026-12-19): seed data for these endpoints now exists (`prisma/seed/trip/*.json`, seeded: 27 stops, 20 routes, 73 route stops, 1 walk, 3 areas; all minutes estimates). The endpoints stay **Proposed**; T-11 builds and confirms them. No contract changed in T-10. T-11 note (2026-12-20): implemented on `feat/T-11-trip-engine`, pending review and API tests; additions listed under Confirmed contracts.
+
+`TripOption`: `{ rank, label: "Fastest"|…, totalMinutes, fare: { minRs, maxRs, note }, changes, legs: Leg[], path: [lat,lng][] }`. (T-11, Proposed: `minRs`/`maxRs` are `number | null`.)
+`Leg`: `{ mode: "walk"|"chingchi"|"bus"|"point", routeNumber?, from, to, minutes, fare?, pickupWindow?, source, lastChecked: "YYYY-MM", stale: boolean }` (stale = lastChecked ≤ 2024-12, BR-017). T-12, Proposed (D-226): `Leg.path: [lat,lng][]`, the map line for that leg from its start to its end (every stop a ride passes); `gateWalk` has one too. The S14 screen draws rides solid and walks dashed from it.
 
 ## 6. First things first
 
