@@ -12,8 +12,8 @@ const service = serviceClient();
 const PASSWORD = "t11-password-123";
 const ids: string[] = [];
 
-type Leg = { mode: string; from: string; to: string; minutes: number; source: string; lastChecked: string; stale: boolean; pickupWindow?: string; fare?: string };
-type Option = { rank: number; label: string; totalMinutes: number; fare: { minRs: number; maxRs: number; note: string }; changes: number; legs: Leg[]; path: [number, number][] };
+type Leg = { mode: string; from: string; to: string; minutes: number; source: string; lastChecked: string; stale: boolean; pickupWindow?: string; fare?: string; path?: [number, number][] };
+type Option = { rank: number; label: string; totalMinutes: number; fare: { minRs: number | null; maxRs: number | null; note: string }; changes: number; legs: Leg[]; path: [number, number][] };
 type Plan = { covered: boolean; hasWalkingData: boolean; options: Option[]; gateWalk?: Leg; notice?: string };
 
 async function student(): Promise<{ id: string; s: Session }> {
@@ -81,6 +81,8 @@ describe("plan", () => {
       expect(o.totalMinutes).toBeGreaterThan(0);
       expect(o.fare.note).toBeTruthy();
       expect(o.path.length).toBeGreaterThan(1);
+      // T-12: every leg carries its own map line (Proposed).
+      for (const l of o.legs) expect(l.path!.length).toBeGreaterThanOrEqual(2);
     }
   });
 

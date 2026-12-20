@@ -348,3 +348,33 @@ describe("trip engine: walk to the first stop (#3)", () => {
     expect(isStale("2025-01")).toBe(false);
   });
 });
+
+describe("trip engine: a map path for every leg (T-12, D-218 addition)", () => {
+  const near = (a: [number, number], b: { lat: number; lng: number }) => Math.abs(a[0] - b.lat) < 1e-9 && Math.abs(a[1] - b.lng) < 1e-9;
+
+  test.each(["to_ku", "to_home"] as const)("%s: each leg has its own path, joined end to end, home at the home end", (direction) => {
+    const r = plan({ direction });
+    for (const o of r.options) {
+      for (const l of o.legs) expect(l.path!.length).toBeGreaterThanOrEqual(2);
+      for (let i = 1; i < o.legs.length; i++) expect(o.legs[i].path![0]).toEqual(o.legs[i - 1].path!.at(-1));
+      const homePoint = direction === "to_ku" ? o.legs[0].path![0] : o.legs.at(-1)!.path!.at(-1)!;
+      expect(near(homePoint, HOME)).toBe(true);
+    }
+  });
+
+  test("a ride passes through every stop on the way; a walk is a straight line", () => {
+    const via = route("P3", "POINT", [["S1", 0], ["S2", 10], ["G", 20]]);
+    const r = plan({ data: fixture([via]) });
+    const ride = r.options.flatMap((o) => o.legs).find((l) => l.routeNumber?.includes("P3") && l.to === "KU Gate")!;
+    expect(ride.path).toEqual([[24.901, 67.0], [24.95, 67.0], [24.99, 67.0]]);
+    const walk = r.options[0].legs.at(-1)!;
+    expect(walk.mode).toBe("walk");
+    expect(walk.path).toEqual([[24.99, 67.0], [24.995, 67.0]]);
+  });
+
+  test("not covered: the gate walk has a path for the map", () => {
+    const r = plan({ from: { lat: 24.5, lng: 66.5 } });
+    expect(r.covered).toBe(false);
+    expect(r.gateWalk!.path).toEqual([[24.99, 67.0], [24.995, 67.0]]);
+  });
+});

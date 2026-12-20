@@ -135,7 +135,7 @@ Template when confirming: `| Method Path | Confirmed in commit/PR | Tests | Note
 T-10 note (2026-12-19): seed data for these endpoints now exists (`prisma/seed/trip/*.json`, seeded: 27 stops, 20 routes, 73 route stops, 1 walk, 3 areas; all minutes estimates). The endpoints stay **Proposed**; T-11 builds and confirms them. No contract changed in T-10. T-11 note (2026-12-20): implemented on `feat/T-11-trip-engine`, pending review and API tests; additions listed under Confirmed contracts.
 
 `TripOption`: `{ rank, label: "Fastest"|…, totalMinutes, fare: { minRs, maxRs, note }, changes, legs: Leg[], path: [lat,lng][] }`. (T-11, Proposed: `minRs`/`maxRs` are `number | null`.)
-`Leg`: `{ mode: "walk"|"chingchi"|"bus"|"point", routeNumber?, from, to, minutes, fare?, pickupWindow?, source, lastChecked: "YYYY-MM", stale: boolean }` (stale = lastChecked ≤ 2024-12, BR-017).
+`Leg`: `{ mode: "walk"|"chingchi"|"bus"|"point", routeNumber?, from, to, minutes, fare?, pickupWindow?, source, lastChecked: "YYYY-MM", stale: boolean }` (stale = lastChecked ≤ 2024-12, BR-017). T-12, Proposed (D-226): `Leg.path: [lat,lng][]`, the map line for that leg from its start to its end (every stop a ride passes); `gateWalk` has one too. The S14 screen draws rides solid and walks dashed from it.
 
 ## 6. First things first
 
