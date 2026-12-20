@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| Status | NOT STARTED (source of truth: [`../PROGRESS.md`](../PROGRESS.md)) |
+| Status | IN REVIEW (source of truth: [`../PROGRESS.md`](../PROGRESS.md)) |
 | Phase | Phase B Features |
 | Priority | P0 |
 | Complexity | S (S ≤ ½ day, M ≈ 1 day, L ≥ 1½ days for one person; estimate, not a deadline) |

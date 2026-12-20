@@ -2,6 +2,12 @@
 
 All notable changes to this project and its documentation. Newest first. Format: date, area, change, reference (task / decision / PR).
 
+## 2026-12-20 — T-16 Admin reports queue
+
+- On `feat/T-16-admin-reports` (not merged): admin reports API (queue grouped per item, remove, dismiss) and the S21 screen (Open/Resolved tabs, cards, toasts, loading, empty, error). S20 opens a user from `/admin/users?user={id}`. Decisions in D-225; contracts in API_CONTRACTS §7 confirmed.
+- PROGRESS: T-15 marked DONE (PR #6 merged 2026-12-19).
+- Tests: 13 new unit/component tests, `tests/api/admin-reports.test.ts` (7 live), `tests/e2e/admin-reports.spec.ts` (J6 remove part, axe).
+
 ## 2026-12-19 — T-06 Walls UI
 
 - Screens on `feat/T-06-walls-ui` (not merged): S06 batch wall, S10 General and department walls (search with highlight, sort, Show more, no-results, loading, error, empty "Day zero"), S08 post detail (two-level replies, Top/Newest, accept / change accepted, vote, reply, edit, delete with confirm, report with toast, removed and no-access states), S09 new and edit post (radio cards, counters, inline errors, tags, question toggle, Posting…). Replaces the T-04/T-07 placeholders.

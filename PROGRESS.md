@@ -47,8 +47,8 @@ Parallel-safe editing: each developer edits **only their own task rows** and add
 | T-12 | Trip planner UI, map and saved home | NOT STARTED | — | — | — |
 | T-13 | Home dashboard | NOT STARTED | — | — | — |
 | T-14 | Profile and settings | NOT STARTED | — | — | — |
-| T-15 | Admin: users, voucher view, ban/unban | IN REVIEW | Lead dev | `feat/T-15-admin-users` | 2026-12-19 local: lint ✓, typecheck ✓, unit/component 280 ✓, build ✓, `test:api` admin 7 ✓ + messaging 17 ✓, e2e J6 ban 2/2 ✓ (AC22, AC24, axe); full e2e 34/36, messaging flaky under API latency (D-216) |
-| T-16 | Admin: reports queue | NOT STARTED | — | — | — |
+| T-15 | Admin: users, voucher view, ban/unban | DONE | Lead dev | [PR #6](https://github.com/mohdasjal1/ku-connect/pull/6), merged 2026-12-19 (`d4bfeb2`) | 2026-12-19 local: lint ✓, typecheck ✓, unit/component 280 ✓, build ✓, `test:api` admin 7 ✓ + messaging 17 ✓, e2e J6 ban 2/2 ✓ (AC22, AC24, axe); full e2e 34/36, messaging flaky under API latency (D-216) |
+| T-16 | Admin: reports queue | IN REVIEW | Claude for the lead dev | `feat/T-16-admin-reports` | 2026-12-20 local (production build): lint ✓, typecheck ✓, unit/component 410/418 (13 new ✓; the 8 failures are on `main` too: AppShell `localStorage`, Chat "Today" date), build ✓, `test:api` 100/100 ✓ (7 new: AC23, AC24, points, idempotence, dismiss, re-report), e2e 40/40 ✓ incl. `admin-reports.spec.ts` J6 remove 2/2 (phone + desktop, AC23, AC24, axe on S21); visual pass at 390/1280 against S21 references |
 | T-17 | First things first (if time allows) | NOT STARTED | — | — | — |
 | T-18 | Privacy and security verification | NOT STARTED | — | — | — |
 | T-19 | Responsive, accessibility and visual QA | NOT STARTED | — | — | — |
@@ -199,3 +199,13 @@ One sub-entry per developer (`### T-XX (name)`). Each developer overwrites only 
 **Next step:** lead dev reviews and merges the PR; then a `docs/T-06-done` PR. T-13 Home can reuse `PostCard` and `WallFeed` for its previews.
 **Open questions raised:** none new. Q-06e applied as drawn in its default.
 
+### T-16 (Claude, for the lead dev)
+
+**Session (2026-12-20):** Branch `feat/T-16-admin-reports` from `main` `0807724`. Design `docs/superpowers/specs/2026-12-20-t16-admin-reports-design.md`, plan `docs/superpowers/plans/2026-12-20-t16-admin-reports.md` (the user asked the agent to decide open questions itself; calls in D-225). Built test-first:
+- API: `GET /api/admin/reports?status=open|resolved`, `POST /api/admin/reports/{post|reply}/{id}/remove` and `…/dismiss` (`src/features/admin/reports.ts`, pure rules in `report-rules.ts`). Remove = soft delete for everyone, points taken back like a delete (D-218), removed accepted reply cleared, reports closed as REMOVED, ModerationAction recorded; both actions idempotent.
+- Screen: `/admin/reports` (S21, `AdminReports.tsx`), CSS block "Admin reports (T-16)". S20 opens `/admin/users?user={id}` (View author).
+- Also fixed the T-15 row to DONE (PR #6 merged).
+**Verification:** see the T-16 row in section 3.
+**Errors and attempts:** (1) First S21 layout put the heading beside the list: `kc-admin-reports` already existed in S20 CSS → renamed to `kc-reports-page`. (2) No Playwright browsers installed on this PC; e2e ran with the installed Chrome through an uncommitted local config (`channel: "chrome"`).
+**Next step:** lead dev reviews and merges the PR; then a `docs/T-16-done` PR.
+**Open questions raised:** none new. Q-01 applied (no reasons).
